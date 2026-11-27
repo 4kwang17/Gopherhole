@@ -1,0 +1,22 @@
+{
+  "id": "demo-letters-bridge-writer",
+  "site": "demo",
+  "question": "Who wrote the letter headed “A bridge too slow” on the Lantern’s letters page?",
+  "startUrl": "https://demo/",
+  "answer": "Hester Quaile",
+  "acceptable": [
+    "Hester Quaile"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/life",
+    "https://demo/life/letters-to-the-editor"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "letters-bridge-writer",
+    "page": "https://demo/life/letters-to-the-editor",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

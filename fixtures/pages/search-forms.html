@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Branchline Library catalogue</title>
+</head>
+<body>
+<header>
+  <a href="/">Branchline Library</a>
+  <!-- Qualifies: GET, one free-text field, hidden fields folded into the action. -->
+  <form action="/catalogue/search?ignored=1#results" method="GET" aria-label="Search the catalogue">
+    <input type="hidden" name="scope" value="books">
+    <input type="hidden" name="lang" value="en gb">
+    <label for="q">Title, author or subject</label>
+    <input id="q" type="text" name="q" value="">
+    <input type="submit" value="Find">
+  </form>
+</header>
+
+<main>
+  <h1>Catalogue</h1>
+  <p>Search more than 80,000 books, maps and recordings held at the Branchline branch.</p>
+
+  <h2>Sign in</h2>
+  <!-- POST: never qualifies. -->
+  <form action="/account/login" method="post">
+    <label>Card number <input type="text" name="card"></label>
+    <label>PIN <input type="password" name="pin"></label>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <h2>Advanced search</h2>
+  <!-- GET, but the user would have to pick from a select: does not qualify. -->
+  <form action="/catalogue/advanced" method="get">
+    <input type="text" name="q">
+    <select name="format"><option value="">Any format</option><option value="map">Maps</option></select>
+    <button>Search</button>
+  </form>
+  <!-- GET with two free-text fields: does not qualify. -->
+  <form action="/catalogue/advanced" method="get">
+    <input type="text" name="title" placeholder="Title">
+    <input type="text" name="author" placeholder="Author">
+    <button>Search</button>
+  </form>
+  <!-- GET with a checkbox: does not qualify. -->
+  <form action="/catalogue/advanced" method="get">
+    <input type="search" name="q">
+    <label><input type="checkbox" name="available" value="1"> Only available items</label>
+  </form>
+  <!-- GET with a text field but no name: nothing to send, does not qualify. -->
+  <form action="/catalogue/nameless" method="get"><input type="text"></form>
+  <!-- A disabled extra field is not submitted, so this one qualifies. -->
+  <form action="/maps/search" method="get">
+    <input type="search" name="place" placeholder="Search maps by place">
+    <input type="text" name="unused" disabled>
+    <input type="text" name="website" class="hidden" value="">
+    <button type="submit" name="go" value="1">Go</button>
+  </form>
+  <!-- A form whose submit button switches the method to POST: does not qualify. -->
+  <form action="/catalogue/search" method="get">
+    <input type="text" name="q2">
+    <button type="submit" formmethod="post">Search</button>
+  </form>
+  <!-- An empty action submits to the page itself. Qualifies. -->
+  <form method="get" role="search">
+    <input type="search" name="within" title="Search within this page's list">
+  </form>
+  <!-- Off-site action: qualifies as a form; the gateway decides whether it serves it. -->
+  <form action="https://union-catalogue.example/search" method="get">
+    <input type="search" name="query" placeholder="Search all libraries in the region">
+  </form>
+  <!-- javascript: action: never qualifies. -->
+  <form action="javascript:void(0)" method="get"><input type="text" name="q"></form>
+  <!-- A form hidden from view: dropped with its content. -->
+  <div style="display:none">
+    <form action="/secret/search" method="get"><input type="text" name="q"></form>
+  </div>
+
+  <h2>Opening hours</h2>
+  <table>
+    <tr><th>Monday to Friday</th><td>9:00 to 19:00</td></tr>
+    <tr><th>Saturday</th><td>10:00 to 16:00</td></tr>
+    <tr><th>Sunday</th><td>Closed</td></tr>
+  </table>
+</main>
+
+<footer>
+  <!-- The same search again: listed once. -->
+  <form action="/catalogue/search" method="get" aria-label="Search the catalogue">
+    <input type="hidden" name="scope" value="books">
+    <input type="hidden" name="lang" value="en gb">
+    <input type="text" name="q">
+  </form>
+  <a href="/about">About the library</a>
+</footer>
+</body>
+</html>

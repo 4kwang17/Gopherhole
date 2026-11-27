@@ -1,0 +1,22 @@
+{
+  "id": "real-wikipedia-gopher-university-founded",
+  "site": "real",
+  "question": "The Gopher protocol was released in 1991 by a team at a university. According to Wikipedia, in what year was that university founded?",
+  "startUrl": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+  "answer": "1851",
+  "acceptable": [
+    "1851"
+  ],
+  "route": [
+    "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+    "https://en.wikipedia.org/wiki/University_of_Minnesota"
+  ],
+  "verification": {
+    "kind": "fetched-page",
+    "verifiedOn": "2026-11-28",
+    "url": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+    "section": "History (also the infobox's Established row). The Gopher article's Origins section names the University of Minnesota and links to it.",
+    "evidence": "The University of Minnesota was established in Minneapolis in 1851, seven years prior to Minnesota achieving statehood",
+    "note": "Fetched once through the gateway by `npm run bench -- static` at 2026-11-27T22:37Z (UTC); the evidence was found in the page as every arm returns it (raw HTML, markdown and the Gopherhole tree). Two pages: the Gopher article does not give the founding year."
+  }
+}

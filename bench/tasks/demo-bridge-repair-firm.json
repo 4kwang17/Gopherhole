@@ -1,0 +1,23 @@
+{
+  "id": "demo-bridge-repair-firm",
+  "site": "demo",
+  "question": "Which engineering firm carried out the repair of the Wend Swing Bridge?",
+  "startUrl": "https://demo/",
+  "answer": "Pellow Marsh Engineering",
+  "acceptable": [
+    "Pellow Marsh Engineering",
+    "Pellow Marsh",
+    "Pellow Marsh Engineering Ltd"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/news/swing-bridge-reopens"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "bridge-repair-firm",
+    "page": "https://demo/news/swing-bridge-reopens",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

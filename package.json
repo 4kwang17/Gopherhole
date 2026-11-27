@@ -1,0 +1,33 @@
+{
+  "name": "gopherhole",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A gateway that recompiles web pages into Gopher menus for AI agents",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "bench"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c green,yellow \"npm run dev -w @gopherhole/server\" \"npm run dev -w @gopherhole/web\"",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build -w @gopherhole/web && npm run build -w @gopherhole/server",
+    "start": "node packages/server/dist/main.js",
+    "bench": "npm run bench -w @gopherhole/bench --"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
+    "esbuild": "^0.28.2",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

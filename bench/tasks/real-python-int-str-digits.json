@@ -1,0 +1,23 @@
+{
+  "id": "real-python-int-str-digits",
+  "site": "real",
+  "question": "According to the Python 3 documentation of the built-in types, what is the default limit on the number of digits when converting between int and str?",
+  "startUrl": "https://docs.python.org/3/library/stdtypes.html",
+  "answer": "4300",
+  "acceptable": [
+    "4300",
+    "4,300",
+    "4300 digits"
+  ],
+  "route": [
+    "https://docs.python.org/3/library/stdtypes.html"
+  ],
+  "verification": {
+    "kind": "fetched-page",
+    "verifiedOn": "2026-11-28",
+    "url": "https://docs.python.org/3/builtins/stdtypes.html",
+    "section": "Integer string conversion length limitation",
+    "evidence": "The default limit is 4300 digits as provided in sys.int_info.default_max_str_digits.",
+    "note": "Fetched once through the gateway by `npm run bench -- static` at 2026-11-27T22:37Z (UTC); the evidence was found in the page as every arm returns it (raw HTML, markdown and the Gopherhole tree). The start URL redirected to https://docs.python.org/3/builtins/stdtypes.html when fetched."
+  }
+}

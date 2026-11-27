@@ -1,0 +1,25 @@
+{
+  "id": "demo-lighthouse-range",
+  "site": "demo",
+  "question": "According to the Town Guide, how far can the light of the Narrows Lighthouse be seen in clear weather?",
+  "startUrl": "https://demo/",
+  "answer": "18 nautical miles",
+  "acceptable": [
+    "18 nautical miles",
+    "18 nm",
+    "18 nmi",
+    "eighteen nautical miles"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "lighthouse-range",
+    "page": "https://demo/guide",
+    "heading": "Landmarks › Narrows Lighthouse",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

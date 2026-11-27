@@ -1,0 +1,22 @@
+{
+  "id": "real-kiro-steering-conditional",
+  "site": "real",
+  "question": "In the Kiro documentation on steering, what value must the inclusion field in a steering file's front matter have so that the file is included only when working with files that match a pattern?",
+  "startUrl": "https://kiro.dev/docs/steering/",
+  "answer": "fileMatch",
+  "acceptable": [
+    "fileMatch",
+    "inclusion: fileMatch"
+  ],
+  "route": [
+    "https://kiro.dev/docs/steering/"
+  ],
+  "verification": {
+    "kind": "fetched-page",
+    "verifiedOn": "2026-11-28",
+    "url": "https://kiro.dev/docs/steering/",
+    "section": "Inclusion modes › Conditional inclusion",
+    "evidence": "--- inclusion: fileMatch fileMatchPattern: \"components/**/*.tsx\" --- Files are automatically included only when working with files that match the specified pattern.",
+    "note": "Fetched once through the gateway by `npm run bench -- static` at 2026-11-27T22:37Z (UTC); the evidence was found in the page as every arm returns it (raw HTML, markdown and the Gopherhole tree)."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "demo-budget-proposer-ward",
+  "site": "demo",
+  "question": "Which ward does the councillor who proposed Brackenhythe’s 2027–28 budget represent?",
+  "startUrl": "https://demo/",
+  "answer": "Quayside",
+  "acceptable": [
+    "Quayside",
+    "Quayside ward"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/news/council-budget-vote",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "budget-proposer-ward",
+    "page": "https://demo/guide",
+    "heading": "Civic life › Wards and councillors",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "demo-wettest-month",
+  "site": "demo",
+  "question": "According to the climate table in the Town Guide, which month has the highest average rainfall in Brackenhythe?",
+  "startUrl": "https://demo/",
+  "answer": "November",
+  "acceptable": [
+    "November",
+    "Nov"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "wettest-month",
+    "page": "https://demo/guide",
+    "heading": "Geography › Climate",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

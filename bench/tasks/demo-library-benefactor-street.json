@@ -1,0 +1,23 @@
+{
+  "id": "demo-library-benefactor-street",
+  "site": "demo",
+  "question": "Which Brackenhythe street is named after the founding benefactor of the town’s Free Library?",
+  "startUrl": "https://demo/",
+  "answer": "Oakhurst Row",
+  "acceptable": [
+    "Oakhurst Row"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/life/library-centenary",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "library-benefactor-street",
+    "page": "https://demo/guide",
+    "heading": "History › Street names",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "real-wikipedia-jughead-university",
+  "site": "real",
+  "question": "According to the Wikipedia article on the Gopher protocol, at which university was the Jughead search engine for Gopher developed?",
+  "startUrl": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+  "answer": "University of Utah",
+  "acceptable": [
+    "University of Utah",
+    "Utah"
+  ],
+  "route": [
+    "https://en.wikipedia.org/wiki/Gopher_(protocol)"
+  ],
+  "verification": {
+    "kind": "fetched-page",
+    "verifiedOn": "2026-11-28",
+    "url": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+    "section": "Jughead",
+    "evidence": "Jughead was developed by Rhett Jones in 1993 at the University of Utah.",
+    "note": "Fetched once through the gateway by `npm run bench -- static` at 2026-11-27T22:37Z (UTC); the evidence was found in the page as every arm returns it (raw HTML, markdown and the Gopherhole tree)."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "demo-regatta-winner-founded",
+  "site": "demo",
+  "question": "In what year was the club that won the men’s eights at the 2026 Lantern Cup regatta founded?",
+  "startUrl": "https://demo/",
+  "answer": "1872",
+  "acceptable": [
+    "1872"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/sport/lantern-cup-regatta",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "regatta-winner-founded",
+    "page": "https://demo/guide",
+    "heading": "Clubs and societies › Rowing",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

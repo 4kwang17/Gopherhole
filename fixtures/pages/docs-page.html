@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Configuring the cache | Tidepool docs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="/assets/fonts/mono.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="/assets/docs.4f2a91.css">
+  <script type="module" src="/assets/docs.9c1e07.js"></script>
+  <script>window.__DOCS_VERSION__ = "3.2"; window.dataLayer = window.dataLayer || []; function track(){dataLayer.push(arguments)}; track('js', 1); track('config', 'DOCS-1');</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Tidepool home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 12c4-6 8 6 12 0s8 6 8 0"/></svg> Tidepool</a>
+    <nav aria-label="Main">
+      <a href="/docs/">Docs</a>
+      <a href="/api/">API</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://code.example/tidepool/tidepool">Source</a>
+    </nav>
+    <form class="docs-search" action="/search" method="get" role="search">
+      <input type="hidden" name="v" value="3.2">
+      <input type="search" name="q" aria-label="Search the docs" placeholder="Search…">
+    </form>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="toggleTheme()">◐</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Documentation">
+      <details open>
+        <summary>Getting started</summary>
+        <ul>
+          <li><a href="/docs/install">Installation</a></li>
+          <li><a href="/docs/quickstart">Quick start</a></li>
+          <li><a href="/docs/concepts">Core concepts</a></li>
+        </ul>
+      </details>
+      <details open>
+        <summary>Guides</summary>
+        <ul>
+          <li><a href="/docs/guides/cache" aria-current="page">Configuring the cache</a></li>
+          <li><a href="/docs/guides/streams">Working with streams</a></li>
+          <li><a href="/docs/guides/testing">Testing</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Reference</summary>
+        <ul>
+          <li><a href="/api/pool">Pool</a></li>
+          <li><a href="/api/cache">Cache</a></li>
+          <li><a href="/api/errors">Errors</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a> › <a href="/docs/guides/">Guides</a> › <span>Configuring the cache</span></nav>
+      <article>
+        <h1>Configuring the cache</h1>
+        <p class="lead">Tidepool keeps recently read records in an in-memory cache. This guide shows how to size it, how entries expire, and how to turn it off for tests.</p>
+        <div class="callout note" role="note"><p><strong>Note:</strong> the options below apply to version 3.2 and later. For 2.x, see the <a href="/docs/2.x/cache">old cache guide</a>.</p></div>
+
+        <h2 id="enabling">Enabling the cache<a class="anchor" href="#enabling" aria-hidden="true">#</a></h2>
+        <p>The cache is on by default. Pass a <code>cache</code> object to <code>createPool()</code> to change its settings:</p>
+<pre><code class="language-js"><span class="kw">import</span> { createPool } <span class="kw">from</span> <span class="str">'tidepool'</span>;
+
+<span class="kw">const</span> pool = createPool({
+  url: process.env.TIDEPOOL_URL,
+  cache: {
+    maxEntries: <span class="num">10000</span>,
+    ttlSeconds: <span class="num">300</span>,
+  },
+});
+</code></pre>
+        <p>To read the URL from a file, put it in <code>.env</code> next to your project:</p>
+<pre><code>.env
+TIDEPOOL_URL=tide://localhost:7400/main
+.
+..
+...hidden-looking line that starts with dots
+</code></pre>
+
+        <h2 id="options">Options<a class="anchor" href="#options" aria-hidden="true">#</a></h2>
+        <p>All options are optional.</p>
+        <table>
+          <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>maxEntries</code></td><td>number</td><td><code>5000</code></td><td>Largest number of records kept. The least recently used record is evicted first.</td></tr>
+            <tr><td><code>ttlSeconds</code></td><td>number</td><td><code>60</code></td><td>How long a record stays fresh.</td></tr>
+            <tr><td><code>staleWhileRevalidate</code></td><td>boolean</td><td><code>false</code></td><td>Serve a stale record while a fresh one is fetched.</td></tr>
+            <tr><td><code>enabled</code></td><td>boolean</td><td><code>true</code></td><td>Set to <code>false</code> to bypass the cache entirely.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="expiry">Expiry and eviction<a class="anchor" href="#expiry" aria-hidden="true">#</a></h2>
+        <p>Two things remove a record from the cache: its time to live runs out, or the cache is full and the record is the least recently used one.</p>
+        <h3 id="ttl">Time to live</h3>
+        <p>The clock starts when the record is stored, not when it is read. Reading a record does not extend its life. Use <code>staleWhileRevalidate</code> if you would rather serve a slightly old record than wait.</p>
+        <h3 id="lru">Least recently used</h3>
+        <p>When the cache holds <code>maxEntries</code> records, storing one more evicts the record that was read longest ago. The check is constant time:</p>
+<pre><code>store(key, value):
+    if size == maxEntries:
+        evict(lru.tail)          # O(1): a linked list ordered by last read
+    map[key] = lru.push_front(value)
+</code></pre>
+        <h3 id="manual">Manual invalidation</h3>
+        <p>Call <code>pool.cache.delete(key)</code> to remove one record, or <code>pool.cache.clear()</code> to empty the cache. See <a href="#testing">Disabling the cache in tests</a> for a common use.</p>
+
+        <h2 id="testing">Disabling the cache in tests<a class="anchor" href="#testing" aria-hidden="true">#</a></h2>
+        <p>Tests that check fresh reads should turn the cache off so one test cannot see another's records:</p>
+        <ol>
+          <li>Create the pool with <code>cache: { enabled: false }</code>.</li>
+          <li>Or call <code>pool.cache.clear()</code> in your <code>beforeEach</code> hook.</li>
+          <li>Run the suite with <kbd>npm</kbd> <kbd>test</kbd> as usual.</li>
+        </ol>
+        <p>A long command line, kept on one line on purpose:</p>
+<pre><code>tidepool-bench --pool tide://localhost:7400/main --cache-max-entries 10000 --cache-ttl 300 --stale-while-revalidate --report json --out ./reports/bench-$(date +%Y%m%d).json --iterations 50000 --warmup 5000 --concurrency 64</code></pre>
+      </article>
+
+      <nav class="pagination" aria-label="Pagination">
+        <a rel="prev" href="/docs/concepts">← Core concepts</a>
+        <a rel="next" href="/docs/guides/streams">Working with streams →</a>
+      </nav>
+      <div class="feedback">
+        <p>Was this page helpful?</p>
+        <button type="button">Yes</button><button type="button">No</button>
+      </div>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        <li><a href="#enabling">Enabling the cache</a></li>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#expiry">Expiry and eviction</a></li>
+        <li><a href="#testing">Disabling the cache in tests</a></li>
+      </ul>
+      <a class="edit" href="https://code.example/tidepool/docs/edit/main/guides/cache.md">Edit this page</a>
+    </aside>
+  </div>
+
+  <footer>
+    <p>© 2026 The Tidepool authors. Released under the MIT licence.</p>
+    <a href="/privacy">Privacy</a> · <a href="/docs/changelog">Changelog</a>
+  </footer>
+  <img src="https://telemetry.example/p.gif?page=cache" width="1" height="1" alt="">
+</body>
+</html>

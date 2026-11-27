@@ -1,0 +1,22 @@
+{
+  "id": "real-rfc1436-selector-length",
+  "site": "real",
+  "question": "According to RFC 1436, the Gopher protocol specification, what is the maximum length of a selector string, in characters?",
+  "startUrl": "https://www.rfc-editor.org/rfc/rfc1436.html",
+  "answer": "255",
+  "acceptable": [
+    "255",
+    "255 characters"
+  ],
+  "route": [
+    "https://www.rfc-editor.org/rfc/rfc1436.html"
+  ],
+  "verification": {
+    "kind": "fetched-page",
+    "verifiedOn": "2026-11-28",
+    "url": "https://www.rfc-editor.org/rfc/rfc1436.html",
+    "section": "Appendix (the protocol grammar), notes under \"Directory Entity\"",
+    "evidence": "The Selector string should be no longer than 255 characters.",
+    "note": "Fetched once through the gateway by `npm run bench -- static` at 2026-11-27T22:37Z (UTC); the evidence was found in the page as every arm returns it (raw HTML, markdown and the Gopherhole tree)."
+  }
+}

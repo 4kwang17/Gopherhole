@@ -1,0 +1,23 @@
+{
+  "id": "demo-lantern-night-lanterns",
+  "site": "demo",
+  "question": "How many lanterns were carried in the 2026 Lantern Night procession?",
+  "startUrl": "https://demo/",
+  "answer": "1,400",
+  "acceptable": [
+    "1,400",
+    "1400",
+    "fourteen hundred"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/life/lantern-night"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "lantern-night-lanterns",
+    "page": "https://demo/life/lantern-night",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

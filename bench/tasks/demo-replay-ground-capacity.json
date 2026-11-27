@@ -1,0 +1,25 @@
+{
+  "id": "demo-replay-ground-capacity",
+  "site": "demo",
+  "question": "What is the capacity of the ground where Brackenhythe Rovers played their Wendshire Senior Cup quarter-final replay?",
+  "startUrl": "https://demo/",
+  "answer": "1,850",
+  "acceptable": [
+    "1,850",
+    "1850"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/sport",
+    "https://demo/sport/rovers-cup-replay",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "replay-ground-capacity",
+    "page": "https://demo/guide",
+    "heading": "Clubs and societies › Football",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

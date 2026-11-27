@@ -1,0 +1,22 @@
+{
+  "id": "demo-bridge-first-opened",
+  "site": "demo",
+  "question": "According to the Brackenhythe Town Guide, in what year did the Wend Swing Bridge first open?",
+  "startUrl": "https://demo/",
+  "answer": "1894",
+  "acceptable": [
+    "1894"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/guide"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "bridge-first-opened",
+    "page": "https://demo/guide",
+    "heading": "Transport › Bridges",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

@@ -1,0 +1,77 @@
+# UNTESTED: flyctl was not available on the machine this file was written on, so this
+# configuration has never been deployed or validated with `fly config validate`.
+#
+# One machine runs the container from ./Dockerfile:
+#   - Gopher: external TCP port 70 -> internal 7070, through Fly's proxy with the PROXY
+#     protocol (v1), so the daemon sees each client's real address for its limits.
+#   - HTTP: ports 80 and 443 (TLS ends at Fly's proxy) -> internal 8080.
+#
+# Before the first deploy:
+#   - Set `app` below, and GOPHER_PUBLIC_HOST to "<app>.fly.dev" (or your own domain).
+#   - Raw TCP on port 70 needs a dedicated IPv4 address: `fly ips allocate-v4`.
+#     A shared IPv4 address carries only HTTP and TLS on 80 and 443; IPv6 works either way.
+#   - Optionally `fly secrets set REPO_URL=https://github.com/<you>/gopherhole`, or put it in [env].
+
+app = "gopherhole"
+primary_region = "syd"
+kill_signal = "SIGTERM"
+kill_timeout = "10s"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  GOPHER_PORT = "7070"
+  PORT = "8080"
+  GOPHER_PUBLIC_HOST = "gopherhole.fly.dev"
+  GOPHER_PUBLIC_PORT = "70"
+  # Fly's proxy sets X-Forwarded-For and X-Forwarded-Proto on every HTTP request.
+  TRUST_PROXY = "true"
+  # Matches the proxy_proto handler on port 70 below. Turn both on or both off.
+  GOPHER_PROXY_PROTOCOL = "true"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 7070
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 70
+    handlers = ["proxy_proto"]
+    proxy_proto_options = { version = "v1" }
+
+  # The daemon itself refuses connections past 256 overall and 8 per client.
+  [services.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[services.tcp_checks]]
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

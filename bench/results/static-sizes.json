@@ -1,0 +1,1038 @@
+{
+  "schema": "gopherhole-bench-static/1",
+  "generatedAt": "2026-11-27T22:45:37.874Z",
+  "generatedBy": "npm run bench -- static",
+  "note": "Computed directly from the pages, with no model involved. Bytes are exact UTF-8 lengths of the text each arm's tool returns. Token figures are estimates from the project estimator, not counts from a model tokenizer. Gopherhole is shown three ways: the root menu alone; the root menu plus the page's \"Full text\" document (the whole page in two calls, on pages that have one); and the whole tree (the root menu plus every other menu and document, without \"Full text\", which repeats their text and is never added to them). An agent normally reads only the branch it needs, so the last two are more than a typical read.",
+  "estimator": "estimateTokens from @gopherhole/core: ceil(UTF-8 bytes / 4). An estimate, not a model tokenizer.",
+  "pages": [
+    {
+      "ok": true,
+      "url": "https://demo/",
+      "group": "demo",
+      "fetchedUrl": "https://demo/",
+      "html": {
+        "bytes": 258321,
+        "estimatedTokens": 64581
+      },
+      "markdown": {
+        "bytes": 10270,
+        "estimatedTokens": 2568
+      },
+      "gopherholeRoot": {
+        "bytes": 517,
+        "estimatedTokens": 130
+      },
+      "gopherholeTree": {
+        "bytes": 5447,
+        "estimatedTokens": 1368,
+        "nodes": 16,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 2471,
+        "estimatedTokens": 618
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 2988,
+        "estimatedTokens": 748
+      },
+      "gopherholeAllNodes": {
+        "bytes": 7918,
+        "estimatedTokens": 1986,
+        "nodes": 17
+      },
+      "ratios": {
+        "markdownToHtml": 0.039756736773239494,
+        "rootToMarkdown": 0.050340798442064266,
+        "rootPlusFullToMarkdown": 0.29094449853943527,
+        "treeToMarkdown": 0.5303797468354431
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/news",
+      "group": "demo",
+      "fetchedUrl": "https://demo/news",
+      "html": {
+        "bytes": 254843,
+        "estimatedTokens": 63711
+      },
+      "markdown": {
+        "bytes": 9138,
+        "estimatedTokens": 2285
+      },
+      "gopherholeRoot": {
+        "bytes": 382,
+        "estimatedTokens": 96
+      },
+      "gopherholeTree": {
+        "bytes": 4048,
+        "estimatedTokens": 1016,
+        "nodes": 10,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 1551,
+        "estimatedTokens": 388
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 1933,
+        "estimatedTokens": 484
+      },
+      "gopherholeAllNodes": {
+        "bytes": 5599,
+        "estimatedTokens": 1404,
+        "nodes": 11
+      },
+      "ratios": {
+        "markdownToHtml": 0.035857371008817196,
+        "rootToMarkdown": 0.04180345808710877,
+        "rootPlusFullToMarkdown": 0.2115342525716787,
+        "treeToMarkdown": 0.4429853359597286
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/sport",
+      "group": "demo",
+      "fetchedUrl": "https://demo/sport",
+      "html": {
+        "bytes": 254118,
+        "estimatedTokens": 63530
+      },
+      "markdown": {
+        "bytes": 8760,
+        "estimatedTokens": 2190
+      },
+      "gopherholeRoot": {
+        "bytes": 393,
+        "estimatedTokens": 99
+      },
+      "gopherholeTree": {
+        "bytes": 4187,
+        "estimatedTokens": 1050,
+        "nodes": 10,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 1687,
+        "estimatedTokens": 422
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 2080,
+        "estimatedTokens": 521
+      },
+      "gopherholeAllNodes": {
+        "bytes": 5874,
+        "estimatedTokens": 1472,
+        "nodes": 11
+      },
+      "ratios": {
+        "markdownToHtml": 0.0344721743442023,
+        "rootToMarkdown": 0.04486301369863014,
+        "rootPlusFullToMarkdown": 0.2374429223744292,
+        "treeToMarkdown": 0.47796803652968034
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/life",
+      "group": "demo",
+      "fetchedUrl": "https://demo/life",
+      "html": {
+        "bytes": 253840,
+        "estimatedTokens": 63460
+      },
+      "markdown": {
+        "bytes": 7350,
+        "estimatedTokens": 1838
+      },
+      "gopherholeRoot": {
+        "bytes": 395,
+        "estimatedTokens": 99
+      },
+      "gopherholeTree": {
+        "bytes": 4209,
+        "estimatedTokens": 1056,
+        "nodes": 10,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 1661,
+        "estimatedTokens": 416
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 2056,
+        "estimatedTokens": 515
+      },
+      "gopherholeAllNodes": {
+        "bytes": 5870,
+        "estimatedTokens": 1472,
+        "nodes": 11
+      },
+      "ratios": {
+        "markdownToHtml": 0.02895524739993697,
+        "rootToMarkdown": 0.05374149659863946,
+        "rootPlusFullToMarkdown": 0.27972789115646257,
+        "treeToMarkdown": 0.5726530612244898
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/news/swing-bridge-reopens",
+      "group": "demo",
+      "fetchedUrl": "https://demo/news/swing-bridge-reopens",
+      "html": {
+        "bytes": 270236,
+        "estimatedTokens": 67559
+      },
+      "markdown": {
+        "bytes": 12005,
+        "estimatedTokens": 3002
+      },
+      "gopherholeRoot": {
+        "bytes": 834,
+        "estimatedTokens": 209
+      },
+      "gopherholeTree": {
+        "bytes": 6728,
+        "estimatedTokens": 1685,
+        "nodes": 9,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 4115,
+        "estimatedTokens": 1029
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 4949,
+        "estimatedTokens": 1238
+      },
+      "gopherholeAllNodes": {
+        "bytes": 10843,
+        "estimatedTokens": 2714,
+        "nodes": 10
+      },
+      "ratios": {
+        "markdownToHtml": 0.04442413298006187,
+        "rootToMarkdown": 0.06947105372761349,
+        "rootPlusFullToMarkdown": 0.4122448979591837,
+        "treeToMarkdown": 0.5604331528529779
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/news/council-budget-vote",
+      "group": "demo",
+      "fetchedUrl": "https://demo/news/council-budget-vote",
+      "html": {
+        "bytes": 267079,
+        "estimatedTokens": 66770
+      },
+      "markdown": {
+        "bytes": 10099,
+        "estimatedTokens": 2525
+      },
+      "gopherholeRoot": {
+        "bytes": 772,
+        "estimatedTokens": 193
+      },
+      "gopherholeTree": {
+        "bytes": 5743,
+        "estimatedTokens": 1438,
+        "nodes": 8,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 3138,
+        "estimatedTokens": 785
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3910,
+        "estimatedTokens": 978
+      },
+      "gopherholeAllNodes": {
+        "bytes": 8881,
+        "estimatedTokens": 2223,
+        "nodes": 9
+      },
+      "ratios": {
+        "markdownToHtml": 0.037812781985854374,
+        "rootToMarkdown": 0.07644321219922764,
+        "rootPlusFullToMarkdown": 0.3871670462422022,
+        "treeToMarkdown": 0.5686701653629073
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/sport/lantern-cup-regatta",
+      "group": "demo",
+      "fetchedUrl": "https://demo/sport/lantern-cup-regatta",
+      "html": {
+        "bytes": 266912,
+        "estimatedTokens": 66728
+      },
+      "markdown": {
+        "bytes": 10275,
+        "estimatedTokens": 2569
+      },
+      "gopherholeRoot": {
+        "bytes": 755,
+        "estimatedTokens": 189
+      },
+      "gopherholeTree": {
+        "bytes": 5163,
+        "estimatedTokens": 1294,
+        "nodes": 8,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 2698,
+        "estimatedTokens": 675
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3453,
+        "estimatedTokens": 864
+      },
+      "gopherholeAllNodes": {
+        "bytes": 7861,
+        "estimatedTokens": 1969,
+        "nodes": 9
+      },
+      "ratios": {
+        "markdownToHtml": 0.038495833832873756,
+        "rootToMarkdown": 0.07347931873479319,
+        "rootPlusFullToMarkdown": 0.3360583941605839,
+        "treeToMarkdown": 0.5024817518248175
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/sport/rovers-cup-replay",
+      "group": "demo",
+      "fetchedUrl": "https://demo/sport/rovers-cup-replay",
+      "html": {
+        "bytes": 265710,
+        "estimatedTokens": 66428
+      },
+      "markdown": {
+        "bytes": 9048,
+        "estimatedTokens": 2262
+      },
+      "gopherholeRoot": {
+        "bytes": 719,
+        "estimatedTokens": 180
+      },
+      "gopherholeTree": {
+        "bytes": 5063,
+        "estimatedTokens": 1268,
+        "nodes": 8,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 2670,
+        "estimatedTokens": 668
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3389,
+        "estimatedTokens": 848
+      },
+      "gopherholeAllNodes": {
+        "bytes": 7733,
+        "estimatedTokens": 1936,
+        "nodes": 9
+      },
+      "ratios": {
+        "markdownToHtml": 0.03405216213164729,
+        "rootToMarkdown": 0.07946507515473032,
+        "rootPlusFullToMarkdown": 0.3745579133510168,
+        "treeToMarkdown": 0.5595711759504863
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/life/library-centenary",
+      "group": "demo",
+      "fetchedUrl": "https://demo/life/library-centenary",
+      "html": {
+        "bytes": 266411,
+        "estimatedTokens": 66603
+      },
+      "markdown": {
+        "bytes": 9297,
+        "estimatedTokens": 2325
+      },
+      "gopherholeRoot": {
+        "bytes": 607,
+        "estimatedTokens": 152
+      },
+      "gopherholeTree": {
+        "bytes": 5476,
+        "estimatedTokens": 1372,
+        "nodes": 7,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 3007,
+        "estimatedTokens": 752
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3614,
+        "estimatedTokens": 904
+      },
+      "gopherholeAllNodes": {
+        "bytes": 8483,
+        "estimatedTokens": 2124,
+        "nodes": 8
+      },
+      "ratios": {
+        "markdownToHtml": 0.03489720769788034,
+        "rootToMarkdown": 0.06528987845541573,
+        "rootPlusFullToMarkdown": 0.38872754652038294,
+        "treeToMarkdown": 0.5890072066257933
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/life/lantern-night",
+      "group": "demo",
+      "fetchedUrl": "https://demo/life/lantern-night",
+      "html": {
+        "bytes": 269375,
+        "estimatedTokens": 67344
+      },
+      "markdown": {
+        "bytes": 13063,
+        "estimatedTokens": 3266
+      },
+      "gopherholeRoot": {
+        "bytes": 578,
+        "estimatedTokens": 145
+      },
+      "gopherholeTree": {
+        "bytes": 4977,
+        "estimatedTokens": 1247,
+        "nodes": 6,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 2540,
+        "estimatedTokens": 635
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3118,
+        "estimatedTokens": 780
+      },
+      "gopherholeAllNodes": {
+        "bytes": 7517,
+        "estimatedTokens": 1882,
+        "nodes": 7
+      },
+      "ratios": {
+        "markdownToHtml": 0.04849373549883991,
+        "rootToMarkdown": 0.04424711015846283,
+        "rootPlusFullToMarkdown": 0.23868942815586006,
+        "treeToMarkdown": 0.3809997703437189
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/life/letters-to-the-editor",
+      "group": "demo",
+      "fetchedUrl": "https://demo/life/letters-to-the-editor",
+      "html": {
+        "bytes": 266896,
+        "estimatedTokens": 66724
+      },
+      "markdown": {
+        "bytes": 9325,
+        "estimatedTokens": 2332
+      },
+      "gopherholeRoot": {
+        "bytes": 939,
+        "estimatedTokens": 235
+      },
+      "gopherholeTree": {
+        "bytes": 6042,
+        "estimatedTokens": 1515,
+        "nodes": 10,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 3284,
+        "estimatedTokens": 821
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 4223,
+        "estimatedTokens": 1056
+      },
+      "gopherholeAllNodes": {
+        "bytes": 9326,
+        "estimatedTokens": 2336,
+        "nodes": 11
+      },
+      "ratios": {
+        "markdownToHtml": 0.03493870271566453,
+        "rootToMarkdown": 0.1006970509383378,
+        "rootPlusFullToMarkdown": 0.4528686327077748,
+        "treeToMarkdown": 0.6479356568364611
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/archive/1974-pier-storm",
+      "group": "demo",
+      "fetchedUrl": "https://demo/archive/1974-pier-storm",
+      "html": {
+        "bytes": 263354,
+        "estimatedTokens": 65839
+      },
+      "markdown": {
+        "bytes": 9653,
+        "estimatedTokens": 2414
+      },
+      "gopherholeRoot": {
+        "bytes": 513,
+        "estimatedTokens": 129
+      },
+      "gopherholeTree": {
+        "bytes": 4745,
+        "estimatedTokens": 1188,
+        "nodes": 6,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 2600,
+        "estimatedTokens": 650
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3113,
+        "estimatedTokens": 779
+      },
+      "gopherholeAllNodes": {
+        "bytes": 7345,
+        "estimatedTokens": 1838,
+        "nodes": 7
+      },
+      "ratios": {
+        "markdownToHtml": 0.03665408537557812,
+        "rootToMarkdown": 0.05314410027970579,
+        "rootPlusFullToMarkdown": 0.3224904174867917,
+        "treeToMarkdown": 0.49155702890293174
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/guide",
+      "group": "demo",
+      "fetchedUrl": "https://demo/guide",
+      "html": {
+        "bytes": 202630,
+        "estimatedTokens": 50658
+      },
+      "markdown": {
+        "bytes": 21722,
+        "estimatedTokens": 5431
+      },
+      "gopherholeRoot": {
+        "bytes": 581,
+        "estimatedTokens": 146
+      },
+      "gopherholeTree": {
+        "bytes": 18019,
+        "estimatedTokens": 4518,
+        "nodes": 42,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 14555,
+        "estimatedTokens": 3639
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 15136,
+        "estimatedTokens": 3785
+      },
+      "gopherholeAllNodes": {
+        "bytes": 32574,
+        "estimatedTokens": 8157,
+        "nodes": 43
+      },
+      "ratios": {
+        "markdownToHtml": 0.10720031584661699,
+        "rootToMarkdown": 0.026747076696436792,
+        "rootPlusFullToMarkdown": 0.6968050824049351,
+        "treeToMarkdown": 0.8295276678022282
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/about",
+      "group": "demo",
+      "fetchedUrl": "https://demo/about",
+      "html": {
+        "bytes": 57821,
+        "estimatedTokens": 14456
+      },
+      "markdown": {
+        "bytes": 5731,
+        "estimatedTokens": 1433
+      },
+      "gopherholeRoot": {
+        "bytes": 688,
+        "estimatedTokens": 172
+      },
+      "gopherholeTree": {
+        "bytes": 3821,
+        "estimatedTokens": 960,
+        "nodes": 9,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 2409,
+        "estimatedTokens": 603
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 3097,
+        "estimatedTokens": 775
+      },
+      "gopherholeAllNodes": {
+        "bytes": 6230,
+        "estimatedTokens": 1563,
+        "nodes": 10
+      },
+      "ratios": {
+        "markdownToHtml": 0.09911623804500096,
+        "rootToMarkdown": 0.12004885709300296,
+        "rootPlusFullToMarkdown": 0.5403943465363811,
+        "treeToMarkdown": 0.6667248298726226
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/search",
+      "group": "demo",
+      "fetchedUrl": "https://demo/search",
+      "html": {
+        "bytes": 225498,
+        "estimatedTokens": 56375
+      },
+      "markdown": {
+        "bytes": 4792,
+        "estimatedTokens": 1198
+      },
+      "gopherholeRoot": {
+        "bytes": 215,
+        "estimatedTokens": 54
+      },
+      "gopherholeTree": {
+        "bytes": 2175,
+        "estimatedTokens": 546,
+        "nodes": 4,
+        "complete": true
+      },
+      "gopherholeFullText": null,
+      "gopherholeRootPlusFull": null,
+      "gopherholeAllNodes": {
+        "bytes": 2175,
+        "estimatedTokens": 546,
+        "nodes": 4
+      },
+      "ratios": {
+        "markdownToHtml": 0.021250742800379606,
+        "rootToMarkdown": 0.04486644407345576,
+        "rootPlusFullToMarkdown": null,
+        "treeToMarkdown": 0.453881469115192
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://demo/search?sort=relevance&q=pier",
+      "group": "demo",
+      "fetchedUrl": "https://demo/search?sort=relevance&q=pier",
+      "html": {
+        "bytes": 226802,
+        "estimatedTokens": 56701
+      },
+      "markdown": {
+        "bytes": 5475,
+        "estimatedTokens": 1369
+      },
+      "gopherholeRoot": {
+        "bytes": 536,
+        "estimatedTokens": 134
+      },
+      "gopherholeTree": {
+        "bytes": 3130,
+        "estimatedTokens": 783,
+        "nodes": 4,
+        "complete": true
+      },
+      "gopherholeFullText": null,
+      "gopherholeRootPlusFull": null,
+      "gopherholeAllNodes": {
+        "bytes": 3130,
+        "estimatedTokens": 783,
+        "nodes": 4
+      },
+      "ratios": {
+        "markdownToHtml": 0.024139998765442986,
+        "rootToMarkdown": 0.09789954337899544,
+        "rootPlusFullToMarkdown": null,
+        "treeToMarkdown": 0.5716894977168949
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+      "group": "real",
+      "fetchedUrl": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+      "html": {
+        "bytes": 489754,
+        "estimatedTokens": 122439
+      },
+      "markdown": {
+        "bytes": 148429,
+        "estimatedTokens": 37108
+      },
+      "gopherholeRoot": {
+        "bytes": 991,
+        "estimatedTokens": 248
+      },
+      "gopherholeTree": {
+        "bytes": 93835,
+        "estimatedTokens": 23472,
+        "nodes": 35,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 37556,
+        "estimatedTokens": 9389
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 38547,
+        "estimatedTokens": 9637
+      },
+      "gopherholeAllNodes": {
+        "bytes": 131391,
+        "estimatedTokens": 32861,
+        "nodes": 36
+      },
+      "ratios": {
+        "markdownToHtml": 0.3030684792773515,
+        "rootToMarkdown": 0.006676592849106306,
+        "rootPlusFullToMarkdown": 0.2596999238693247,
+        "treeToMarkdown": 0.6321877800160346
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+      "group": "real",
+      "fetchedUrl": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+      "html": {
+        "bytes": 945931,
+        "estimatedTokens": 236483
+      },
+      "markdown": {
+        "bytes": 314216,
+        "estimatedTokens": 78554
+      },
+      "gopherholeRoot": {
+        "bytes": 1288,
+        "estimatedTokens": 322
+      },
+      "gopherholeTree": {
+        "bytes": 212678,
+        "estimatedTokens": 53189,
+        "nodes": 52,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 84928,
+        "estimatedTokens": 21232
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 86216,
+        "estimatedTokens": 21554
+      },
+      "gopherholeAllNodes": {
+        "bytes": 297606,
+        "estimatedTokens": 74421,
+        "nodes": 53
+      },
+      "ratios": {
+        "markdownToHtml": 0.3321764483878845,
+        "rootToMarkdown": 0.004099091071110319,
+        "rootPlusFullToMarkdown": 0.27438449983450874,
+        "treeToMarkdown": 0.6768528655447208
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "group": "real",
+      "fetchedUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "html": {
+        "bytes": 234364,
+        "estimatedTokens": 58591
+      },
+      "markdown": {
+        "bytes": 134812,
+        "estimatedTokens": 33703
+      },
+      "gopherholeRoot": {
+        "bytes": 1176,
+        "estimatedTokens": 294
+      },
+      "gopherholeTree": {
+        "bytes": 68472,
+        "estimatedTokens": 17122,
+        "nodes": 11,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 14466,
+        "estimatedTokens": 3617
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 15642,
+        "estimatedTokens": 3911
+      },
+      "gopherholeAllNodes": {
+        "bytes": 82938,
+        "estimatedTokens": 20739,
+        "nodes": 12
+      },
+      "ratios": {
+        "markdownToHtml": 0.575224863886945,
+        "rootToMarkdown": 0.008723259057057235,
+        "rootPlusFullToMarkdown": 0.11602824674361333,
+        "treeToMarkdown": 0.5079073079547815
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+      "group": "real",
+      "fetchedUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+      "html": {
+        "bytes": 208372,
+        "estimatedTokens": 52093
+      },
+      "markdown": {
+        "bytes": 111966,
+        "estimatedTokens": 27992
+      },
+      "gopherholeRoot": {
+        "bytes": 517,
+        "estimatedTokens": 130
+      },
+      "gopherholeTree": {
+        "bytes": 46725,
+        "estimatedTokens": 11685,
+        "nodes": 6,
+        "complete": true
+      },
+      "gopherholeFullText": null,
+      "gopherholeRootPlusFull": null,
+      "gopherholeAllNodes": {
+        "bytes": 46725,
+        "estimatedTokens": 11685,
+        "nodes": 6
+      },
+      "ratios": {
+        "markdownToHtml": 0.5373370702397635,
+        "rootToMarkdown": 0.004617473161495454,
+        "rootPlusFullToMarkdown": null,
+        "treeToMarkdown": 0.4173141846632013
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://docs.python.org/3/library/stdtypes.html",
+      "group": "real",
+      "fetchedUrl": "https://docs.python.org/3/builtins/stdtypes.html",
+      "html": {
+        "bytes": 815929,
+        "estimatedTokens": 203983
+      },
+      "markdown": {
+        "bytes": 322113,
+        "estimatedTokens": 80529
+      },
+      "gopherholeRoot": {
+        "bytes": 2044,
+        "estimatedTokens": 511
+      },
+      "gopherholeTree": {
+        "bytes": 245195,
+        "estimatedTokens": 61334,
+        "nodes": 92,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 200974,
+        "estimatedTokens": 50244
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 203018,
+        "estimatedTokens": 50755
+      },
+      "gopherholeAllNodes": {
+        "bytes": 446169,
+        "estimatedTokens": 111578,
+        "nodes": 93
+      },
+      "ratios": {
+        "markdownToHtml": 0.39478067331838923,
+        "rootToMarkdown": 0.00634559921518225,
+        "rootPlusFullToMarkdown": 0.6302695016966096,
+        "treeToMarkdown": 0.7612080232713364
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://www.rfc-editor.org/rfc/rfc1436.html",
+      "group": "real",
+      "fetchedUrl": "https://www.rfc-editor.org/rfc/rfc1436.html",
+      "html": {
+        "bytes": 41367,
+        "estimatedTokens": 10342
+      },
+      "markdown": {
+        "bytes": 38736,
+        "estimatedTokens": 9684
+      },
+      "gopherholeRoot": {
+        "bytes": 652,
+        "estimatedTokens": 163
+      },
+      "gopherholeTree": {
+        "bytes": 36390,
+        "estimatedTokens": 9105,
+        "nodes": 19,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 34194,
+        "estimatedTokens": 8549
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 34846,
+        "estimatedTokens": 8712
+      },
+      "gopherholeAllNodes": {
+        "bytes": 70584,
+        "estimatedTokens": 17654,
+        "nodes": 20
+      },
+      "ratios": {
+        "markdownToHtml": 0.9363985785771267,
+        "rootToMarkdown": 0.016831887649731515,
+        "rootPlusFullToMarkdown": 0.8995766212308963,
+        "treeToMarkdown": 0.9394361833952912
+      }
+    },
+    {
+      "ok": true,
+      "url": "https://kiro.dev/docs/steering/",
+      "group": "real",
+      "fetchedUrl": "https://kiro.dev/docs/steering/",
+      "html": {
+        "bytes": 351328,
+        "estimatedTokens": 87832
+      },
+      "markdown": {
+        "bytes": 26494,
+        "estimatedTokens": 6624
+      },
+      "gopherholeRoot": {
+        "bytes": 1369,
+        "estimatedTokens": 343
+      },
+      "gopherholeTree": {
+        "bytes": 26490,
+        "estimatedTokens": 6630,
+        "nodes": 28,
+        "complete": true
+      },
+      "gopherholeFullText": {
+        "bytes": 16018,
+        "estimatedTokens": 4005
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 17387,
+        "estimatedTokens": 4348
+      },
+      "gopherholeAllNodes": {
+        "bytes": 42508,
+        "estimatedTokens": 10635,
+        "nodes": 29
+      },
+      "ratios": {
+        "markdownToHtml": 0.07541101193186993,
+        "rootToMarkdown": 0.05167207669661055,
+        "rootPlusFullToMarkdown": 0.6562617951234242,
+        "treeToMarkdown": 0.9998490224201706
+      }
+    }
+  ],
+  "totals": {
+    "demo": {
+      "pages": 16,
+      "html": {
+        "bytes": 3869846,
+        "estimatedTokens": 967467
+      },
+      "markdown": {
+        "bytes": 156003,
+        "estimatedTokens": 39007
+      },
+      "gopherholeRoot": {
+        "bytes": 9424,
+        "estimatedTokens": 2362
+      },
+      "gopherholeTree": {
+        "bytes": 88973,
+        "estimatedTokens": 22304
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 57059,
+        "estimatedTokens": 14275,
+        "pages": 14,
+        "markdownOfThosePages": {
+          "bytes": 145736,
+          "estimatedTokens": 36440
+        }
+      }
+    },
+    "real": {
+      "pages": 7,
+      "html": {
+        "bytes": 3087045,
+        "estimatedTokens": 771763
+      },
+      "markdown": {
+        "bytes": 1096766,
+        "estimatedTokens": 274194
+      },
+      "gopherholeRoot": {
+        "bytes": 8037,
+        "estimatedTokens": 2011
+      },
+      "gopherholeTree": {
+        "bytes": 729785,
+        "estimatedTokens": 182537
+      },
+      "gopherholeRootPlusFull": {
+        "bytes": 395656,
+        "estimatedTokens": 98917,
+        "pages": 6,
+        "markdownOfThosePages": {
+          "bytes": 984800,
+          "estimatedTokens": 246202
+        }
+      }
+    }
+  }
+}

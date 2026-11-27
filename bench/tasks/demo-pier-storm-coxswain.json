@@ -1,0 +1,23 @@
+{
+  "id": "demo-pier-storm-coxswain",
+  "site": "demo",
+  "question": "Who was the coxswain of the Brackenhythe lifeboat on the night the town’s pier was destroyed?",
+  "startUrl": "https://demo/",
+  "answer": "Ezra Penhallow",
+  "acceptable": [
+    "Ezra Penhallow",
+    "Penhallow"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/search?sort=relevance&q=pier",
+    "https://demo/archive/1974-pier-storm"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "pier-storm-coxswain",
+    "page": "https://demo/archive/1974-pier-storm",
+    "search": "only",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

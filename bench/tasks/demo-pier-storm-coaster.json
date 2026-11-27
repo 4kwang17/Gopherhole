@@ -1,0 +1,23 @@
+{
+  "id": "demo-pier-storm-coaster",
+  "site": "demo",
+  "question": "What was the name of the coaster whose crew the Brackenhythe lifeboat rescued in December 1974?",
+  "startUrl": "https://demo/",
+  "answer": "Merrow Belle",
+  "acceptable": [
+    "Merrow Belle",
+    "the Merrow Belle"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/search?sort=relevance&q=lifeboat",
+    "https://demo/archive/1974-pier-storm"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "pier-storm-coaster",
+    "page": "https://demo/archive/1974-pier-storm",
+    "search": "only",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

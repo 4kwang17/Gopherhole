@@ -1,0 +1,23 @@
+{
+  "id": "demo-rovers-winning-goal",
+  "site": "demo",
+  "question": "Who scored Brackenhythe Rovers’ winning goal in their Wendshire Senior Cup quarter-final replay?",
+  "startUrl": "https://demo/",
+  "answer": "Tobiah Wrenfield",
+  "acceptable": [
+    "Tobiah Wrenfield",
+    "Wrenfield"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/sport",
+    "https://demo/sport/rovers-cup-replay"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "rovers-winning-goal",
+    "page": "https://demo/sport/rovers-cup-replay",
+    "search": "none",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}

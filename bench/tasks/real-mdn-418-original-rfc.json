@@ -1,0 +1,24 @@
+{
+  "id": "real-mdn-418-original-rfc",
+  "site": "real",
+  "question": "On MDN, the HTTP status code 418 is described as originally defined as an April Fools' joke. In which RFC was it originally defined?",
+  "startUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+  "answer": "RFC 2324",
+  "acceptable": [
+    "RFC 2324",
+    "2324",
+    "RFC2324"
+  ],
+  "route": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418"
+  ],
+  "verification": {
+    "kind": "fetched-page",
+    "verifiedOn": "2026-11-28",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+    "section": "Introduction of the 418 I'm a teapot page (its Specifications table lists RFC 2324 and RFC 9110, which is why the question asks for the original definition)",
+    "evidence": "While originally defined in RFC 2324 as an April Fools' joke, this status code was formally reserved in RFC 9110",
+    "note": "Fetched once through the gateway by `npm run bench -- static` at 2026-11-27T22:37Z (UTC); the evidence was found in the page as every arm returns it (raw HTML, markdown and the Gopherhole tree). Two pages: the status code list does not mention RFC 2324."
+  }
+}

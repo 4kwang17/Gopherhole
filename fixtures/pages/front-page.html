@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Marrowby Gazette: front page</title>
+<link rel="stylesheet" href="/css/gazette.4c1e.css">
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.strand__title{display:flex;justify-content:space-between}
+.meta span+span::before,.meta time::before{content:" · "}
+</style>
+<script src="/js/gazette.9b2f.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a href="/" class="masthead__logo"><img src="/img/gazette-logo.svg" alt="The Marrowby Gazette"></a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="/town">Town</a></li>
+      <li><a href="/sport">Sport</a></li>
+      <li><a href="/weather">Weather</a></li>
+      <li><a href="/features">Features</a></li>
+    </ul>
+  </nav>
+  <form action="/search" method="get" role="search">
+    <label for="masthead-q" class="sr-only">Search the Gazette</label>
+    <input id="masthead-q" name="q" type="search" placeholder="Search">
+    <button type="submit">Go</button>
+  </form>
+</header>
+
+<main id="content">
+  <h1 class="sr-only">The Marrowby Gazette</h1>
+
+  <section class="lead">
+    <figure><img src="/img/ferry-at-dusk.jpg" alt="The evening ferry leaving the slipway at dusk"></figure>
+    <p class="kicker">Ferries</p>
+    <h2 class="lead__title"><a href="/town/ferry-timetable">Winter ferry timetable cuts the last crossing to 9pm</a></h2>
+    <p class="lead__standfirst">The operator says fewer than a dozen passengers used the late boat on most nights, but shift workers at the cannery want it back.</p>
+    <p class="meta"><span class="meta__author">By Oriel Tamsett</span><span class="meta__role">Town reporter</span><time datetime="2026-11-20">Friday 20 November 2026</time></p>
+  </section>
+
+  <section class="strand" aria-labelledby="strand-town">
+    <h2 id="strand-town" class="strand__title">Town<a href="/town" class="strand__more">All Town stories</a></h2>
+    <article class="card">
+      <p class="kicker">Planning</p>
+      <h3 class="card__title"><a href="/town/bakery-extension">Bakery on Cobble Row wins approval for a rear extension</a></h3>
+      <p class="card__standfirst">Councillors overruled their own officers after six neighbours spoke in favour of the plans at Tuesday's meeting.</p>
+      <p class="card__meta"><time datetime="2026-11-18">18 November 2026</time> · Wenna Pardoe</p>
+    </article>
+    <article class="card">
+      <a href="/town/clock-tower" class="card__link"><h3 class="card__title">The clock tower is ten minutes slow, and has been since June</h3></a>
+      <p class="card__standfirst">A replacement part has to be cast by hand.</p>
+    </article>
+  </section>
+
+  <section class="strand" aria-labelledby="strand-sport">
+    <h2 id="strand-sport" class="strand__title">Sport<a href="/sport" class="strand__more">All Sport stories</a></h2>
+    <article class="card">
+      <h3 class="card__title"><a href="/sport/chess-open">A fourteen-year-old wins the Marrowby Open on tie-break</a></h3>
+      <p class="card__standfirst">Short.</p>
+    </article>
+  </section>
+
+  <section class="strand" aria-labelledby="strand-weather">
+    <h2 id="strand-weather" class="strand__title">Weather<a href="/weather" class="strand__more">Full forecast</a></h2>
+    <p class="forecast">Showers clearing by noon, 9°C</p>
+  </section>
+
+  <section class="feature">
+    <h2>The long read</h2>
+    <p>Marrowby built its cannery in 1911, when the herring came close enough to the harbour to be landed twice a day. At its height the cannery employed four hundred people, most of them women, and its whistle set the hours of the whole town.</p>
+    <p>It closed in 1987. For twenty years the building stood empty, until a housing trust bought it for a pound and spent eleven years turning it into flats. This week the last of the original tenants told us what it was like to move into the room where her mother once packed fish.</p>
+    <p><a href="/features/cannery">Read the long read</a></p>
+  </section>
+
+  <section class="brief">
+    <h2>In brief</h2>
+    <div class="brief__item">
+      <h3>Library hours</h3>
+      <p>The library will close at 4pm on Wednesdays through January while its boiler is replaced, the council says.</p>
+    </div>
+    <div class="brief__item">
+      <h3>Lost dog found</h3>
+      <p>Biscuit, a twelve-year-old terrier missing since Sunday, was found asleep in a beach hut on Tuesday morning.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <h2>The Gazette</h2>
+  <ul>
+    <li><a href="/about">About us</a></li>
+    <li><a href="/contact">Contact the newsroom</a></li>
+    <li><a href="/privacy">Privacy</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<pre>Signal Lamp Working Group                                     O. Tamsett
+Memo: 42                                                       W. Pardoe
+Category: Informational                                    November 2026
+
+
+                        <span class="h1">The Lamp Relay Protocol</span>
+          <span class="h1">(passing short messages along a chain of lighthouses)</span>
+
+Status of this Memo
+
+   This memo describes an invented protocol, written to test a gateway.
+   It specifies nothing, and no lighthouse has ever used it.
+
+<span class="h2"><a class="selflink" id="section-1" href="#section-1">1</a>.  Introduction</span>
+
+   Lighthouses along a coast can pass short messages by lamp.  Each
+   keeper reads the flashes from the lighthouse to the south and repeats
+   them to the lighthouse to the north, so that a message crosses forty
+   miles of coast in well under an hour.  The chain works because of a
+
+
+
+<span class="grey">Tamsett &amp; Pardoe                                               [Page 1]</span></pre>
+<hr class='noprint'/><!--NewPage--><pre class='newpage'><span id="page-2" ></span>
+<span class="grey"><a href="./memo42">Memo 42</a>                      Lamp Relay                  November 2026</span>
+
+
+   single rule: a keeper never changes a message, even to correct it.
+
+<span class="h2"><a class="selflink" id="section-2" href="#section-2">2</a>.  Messages</span>
+
+   A message is a line of up to forty letters, sent one letter at a
+   time.  The keeper who starts a message is its sender.
+
+<span class="h3"><a class="selflink" id="section-2.1" href="#section-2.1">2.1</a>  Message types</span>
+
+   The first letter of a message gives its type:
+
+<span class="h2"><a class="selflink" id="section-0" href="#section-0">0</a>   A plain message.</span>
+<span class="h2">    Repeat it as it is.</span>
+
+<span class="h2"><a class="selflink" id="section-1" href="#section-1">1</a>   A storm warning.</span>
+<span class="h2">    Repeat it twice, and ring the bell.</span>
+
+<span class="h2"><a class="selflink" id="section-2" href="#section-2">2</a>   A request for a reply.</span>
+
+<span class="h2"><a class="selflink" id="section-3" href="#section-3">3</a>   A reply.  </span>Send it back the way the request came.
+
+<span class="h2"><a class="selflink" id="section-4" href="#section-4">4</a>   An acknowledgement that a reply arrived.</span>
+
+   No other types are defined.
+
+
+
+<span class="grey">Tamsett &amp; Pardoe                                               [Page 2]</span></pre>
+<hr class='noprint'/><!--NewPage--><pre class='newpage'><span id="page-3" ></span>
+<span class="grey"><a href="./memo42">Memo 42</a>                      Lamp Relay                  November 2026</span>
+
+
+<span class="h3"><a class="selflink" id="section-2.2" href="#section-2.2">2.2</a>  Timing</span>
+
+   Each flash lasts one second, and letters are three seconds apart.  A
+   keeper who misses a letter waits for the sender to repeat the whole
+   message at the next hour.
+
+<span class="h2"><a class="selflink" id="section-3" href="#section-3">3</a>.  Security Considerations</span>
+
+   Anyone with a lamp can send a message.  Keepers should not act on a
+   storm warning that the coastguard has not also announced.
+
+<span class="h2"><a class="selflink" id="section-4" href="#section-4">4</a>.  Keepers of the lamps and the</span>
+<span class="h2">    people who taught them</span>
+
+   The authors thank the keepers of the northern chain for their notes.
+</pre>

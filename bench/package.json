@@ -1,0 +1,22 @@
+{
+  "name": "@gopherhole/bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@gopherhole/adapter-web": "*",
+    "@gopherhole/core": "*",
+    "@gopherhole/demo-site": "*",
+    "@gopherhole/server": "*",
+    "linkedom": "^0.18.15",
+    "turndown": "^7.2.5"
+  },
+  "scripts": {
+    "bench": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/turndown": "^5.0.6"
+  }
+}

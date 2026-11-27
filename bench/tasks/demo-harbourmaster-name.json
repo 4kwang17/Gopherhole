@@ -1,0 +1,24 @@
+{
+  "id": "demo-harbourmaster-name",
+  "site": "demo",
+  "question": "What is the name of Brackenhythe’s harbourmaster?",
+  "startUrl": "https://demo/",
+  "answer": "Jonah Treloar",
+  "acceptable": [
+    "Jonah Treloar",
+    "Captain Jonah Treloar",
+    "Treloar"
+  ],
+  "route": [
+    "https://demo/",
+    "https://demo/search?sort=relevance&q=harbourmaster",
+    "https://demo/life/letters-to-the-editor"
+  ],
+  "verification": {
+    "kind": "demo-fact",
+    "factId": "harbourmaster-name",
+    "page": "https://demo/life/letters-to-the-editor",
+    "search": "easiest",
+    "note": "Generated from demoFacts in @gopherhole/demo-site (npm run bench -- tasks). The demo-site tests check that the answer is in the visible text of the page and that the route exists."
+  }
+}
