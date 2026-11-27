@@ -23,11 +23,15 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 
 ## Not done
 
-1. **Kiro use.** Required by the rules; nothing has been done in Kiro yet.
-2. **Benchmark run with a model.** Needs an API key and a decision on model and budget.
-3. **Deployment.** `Dockerfile` and `fly.toml` are written but have never been run.
-4. **Git and GitHub.** No repository exists yet. The rules need a public GitHub repository with the license visible and `.kiro/` committed.
-5. **Submission materials.** Video, write-up, blog post, social post.
+1. **Kiro use.** Required by the rules; nothing has been done in Kiro yet. The Kiro CLI (3.6.2) is installed but not signed in.
+2. **Benchmark run with a model.** Decided: a pilot first (one run per arm on a few tasks), then a decision on the full run from the measured cost. Waiting for an API key in `.env`.
+3. **Deployment.** Decided: Google Cloud, on a Compute Engine VM. Waiting for the gcloud CLI and a project with billing.
+4. **GitHub.** A local git repository exists with the pre-Kiro state committed. Nothing is pushed. The rules need a public GitHub repository with the license visible and `.kiro/` committed.
+5. **Submission materials.** A first draft of the video script is in `docs/video-script.md`. Write-up, blog post and social post are not started.
+
+## Competing entries
+
+Found on Devpost on 28 November, already submitted to Kiroween 2026: at least two gateways that turn web pages into Gopher menus (one with a bloat meter, both speaking real Gopher) and a Gopher browser. Neither gateway targets AI agents or offers MCP tools. So "web page to Gopher menu" is not the differentiator. Lead with what only this entry has: the MCP tools with token budgets, the measured comparison against a markdown reader, and the hidden-instruction table. Consider entering Frankenstein (a 1991 protocol stitched to MCP agents) instead of Resurrection; decide before submitting.
 
 ## Kiro
 
@@ -45,6 +49,7 @@ Real work that is still open and suits Kiro:
 
 ## Benchmark run
 
+- The key goes in `.env` at the repository root (`ANTHROPIC_API_KEY=`), which git ignores. The benchmark and the server both read that file.
 - `npm run bench -- run` prints the plan and stops. It executes only with `--confirm`.
 - The model is `BENCH_MODEL` (default `claude-opus-5-5`). The plan's rough upper estimate for the full set (20 tasks, 3 arms, 3 runs) is about 61 million input tokens, nearly all of it from the raw-HTML arm; at Opus 5.5 list prices that is roughly $390. A first pass with `--runs 1` or `--tasks` costs far less.
 - Fix the task list before the first full run and do not trim it afterwards.
@@ -53,10 +58,20 @@ Real work that is still open and suits Kiro:
 
 ## Deployment
 
-1. Pick a host with a raw TCP port (Fly.io or a small VM). Port 70 on Fly needs a dedicated IPv4 address.
+Google Cloud, on a Compute Engine VM. Cloud Run cannot be used for the Gopher port: its public ingress is HTTP and gRPC only, and custom TCP is reachable only from inside a VPC (checked in Google's container contract page on 28 November).
+
+- The free tier lists one e2-micro VM per month in us-west1, us-central1 or us-east1, with 30 GB of standard disk and 1 GB of outbound transfer from North America (destinations in Australia and China excluded). That page does not say whether the public IPv4 address is covered; check the price before creating anything.
+- The server bundle runs without `node_modules`, so the VM needs only Node.js, `packages/server/dist/main.js`, `apps/web/dist` and `bench/results`.
+- Open TCP 70 for Gopher and 80/443 for the web client. Binding port 70 needs either a capability on the service or a redirect to 7070.
+
+Steps:
+
+1. Create the VM and firewall rules (billable; confirm cost first).
 2. Set `GOPHER_PUBLIC_HOST` to the real hostname and `REPO_URL` to the GitHub URL (it goes into the User-Agent).
 3. Check each allowlisted site's robots.txt and terms before making the gateway public.
 4. Done when `printf '\r\n' | nc <host> 70` returns the root menu from outside.
+
+`Dockerfile` and `fly.toml` remain in the repository, untested, as an alternative.
 
 ## Schedule
 
