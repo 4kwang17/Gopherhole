@@ -23,7 +23,7 @@ All three arms get their pages through the same gateway fetch (`Gateway.source` 
 ## Measuring
 
 - Record per run: input tokens, output tokens, tool calls, wall-clock time, final answer, and whether the answer was correct. Token counts come from the model API's usage fields.
-- Run each task at least 3 times per arm and report the median, with the spread.
+- Run each task at least 3 times in the markdown and Gopherhole arms and report the median, with the spread. The raw HTML arm runs once per task: in the pilot it was 93% of the cost, and its role is the reference point, not the comparison. This was decided on cost before the full run, and the summary shows the run count beside every figure.
 - Save every raw trace in `bench/results/`. Summary tables are generated from the traces by a script, never typed by hand.
 
 ## Results that need no model

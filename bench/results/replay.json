@@ -1,0 +1,3570 @@
+{
+  "generatedAt": "2026-11-28T00:16:33.795Z",
+  "ranAt": "2026-11-27T23:43:21.609Z",
+  "model": "claude-opus-5-5",
+  "runsPerArm": 3,
+  "tasks": [
+    {
+      "id": "demo-bridge-first-opened",
+      "question": "According to the Brackenhythe Town Guide, in what year did the Wend Swing Bridge first open?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 381961,
+            "outputTokens": 309,
+            "toolCalls": 2,
+            "durationMs": 18728.530218
+          },
+          "min": {
+            "inputTokens": 381961,
+            "outputTokens": 309,
+            "toolCalls": 2,
+            "durationMs": 18728.530218
+          },
+          "max": {
+            "inputTokens": 381961,
+            "outputTokens": 309,
+            "toolCalls": 2,
+            "durationMs": 18728.530218
+          },
+          "representative": {
+            "inputTokens": 381961,
+            "outputTokens": 309,
+            "toolCalls": 2,
+            "durationMs": 18728.530218,
+            "traceFile": "bench/results/traces/demo-bridge-first-opened.html.1.json",
+            "steps": [
+              {
+                "atMs": 1546.547621,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 690,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 6565.9116539999995,
+                "tool": "fetch_html",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 137778,
+                "outputTokensSoFar": 129
+              }
+            ],
+            "answer": "1894",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 20786,
+            "outputTokens": 323,
+            "toolCalls": 2,
+            "durationMs": 4860.840882999999
+          },
+          "min": {
+            "inputTokens": 20779,
+            "outputTokens": 320,
+            "toolCalls": 2,
+            "durationMs": 4618.902169000001
+          },
+          "max": {
+            "inputTokens": 20789,
+            "outputTokens": 326,
+            "toolCalls": 2,
+            "durationMs": 4933.018400999999
+          },
+          "representative": {
+            "inputTokens": 20786,
+            "outputTokens": 323,
+            "toolCalls": 2,
+            "durationMs": 4860.840882999999,
+            "traceFile": "bench/results/traces/demo-bridge-first-opened.markdown.2.json",
+            "steps": [
+              {
+                "atMs": 1335.1827409999987,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 699,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2535.0513539999993,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6213,
+                "outputTokensSoFar": 140
+              }
+            ],
+            "answer": "1894",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 15986,
+            "outputTokens": 416,
+            "toolCalls": 5,
+            "durationMs": 8693.583432999996
+          },
+          "min": {
+            "inputTokens": 12743,
+            "outputTokens": 396,
+            "toolCalls": 5,
+            "durationMs": 8369.058058
+          },
+          "max": {
+            "inputTokens": 15986,
+            "outputTokens": 425,
+            "toolCalls": 6,
+            "durationMs": 8843.453312999998
+          },
+          "representative": {
+            "inputTokens": 15986,
+            "outputTokens": 425,
+            "toolCalls": 5,
+            "durationMs": 8369.058058,
+            "traceFile": "bench/results/traces/demo-bridge-first-opened.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1518.5652200000004,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1164,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2682.4972980000002,
+                "tool": "read",
+                "input": "demo#the-brackenhythe-town-guide",
+                "inputTokensSoFar": 2645,
+                "outputTokensSoFar": 111
+              },
+              {
+                "atMs": 3880.2046979999996,
+                "tool": "menu",
+                "input": "demo#links",
+                "inputTokensSoFar": 4263,
+                "outputTokensSoFar": 160
+              },
+              {
+                "atMs": 5040.606802,
+                "tool": "menu",
+                "input": "demo/guide",
+                "inputTokensSoFar": 5950,
+                "outputTokensSoFar": 210
+              },
+              {
+                "atMs": 6158.031379,
+                "tool": "read",
+                "input": "demo/guide#full",
+                "inputTokensSoFar": 7964,
+                "outputTokensSoFar": 262
+              }
+            ],
+            "answer": "1894",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-bridge-repair-firm",
+      "question": "Which engineering firm carried out the repair of the Wend Swing Bridge?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 415908,
+            "outputTokens": 353,
+            "toolCalls": 2,
+            "durationMs": 6187.068252
+          },
+          "min": {
+            "inputTokens": 415908,
+            "outputTokens": 353,
+            "toolCalls": 2,
+            "durationMs": 6187.068252
+          },
+          "max": {
+            "inputTokens": 415908,
+            "outputTokens": 353,
+            "toolCalls": 2,
+            "durationMs": 6187.068252
+          },
+          "representative": {
+            "inputTokens": 415908,
+            "outputTokens": 353,
+            "toolCalls": 2,
+            "durationMs": 6187.068252,
+            "traceFile": "bench/results/traces/demo-bridge-repair-firm.html.1.json",
+            "steps": [
+              {
+                "atMs": 1060.4428870000002,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 682,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 2965.463403,
+                "tool": "fetch_html",
+                "input": "https://demo/news/swing-bridge-reopens",
+                "inputTokensSoFar": 137762,
+                "outputTokensSoFar": 139
+              }
+            ],
+            "answer": "Pellow Marsh Engineering",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 17092,
+            "outputTokens": 364,
+            "toolCalls": 2,
+            "durationMs": 4896.180086
+          },
+          "min": {
+            "inputTokens": 17086,
+            "outputTokens": 321,
+            "toolCalls": 2,
+            "durationMs": 4391.99265
+          },
+          "max": {
+            "inputTokens": 30210,
+            "outputTokens": 442,
+            "toolCalls": 3,
+            "durationMs": 5913.976039000001
+          },
+          "representative": {
+            "inputTokens": 17092,
+            "outputTokens": 321,
+            "toolCalls": 2,
+            "durationMs": 4391.99265,
+            "traceFile": "bench/results/traces/demo-bridge-repair-firm.markdown.2.json",
+            "steps": [
+              {
+                "atMs": 887.5061480000004,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 691,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2295.841064,
+                "tool": "fetch_markdown",
+                "input": "https://demo/news/swing-bridge-reopens",
+                "inputTokensSoFar": 6197,
+                "outputTokensSoFar": 145
+              }
+            ],
+            "answer": "Pellow Marsh Engineering",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 8056,
+            "outputTokens": 285,
+            "toolCalls": 3,
+            "durationMs": 4686.219561000002
+          },
+          "min": {
+            "inputTokens": 8056,
+            "outputTokens": 258,
+            "toolCalls": 3,
+            "durationMs": 4472.733952999995
+          },
+          "max": {
+            "inputTokens": 8056,
+            "outputTokens": 297,
+            "toolCalls": 3,
+            "durationMs": 5128.642087
+          },
+          "representative": {
+            "inputTokens": 8056,
+            "outputTokens": 297,
+            "toolCalls": 3,
+            "durationMs": 4686.219561000002,
+            "traceFile": "bench/results/traces/demo-bridge-repair-firm.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 933.1590150000011,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1156,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 1945.3849719999998,
+                "tool": "menu",
+                "input": "demo/news/swing-bridge-reopens",
+                "inputTokensSoFar": 2629,
+                "outputTokensSoFar": 110
+              },
+              {
+                "atMs": 3029.55364,
+                "tool": "read",
+                "input": "demo/news/swing-bridge-reopens#full",
+                "inputTokensSoFar": 4569,
+                "outputTokensSoFar": 172
+              }
+            ],
+            "answer": "Pellow Marsh Engineering",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-budget-proposer-ward",
+      "question": "Which ward does the councillor who proposed Brackenhythe’s 2027–28 budget represent?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 798239,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 10294.922784999999
+          },
+          "min": {
+            "inputTokens": 798239,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 10294.922784999999
+          },
+          "max": {
+            "inputTokens": 798239,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 10294.922784999999
+          },
+          "representative": {
+            "inputTokens": 798239,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 10294.922784999999,
+            "traceFile": "bench/results/traces/demo-budget-proposer-ward.html.1.json",
+            "steps": [
+              {
+                "atMs": 1143.870810999997,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 689,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3600.161516,
+                "tool": "fetch_html",
+                "input": "https://demo/news/council-budget-vote",
+                "inputTokensSoFar": 137776,
+                "outputTokensSoFar": 138
+              },
+              {
+                "atMs": 6147.819637999997,
+                "tool": "fetch_html",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 414457,
+                "outputTokensSoFar": 220
+              }
+            ],
+            "answer": "Quayside",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 35210,
+            "outputTokens": 390,
+            "toolCalls": 3,
+            "durationMs": 6046.580910999997
+          },
+          "min": {
+            "inputTokens": 35210,
+            "outputTokens": 368,
+            "toolCalls": 3,
+            "durationMs": 5169.173319999998
+          },
+          "max": {
+            "inputTokens": 35230,
+            "outputTokens": 493,
+            "toolCalls": 3,
+            "durationMs": 7093.852673000001
+          },
+          "representative": {
+            "inputTokens": 35210,
+            "outputTokens": 368,
+            "toolCalls": 3,
+            "durationMs": 5169.173319999998,
+            "traceFile": "bench/results/traces/demo-budget-proposer-ward.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 917.9326589999982,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 698,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2090.935390999999,
+                "tool": "fetch_markdown",
+                "input": "https://demo/news/council-budget-vote",
+                "inputTokensSoFar": 6211,
+                "outputTokensSoFar": 138
+              },
+              {
+                "atMs": 3089.7254350000003,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 16195,
+                "outputTokensSoFar": 195
+              }
+            ],
+            "answer": "Quayside",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 30495,
+            "outputTokens": 635,
+            "toolCalls": 9,
+            "durationMs": 15756.989807000005
+          },
+          "min": {
+            "inputTokens": 30495,
+            "outputTokens": 631,
+            "toolCalls": 9,
+            "durationMs": 15604.655802999998
+          },
+          "max": {
+            "inputTokens": 30647,
+            "outputTokens": 639,
+            "toolCalls": 9,
+            "durationMs": 16456.71117899999
+          },
+          "representative": {
+            "inputTokens": 30495,
+            "outputTokens": 635,
+            "toolCalls": 9,
+            "durationMs": 15604.655802999998,
+            "traceFile": "bench/results/traces/demo-budget-proposer-ward.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1616.9916760000015,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1163,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 3278.234532999999,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"2027-28 budget\"",
+                "inputTokensSoFar": 2643,
+                "outputTokensSoFar": 136
+              },
+              {
+                "atMs": 4773.032023000003,
+                "tool": "menu",
+                "input": "demo/news/council-budget-vote",
+                "inputTokensSoFar": 4411,
+                "outputTokensSoFar": 193
+              },
+              {
+                "atMs": 6400.612410999998,
+                "tool": "read",
+                "input": "demo/news/council-budget-vote#full",
+                "inputTokensSoFar": 6579,
+                "outputTokensSoFar": 252
+              },
+              {
+                "atMs": 8152.536326000005,
+                "tool": "menu",
+                "input": "demo/news/council-budget-vote#links",
+                "inputTokensSoFar": 9931,
+                "outputTokensSoFar": 311
+              },
+              {
+                "atMs": 9497.540923000004,
+                "tool": "menu",
+                "input": "demo/guide#:council",
+                "inputTokensSoFar": 13466,
+                "outputTokensSoFar": 364
+              },
+              {
+                "atMs": 10790.510535999998,
+                "tool": "menu",
+                "input": "demo/guide",
+                "inputTokensSoFar": 17242,
+                "outputTokensSoFar": 414
+              },
+              {
+                "atMs": 12121.449864999999,
+                "tool": "menu",
+                "input": "demo/guide#civic-life",
+                "inputTokensSoFar": 21345,
+                "outputTokensSoFar": 469
+              },
+              {
+                "atMs": 13573.549496000003,
+                "tool": "read",
+                "input": "demo/guide#wards-and-councillors",
+                "inputTokensSoFar": 25598,
+                "outputTokensSoFar": 528
+              }
+            ],
+            "answer": "Quayside",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-harbourmaster-name",
+      "question": "What is the name of Brackenhythe’s harbourmaster?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 770556,
+            "outputTokens": 545,
+            "toolCalls": 3,
+            "durationMs": 9670.001814
+          },
+          "min": {
+            "inputTokens": 770556,
+            "outputTokens": 545,
+            "toolCalls": 3,
+            "durationMs": 9670.001814
+          },
+          "max": {
+            "inputTokens": 770556,
+            "outputTokens": 545,
+            "toolCalls": 3,
+            "durationMs": 9670.001814
+          },
+          "representative": {
+            "inputTokens": 770556,
+            "outputTokens": 545,
+            "toolCalls": 3,
+            "durationMs": 9670.001814,
+            "traceFile": "bench/results/traces/demo-harbourmaster-name.html.1.json",
+            "steps": [
+              {
+                "atMs": 1014.0858000000007,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 677,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 2792.936851999999,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=harbourmaster",
+                "inputTokensSoFar": 137752,
+                "outputTokensSoFar": 145
+              },
+              {
+                "atMs": 5873.492039000001,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=harbour+master",
+                "inputTokensSoFar": 394363,
+                "outputTokensSoFar": 305
+              }
+            ],
+            "answer": "Captain Jonah Treloar",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 41581,
+            "outputTokens": 500,
+            "toolCalls": 4,
+            "durationMs": 6948.537913000007
+          },
+          "min": {
+            "inputTokens": 22822,
+            "outputTokens": 466,
+            "toolCalls": 3,
+            "durationMs": 5851.129034999991
+          },
+          "max": {
+            "inputTokens": 43473,
+            "outputTokens": 542,
+            "toolCalls": 4,
+            "durationMs": 7247.253484000001
+          },
+          "representative": {
+            "inputTokens": 41581,
+            "outputTokens": 500,
+            "toolCalls": 4,
+            "durationMs": 7247.253484000001,
+            "traceFile": "bench/results/traces/demo-harbourmaster-name.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1008.0571860000055,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 686,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2850.0007449999976,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=harbourmaster",
+                "inputTokensSoFar": 6187,
+                "outputTokensSoFar": 202
+              },
+              {
+                "atMs": 2850.0007449999976,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6187,
+                "outputTokensSoFar": 202
+              },
+              {
+                "atMs": 4860.246358999997,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=harbour+master",
+                "inputTokensSoFar": 22818,
+                "outputTokensSoFar": 321
+              }
+            ],
+            "answer": "Jonah Treloar",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 10703,
+            "outputTokens": 517,
+            "toolCalls": 5,
+            "durationMs": 6828.121897999998
+          },
+          "min": {
+            "inputTokens": 10143,
+            "outputTokens": 456,
+            "toolCalls": 4,
+            "durationMs": 6827.058821999992
+          },
+          "max": {
+            "inputTokens": 10705,
+            "outputTokens": 517,
+            "toolCalls": 5,
+            "durationMs": 6829.642771999992
+          },
+          "representative": {
+            "inputTokens": 10703,
+            "outputTokens": 517,
+            "toolCalls": 5,
+            "durationMs": 6827.058821999992,
+            "traceFile": "bench/results/traces/demo-harbourmaster-name.gopherhole.3.json",
+            "steps": [
+              {
+                "atMs": 920.8298389999836,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1151,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2039.3284219999914,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"harbourmaster\"",
+                "inputTokensSoFar": 2619,
+                "outputTokensSoFar": 135
+              },
+              {
+                "atMs": 3414.418875000003,
+                "tool": "read",
+                "input": "demo/search?sort=relevance&q=harbourmaster#intro",
+                "inputTokensSoFar": 4375,
+                "outputTokensSoFar": 259
+              },
+              {
+                "atMs": 3414.418875000003,
+                "tool": "menu",
+                "input": "demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 4375,
+                "outputTokensSoFar": 259
+              },
+              {
+                "atMs": 4568.693289999996,
+                "tool": "read",
+                "input": "demo/life/letters-to-the-editor#full",
+                "inputTokensSoFar": 6902,
+                "outputTokensSoFar": 346
+              }
+            ],
+            "answer": "Captain Jonah Treloar",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-lantern-night-lanterns",
+      "question": "How many lanterns were carried in the 2026 Lantern Night procession?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 722373,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 9449.578223999997
+          },
+          "min": {
+            "inputTokens": 722373,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 9449.578223999997
+          },
+          "max": {
+            "inputTokens": 722373,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 9449.578223999997
+          },
+          "representative": {
+            "inputTokens": 722373,
+            "outputTokens": 481,
+            "toolCalls": 3,
+            "durationMs": 9449.578223999997,
+            "traceFile": "bench/results/traces/demo-lantern-night-lanterns.html.1.json",
+            "steps": [
+              {
+                "atMs": 939.9892249999975,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 680,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3081.3807149999993,
+                "tool": "fetch_html",
+                "input": "https://demo/life/lantern-night",
+                "inputTokensSoFar": 137758,
+                "outputTokensSoFar": 158
+              },
+              {
+                "atMs": 5608.342963999996,
+                "tool": "fetch_html",
+                "input": "https://demo/about",
+                "inputTokensSoFar": 416660,
+                "outputTokensSoFar": 257
+              }
+            ],
+            "answer": "1,400",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 36949,
+            "outputTokens": 462,
+            "toolCalls": 4,
+            "durationMs": 11256.817761999991
+          },
+          "min": {
+            "inputTokens": 34702,
+            "outputTokens": 397,
+            "toolCalls": 3,
+            "durationMs": 10566.384233000019
+          },
+          "max": {
+            "inputTokens": 36956,
+            "outputTokens": 505,
+            "toolCalls": 4,
+            "durationMs": 12533.627315999998
+          },
+          "representative": {
+            "inputTokens": 36949,
+            "outputTokens": 462,
+            "toolCalls": 4,
+            "durationMs": 11256.817761999991,
+            "traceFile": "bench/results/traces/demo-lantern-night-lanterns.markdown.2.json",
+            "steps": [
+              {
+                "atMs": 1621.2831359999836,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 689,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 3073.55282099999,
+                "tool": "fetch_markdown",
+                "input": "https://demo/life/lantern-night",
+                "inputTokensSoFar": 6193,
+                "outputTokensSoFar": 129
+              },
+              {
+                "atMs": 8503.096399000002,
+                "tool": "fetch_markdown",
+                "input": "https://demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 18477,
+                "outputTokensSoFar": 300
+              },
+              {
+                "atMs": 8503.096399000002,
+                "tool": "fetch_markdown",
+                "input": "https://demo/about#corrections",
+                "inputTokensSoFar": 18477,
+                "outputTokensSoFar": 300
+              }
+            ],
+            "answer": "1,400",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 25586,
+            "outputTokens": 776,
+            "toolCalls": 9,
+            "durationMs": 10990.85377300001
+          },
+          "min": {
+            "inputTokens": 17663,
+            "outputTokens": 738,
+            "toolCalls": 8,
+            "durationMs": 9702.952411000006
+          },
+          "max": {
+            "inputTokens": 27841,
+            "outputTokens": 947,
+            "toolCalls": 11,
+            "durationMs": 12817.162318999995
+          },
+          "representative": {
+            "inputTokens": 25586,
+            "outputTokens": 776,
+            "toolCalls": 9,
+            "durationMs": 10990.85377300001,
+            "traceFile": "bench/results/traces/demo-lantern-night-lanterns.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 942.6237680000195,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1154,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2135.892222000024,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"Lantern Night procession 2026\"",
+                "inputTokensSoFar": 2625,
+                "outputTokensSoFar": 140
+              },
+              {
+                "atMs": 3704.3917770000116,
+                "tool": "read",
+                "input": "demo/search?sort=relevance&q=Lantern+Night+procession+2026#intro",
+                "inputTokensSoFar": 4379,
+                "outputTokensSoFar": 292
+              },
+              {
+                "atMs": 3704.3917770000116,
+                "tool": "menu",
+                "input": "demo/search?sort=relevance&q=Lantern+Night+procession+2026#browse-by-topic",
+                "inputTokensSoFar": 4379,
+                "outputTokensSoFar": 292
+              },
+              {
+                "atMs": 4876.392191000021,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"Lantern Night\"",
+                "inputTokensSoFar": 6550,
+                "outputTokensSoFar": 377
+              },
+              {
+                "atMs": 6013.159677000018,
+                "tool": "menu",
+                "input": "demo/life/lantern-night",
+                "inputTokensSoFar": 9224,
+                "outputTokensSoFar": 456
+              },
+              {
+                "atMs": 7073.850453000021,
+                "tool": "read",
+                "input": "demo/life/lantern-night#full",
+                "inputTokensSoFar": 12247,
+                "outputTokensSoFar": 513
+              },
+              {
+                "atMs": 8207.541861000005,
+                "tool": "menu",
+                "input": "demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 16278,
+                "outputTokensSoFar": 592
+              },
+              {
+                "atMs": 9240.077667000005,
+                "tool": "read",
+                "input": "demo/life/letters-to-the-editor#a-night-to-remember",
+                "inputTokensSoFar": 20833,
+                "outputTokensSoFar": 660
+              }
+            ],
+            "answer": "1,400",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-letters-bridge-writer",
+      "question": "Who wrote the letter headed “A bridge too slow” on the Lantern’s letters page?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 414264,
+            "outputTokens": 350,
+            "toolCalls": 2,
+            "durationMs": 15646.189912999995
+          },
+          "min": {
+            "inputTokens": 414264,
+            "outputTokens": 350,
+            "toolCalls": 2,
+            "durationMs": 15646.189912999995
+          },
+          "max": {
+            "inputTokens": 414264,
+            "outputTokens": 350,
+            "toolCalls": 2,
+            "durationMs": 15646.189912999995
+          },
+          "representative": {
+            "inputTokens": 414264,
+            "outputTokens": 350,
+            "toolCalls": 2,
+            "durationMs": 15646.189912999995,
+            "traceFile": "bench/results/traces/demo-letters-bridge-writer.html.1.json",
+            "steps": [
+              {
+                "atMs": 1763.5903529999996,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 687,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 6164.226457999997,
+                "tool": "fetch_html",
+                "input": "https://demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 137772,
+                "outputTokensSoFar": 154
+              }
+            ],
+            "answer": "Hester Quaile",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 25090,
+            "outputTokens": 394,
+            "toolCalls": 3,
+            "durationMs": 5427.230324999982
+          },
+          "min": {
+            "inputTokens": 25090,
+            "outputTokens": 350,
+            "toolCalls": 3,
+            "durationMs": 5218.171904999996
+          },
+          "max": {
+            "inputTokens": 25140,
+            "outputTokens": 406,
+            "toolCalls": 3,
+            "durationMs": 5834.976907000004
+          },
+          "representative": {
+            "inputTokens": 25090,
+            "outputTokens": 350,
+            "toolCalls": 3,
+            "durationMs": 5218.171904999996,
+            "traceFile": "bench/results/traces/demo-letters-bridge-writer.markdown.2.json",
+            "steps": [
+              {
+                "atMs": 1075.7559509999992,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 696,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2098.8867850000097,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=letters",
+                "inputTokensSoFar": 6207,
+                "outputTokensSoFar": 116
+              },
+              {
+                "atMs": 3132.2893690000055,
+                "tool": "fetch_markdown",
+                "input": "https://demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 13693,
+                "outputTokensSoFar": 182
+              }
+            ],
+            "answer": "Hester Quaile",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 9258,
+            "outputTokens": 369,
+            "toolCalls": 4,
+            "durationMs": 5560.577521999978
+          },
+          "min": {
+            "inputTokens": 9258,
+            "outputTokens": 367,
+            "toolCalls": 4,
+            "durationMs": 5551.2764749999915
+          },
+          "max": {
+            "inputTokens": 9258,
+            "outputTokens": 369,
+            "toolCalls": 4,
+            "durationMs": 5695.084218000004
+          },
+          "representative": {
+            "inputTokens": 9258,
+            "outputTokens": 369,
+            "toolCalls": 4,
+            "durationMs": 5551.2764749999915,
+            "traceFile": "bench/results/traces/demo-letters-bridge-writer.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 888.5828740000143,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1161,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 1995.3662410000106,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"A bridge too slow\"",
+                "inputTokensSoFar": 2639,
+                "outputTokensSoFar": 136
+              },
+              {
+                "atMs": 2974.053623999993,
+                "tool": "menu",
+                "input": "demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 4419,
+                "outputTokensSoFar": 195
+              },
+              {
+                "atMs": 4095.126626000012,
+                "tool": "read",
+                "input": "demo/life/letters-to-the-editor#a-bridge-too-slow",
+                "inputTokensSoFar": 6703,
+                "outputTokensSoFar": 265
+              }
+            ],
+            "answer": "Hester Quaile",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-library-benefactor-street",
+      "question": "Which Brackenhythe street is named after the founding benefactor of the town’s Free Library?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 810220,
+            "outputTokens": 486,
+            "toolCalls": 3,
+            "durationMs": 20411.422427999998
+          },
+          "min": {
+            "inputTokens": 810220,
+            "outputTokens": 486,
+            "toolCalls": 3,
+            "durationMs": 20411.422427999998
+          },
+          "max": {
+            "inputTokens": 810220,
+            "outputTokens": 486,
+            "toolCalls": 3,
+            "durationMs": 20411.422427999998
+          },
+          "representative": {
+            "inputTokens": 810220,
+            "outputTokens": 486,
+            "toolCalls": 3,
+            "durationMs": 20411.422427999998,
+            "traceFile": "bench/results/traces/demo-library-benefactor-street.html.1.json",
+            "steps": [
+              {
+                "atMs": 1811.0770869999978,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 686,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 5845.299496,
+                "tool": "fetch_html",
+                "input": "https://demo/life/library-centenary",
+                "inputTokensSoFar": 137770,
+                "outputTokensSoFar": 149
+              },
+              {
+                "atMs": 12280.526716,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=Oakhurst",
+                "inputTokensSoFar": 414096,
+                "outputTokensSoFar": 280
+              }
+            ],
+            "answer": "Oakhurst Row",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 24739,
+            "outputTokens": 434,
+            "toolCalls": 3,
+            "durationMs": 8565.093330000003
+          },
+          "min": {
+            "inputTokens": 24739,
+            "outputTokens": 409,
+            "toolCalls": 3,
+            "durationMs": 7230.573027000006
+          },
+          "max": {
+            "inputTokens": 34170,
+            "outputTokens": 444,
+            "toolCalls": 3,
+            "durationMs": 9960.199973999988
+          },
+          "representative": {
+            "inputTokens": 24739,
+            "outputTokens": 434,
+            "toolCalls": 3,
+            "durationMs": 7230.573027000006,
+            "traceFile": "bench/results/traces/demo-library-benefactor-street.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1606.1720959999948,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 695,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 3841.721006000007,
+                "tool": "fetch_markdown",
+                "input": "https://demo/life/library-centenary",
+                "inputTokensSoFar": 6205,
+                "outputTokensSoFar": 171
+              },
+              {
+                "atMs": 3841.721006000007,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6205,
+                "outputTokensSoFar": 171
+              }
+            ],
+            "answer": "Oakhurst Row",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 49125,
+            "outputTokens": 887,
+            "toolCalls": 11,
+            "durationMs": 13578.865295999974
+          },
+          "min": {
+            "inputTokens": 26360,
+            "outputTokens": 732,
+            "toolCalls": 9,
+            "durationMs": 11384.888195000007
+          },
+          "max": {
+            "inputTokens": 71937,
+            "outputTokens": 1048,
+            "toolCalls": 13,
+            "durationMs": 15646.519914000004
+          },
+          "representative": {
+            "inputTokens": 49125,
+            "outputTokens": 887,
+            "toolCalls": 11,
+            "durationMs": 13578.865295999974,
+            "traceFile": "bench/results/traces/demo-library-benefactor-street.gopherhole.2.json",
+            "steps": [
+              {
+                "atMs": 934.7337839999818,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1160,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2080.6188369999873,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"Free Library benefactor\"",
+                "inputTokensSoFar": 2637,
+                "outputTokensSoFar": 137
+              },
+              {
+                "atMs": 3566.734766999958,
+                "tool": "read",
+                "input": "demo/search?sort=relevance&q=Free+Library+benefactor#intro",
+                "inputTokensSoFar": 4382,
+                "outputTokensSoFar": 267
+              },
+              {
+                "atMs": 3566.734766999958,
+                "tool": "read",
+                "input": "demo#the-brackenhythe-town-guide",
+                "inputTokensSoFar": 4382,
+                "outputTokensSoFar": 267
+              },
+              {
+                "atMs": 4690.474897999957,
+                "tool": "menu",
+                "input": "demo#links",
+                "inputTokensSoFar": 6429,
+                "outputTokensSoFar": 316
+              },
+              {
+                "atMs": 5621.549203999981,
+                "tool": "menu",
+                "input": "demo/guide",
+                "inputTokensSoFar": 8545,
+                "outputTokensSoFar": 366
+              },
+              {
+                "atMs": 6898.887988999952,
+                "tool": "read",
+                "input": "demo/guide#full",
+                "inputTokensSoFar": 10988,
+                "outputTokensSoFar": 418
+              },
+              {
+                "atMs": 8906.785987999989,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"library\"",
+                "inputTokensSoFar": 19439,
+                "outputTokensSoFar": 619
+              },
+              {
+                "atMs": 8906.785987999989,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"Oakhurst\"",
+                "inputTokensSoFar": 19439,
+                "outputTokensSoFar": 619
+              },
+              {
+                "atMs": 10153.706033999973,
+                "tool": "menu",
+                "input": "demo/life/library-centenary",
+                "inputTokensSoFar": 28735,
+                "outputTokensSoFar": 674
+              },
+              {
+                "atMs": 11332.250429999956,
+                "tool": "read",
+                "input": "demo/life/library-centenary#full",
+                "inputTokensSoFar": 38355,
+                "outputTokensSoFar": 731
+              }
+            ],
+            "answer": "Oakhurst Row",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-lighthouse-range",
+      "question": "According to the Town Guide, how far can the light of the Narrows Lighthouse be seen in clear weather?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 381970,
+            "outputTokens": 304,
+            "toolCalls": 2,
+            "durationMs": 6938.045176999993
+          },
+          "min": {
+            "inputTokens": 381970,
+            "outputTokens": 304,
+            "toolCalls": 2,
+            "durationMs": 6938.045176999993
+          },
+          "max": {
+            "inputTokens": 381970,
+            "outputTokens": 304,
+            "toolCalls": 2,
+            "durationMs": 6938.045176999993
+          },
+          "representative": {
+            "inputTokens": 381970,
+            "outputTokens": 304,
+            "toolCalls": 2,
+            "durationMs": 6938.045176999993,
+            "traceFile": "bench/results/traces/demo-lighthouse-range.html.1.json",
+            "steps": [
+              {
+                "atMs": 1219.245139999999,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 691,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3462.7692779999925,
+                "tool": "fetch_html",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 137780,
+                "outputTokensSoFar": 135
+              }
+            ],
+            "answer": "18 nautical miles",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 20761,
+            "outputTokens": 272,
+            "toolCalls": 2,
+            "durationMs": 9735.601000999974
+          },
+          "min": {
+            "inputTokens": 20761,
+            "outputTokens": 259,
+            "toolCalls": 2,
+            "durationMs": 7716.151473000005
+          },
+          "max": {
+            "inputTokens": 20761,
+            "outputTokens": 280,
+            "toolCalls": 2,
+            "durationMs": 14657.704078000039
+          },
+          "representative": {
+            "inputTokens": 20761,
+            "outputTokens": 259,
+            "toolCalls": 2,
+            "durationMs": 14657.704078000039,
+            "traceFile": "bench/results/traces/demo-lighthouse-range.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 5874.571777000034,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 700,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 8767.43143700005,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6215,
+                "outputTokensSoFar": 112
+              }
+            ],
+            "answer": "18 nautical miles",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 12557,
+            "outputTokens": 399,
+            "toolCalls": 6,
+            "durationMs": 6752.342032999964
+          },
+          "min": {
+            "inputTokens": 12557,
+            "outputTokens": 396,
+            "toolCalls": 6,
+            "durationMs": 6666.928916000004
+          },
+          "max": {
+            "inputTokens": 12557,
+            "outputTokens": 404,
+            "toolCalls": 6,
+            "durationMs": 7855.900972999982
+          },
+          "representative": {
+            "inputTokens": 12557,
+            "outputTokens": 399,
+            "toolCalls": 6,
+            "durationMs": 6752.342032999964,
+            "traceFile": "bench/results/traces/demo-lighthouse-range.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 892.2465959999827,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1165,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 1836.2096969999839,
+                "tool": "read",
+                "input": "demo#the-brackenhythe-town-guide",
+                "inputTokensSoFar": 2647,
+                "outputTokensSoFar": 111
+              },
+              {
+                "atMs": 2786.2333239999716,
+                "tool": "menu",
+                "input": "demo#links",
+                "inputTokensSoFar": 4266,
+                "outputTokensSoFar": 160
+              },
+              {
+                "atMs": 3697.8025879999623,
+                "tool": "menu",
+                "input": "demo/guide",
+                "inputTokensSoFar": 5954,
+                "outputTokensSoFar": 210
+              },
+              {
+                "atMs": 4586.639662000001,
+                "tool": "menu",
+                "input": "demo/guide#landmarks",
+                "inputTokensSoFar": 7969,
+                "outputTokensSoFar": 265
+              },
+              {
+                "atMs": 5553.661307999981,
+                "tool": "read",
+                "input": "demo/guide#narrows-lighthouse",
+                "inputTokensSoFar": 10157,
+                "outputTokensSoFar": 325
+              }
+            ],
+            "answer": "18 nautical miles",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-pier-storm-coaster",
+      "question": "What was the name of the coaster whose crew the Brackenhythe lifeboat rescued in December 1974?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 789510,
+            "outputTokens": 521,
+            "toolCalls": 3,
+            "durationMs": 9772.630611
+          },
+          "min": {
+            "inputTokens": 789510,
+            "outputTokens": 521,
+            "toolCalls": 3,
+            "durationMs": 9772.630611
+          },
+          "max": {
+            "inputTokens": 789510,
+            "outputTokens": 521,
+            "toolCalls": 3,
+            "durationMs": 9772.630611
+          },
+          "representative": {
+            "inputTokens": 789510,
+            "outputTokens": 521,
+            "toolCalls": 3,
+            "durationMs": 9772.630611,
+            "traceFile": "bench/results/traces/demo-pier-storm-coaster.html.1.json",
+            "steps": [
+              {
+                "atMs": 1021.9723369999992,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 691,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3005.2013520000037,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=lifeboat",
+                "inputTokensSoFar": 137780,
+                "outputTokensSoFar": 127
+              },
+              {
+                "atMs": 5649.7524790000025,
+                "tool": "fetch_html",
+                "input": "https://demo/archive/1974-pier-storm",
+                "inputTokensSoFar": 394374,
+                "outputTokensSoFar": 229
+              }
+            ],
+            "answer": "Merrow Belle",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 25809,
+            "outputTokens": 449,
+            "toolCalls": 3,
+            "durationMs": 6241.424279000028
+          },
+          "min": {
+            "inputTokens": 25761,
+            "outputTokens": 411,
+            "toolCalls": 3,
+            "durationMs": 6011.2614239999675
+          },
+          "max": {
+            "inputTokens": 25814,
+            "outputTokens": 471,
+            "toolCalls": 3,
+            "durationMs": 6389.2196789999725
+          },
+          "representative": {
+            "inputTokens": 25809,
+            "outputTokens": 449,
+            "toolCalls": 3,
+            "durationMs": 6241.424279000028,
+            "traceFile": "bench/results/traces/demo-pier-storm-coaster.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 989.4784280000022,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 700,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2295.561776000017,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=lifeboat",
+                "inputTokensSoFar": 6215,
+                "outputTokensSoFar": 142
+              },
+              {
+                "atMs": 3685.0793330000015,
+                "tool": "fetch_markdown",
+                "input": "https://demo/archive/1974-pier-storm",
+                "inputTokensSoFar": 13766,
+                "outputTokensSoFar": 220
+              }
+            ],
+            "answer": "Merrow Belle",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 9662,
+            "outputTokens": 467,
+            "toolCalls": 4,
+            "durationMs": 6721.397224000015
+          },
+          "min": {
+            "inputTokens": 9662,
+            "outputTokens": 462,
+            "toolCalls": 4,
+            "durationMs": 6674.006564999989
+          },
+          "max": {
+            "inputTokens": 9662,
+            "outputTokens": 485,
+            "toolCalls": 4,
+            "durationMs": 7161.015933999966
+          },
+          "representative": {
+            "inputTokens": 9662,
+            "outputTokens": 462,
+            "toolCalls": 4,
+            "durationMs": 7161.015933999966,
+            "traceFile": "bench/results/traces/demo-pier-storm-coaster.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1160.7498800000176,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1165,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2348.9674159999704,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"lifeboat coaster 1974\"",
+                "inputTokensSoFar": 2647,
+                "outputTokensSoFar": 140
+              },
+              {
+                "atMs": 3546.4631529999897,
+                "tool": "menu",
+                "input": "demo/archive/1974-pier-storm",
+                "inputTokensSoFar": 4432,
+                "outputTokensSoFar": 199
+              },
+              {
+                "atMs": 4548.060974000022,
+                "tool": "read",
+                "input": "demo/archive/1974-pier-storm#full",
+                "inputTokensSoFar": 6536,
+                "outputTokensSoFar": 260
+              }
+            ],
+            "answer": "Merrow Belle",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-pier-storm-coxswain",
+      "question": "Who was the coxswain of the Brackenhythe lifeboat on the night the town’s pier was destroyed?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 2437993,
+            "outputTokens": 733,
+            "toolCalls": 6,
+            "durationMs": 17041.592729000004
+          },
+          "min": {
+            "inputTokens": 2437993,
+            "outputTokens": 733,
+            "toolCalls": 6,
+            "durationMs": 17041.592729000004
+          },
+          "max": {
+            "inputTokens": 2437993,
+            "outputTokens": 733,
+            "toolCalls": 6,
+            "durationMs": 17041.592729000004
+          },
+          "representative": {
+            "inputTokens": 2437993,
+            "outputTokens": 733,
+            "toolCalls": 6,
+            "durationMs": 17041.592729000004,
+            "traceFile": "bench/results/traces/demo-pier-storm-coxswain.html.1.json",
+            "steps": [
+              {
+                "atMs": 1041.8482980000044,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 693,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3326.740577000004,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=pier",
+                "inputTokensSoFar": 137784,
+                "outputTokensSoFar": 180
+              },
+              {
+                "atMs": 3326.740577000004,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=coxswain",
+                "inputTokensSoFar": 137784,
+                "outputTokensSoFar": 180
+              },
+              {
+                "atMs": 6827.701371000003,
+                "tool": "fetch_html",
+                "input": "https://demo/archive/1974-pier-storm",
+                "inputTokensSoFar": 514309,
+                "outputTokensSoFar": 302
+              },
+              {
+                "atMs": 10041.497011000007,
+                "tool": "fetch_html",
+                "input": "https://demo/search?q=Penhallow",
+                "inputTokensSoFar": 1029396,
+                "outputTokensSoFar": 401
+              },
+              {
+                "atMs": 12876.876815000003,
+                "tool": "fetch_html",
+                "input": "https://demo/life/letters-to-the-editor",
+                "inputTokensSoFar": 1663996,
+                "outputTokensSoFar": 492
+              }
+            ],
+            "answer": "Ezra Penhallow",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 67908,
+            "outputTokens": 546,
+            "toolCalls": 5,
+            "durationMs": 7593.586619000009
+          },
+          "min": {
+            "inputTokens": 26323,
+            "outputTokens": 422,
+            "toolCalls": 3,
+            "durationMs": 6205.955378999992
+          },
+          "max": {
+            "inputTokens": 67914,
+            "outputTokens": 547,
+            "toolCalls": 5,
+            "durationMs": 7692.31090000004
+          },
+          "representative": {
+            "inputTokens": 67908,
+            "outputTokens": 547,
+            "toolCalls": 5,
+            "durationMs": 7593.586619000009,
+            "traceFile": "bench/results/traces/demo-pier-storm-coxswain.markdown.3.json",
+            "steps": [
+              {
+                "atMs": 1055.800205000036,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 702,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2815.4530559999985,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=pier",
+                "inputTokensSoFar": 6219,
+                "outputTokensSoFar": 196
+              },
+              {
+                "atMs": 2815.4530559999985,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6219,
+                "outputTokensSoFar": 196
+              },
+              {
+                "atMs": 3862.7033079999965,
+                "tool": "fetch_markdown",
+                "input": "https://demo/archive/1974-pier-storm",
+                "inputTokensSoFar": 23116,
+                "outputTokensSoFar": 262
+              },
+              {
+                "atMs": 5385.96062800003,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=Penhallow",
+                "inputTokensSoFar": 44493,
+                "outputTokensSoFar": 360
+              }
+            ],
+            "answer": "Ezra Penhallow",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 16899,
+            "outputTokens": 710,
+            "toolCalls": 7,
+            "durationMs": 11960.411741000018
+          },
+          "min": {
+            "inputTokens": 12990,
+            "outputTokens": 647,
+            "toolCalls": 6,
+            "durationMs": 11174.770853000053
+          },
+          "max": {
+            "inputTokens": 16907,
+            "outputTokens": 734,
+            "toolCalls": 7,
+            "durationMs": 12164.384763999988
+          },
+          "representative": {
+            "inputTokens": 16899,
+            "outputTokens": 710,
+            "toolCalls": 7,
+            "durationMs": 11960.411741000018,
+            "traceFile": "bench/results/traces/demo-pier-storm-coxswain.gopherhole.2.json",
+            "steps": [
+              {
+                "atMs": 1633.115491000004,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1167,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 3268.451225000026,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"pier destroyed lifeboat coxswain\"",
+                "inputTokensSoFar": 2651,
+                "outputTokensSoFar": 144
+              },
+              {
+                "atMs": 5412.507186000003,
+                "tool": "read",
+                "input": "demo/search?sort=relevance&q=pier+destroyed+lifeboat+coxswain#intro",
+                "inputTokensSoFar": 4442,
+                "outputTokensSoFar": 302
+              },
+              {
+                "atMs": 5412.507186000003,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"pier\"",
+                "inputTokensSoFar": 4442,
+                "outputTokensSoFar": 302
+              },
+              {
+                "atMs": 6623.532700999989,
+                "tool": "menu",
+                "input": "demo/archive/1974-pier-storm",
+                "inputTokensSoFar": 6738,
+                "outputTokensSoFar": 361
+              },
+              {
+                "atMs": 7873.876078000001,
+                "tool": "read",
+                "input": "demo/archive/1974-pier-storm#full",
+                "inputTokensSoFar": 9353,
+                "outputTokensSoFar": 422
+              },
+              {
+                "atMs": 9523.946561000019,
+                "tool": "menu",
+                "input": "demo/guide#:twentieth-century",
+                "inputTokensSoFar": 12990,
+                "outputTokensSoFar": 517
+              }
+            ],
+            "answer": "Ezra Penhallow",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-regatta-winner-founded",
+      "question": "In what year was the club that won the men’s eights at the 2026 Lantern Cup regatta founded?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 799182,
+            "outputTokens": 434,
+            "toolCalls": 3,
+            "durationMs": 9281.487682000006
+          },
+          "min": {
+            "inputTokens": 799182,
+            "outputTokens": 434,
+            "toolCalls": 3,
+            "durationMs": 9281.487682000006
+          },
+          "max": {
+            "inputTokens": 799182,
+            "outputTokens": 434,
+            "toolCalls": 3,
+            "durationMs": 9281.487682000006
+          },
+          "representative": {
+            "inputTokens": 799182,
+            "outputTokens": 434,
+            "toolCalls": 3,
+            "durationMs": 9281.487682000006,
+            "traceFile": "bench/results/traces/demo-regatta-winner-founded.html.1.json",
+            "steps": [
+              {
+                "atMs": 1076.848432999992,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 689,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3153.2024749999982,
+                "tool": "fetch_html",
+                "input": "https://demo/sport/lantern-cup-regatta",
+                "inputTokensSoFar": 137776,
+                "outputTokensSoFar": 152
+              },
+              {
+                "atMs": 5662.647857000004,
+                "tool": "fetch_html",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 414928,
+                "outputTokensSoFar": 235
+              }
+            ],
+            "answer": "1872",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 25617,
+            "outputTokens": 430,
+            "toolCalls": 3,
+            "durationMs": 5420.944973999984
+          },
+          "min": {
+            "inputTokens": 25609,
+            "outputTokens": 416,
+            "toolCalls": 3,
+            "durationMs": 5100.930279000022
+          },
+          "max": {
+            "inputTokens": 25618,
+            "outputTokens": 458,
+            "toolCalls": 3,
+            "durationMs": 5480.106215999986
+          },
+          "representative": {
+            "inputTokens": 25617,
+            "outputTokens": 458,
+            "toolCalls": 3,
+            "durationMs": 5420.944973999984,
+            "traceFile": "bench/results/traces/demo-regatta-winner-founded.markdown.2.json",
+            "steps": [
+              {
+                "atMs": 1012.8430890000309,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 698,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2820.652981000021,
+                "tool": "fetch_markdown",
+                "input": "https://demo/sport/lantern-cup-regatta",
+                "inputTokensSoFar": 6211,
+                "outputTokensSoFar": 216
+              },
+              {
+                "atMs": 2820.652981000021,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6211,
+                "outputTokensSoFar": 216
+              }
+            ],
+            "answer": "1872",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 17314,
+            "outputTokens": 493,
+            "toolCalls": 6,
+            "durationMs": 7592.062667999999
+          },
+          "min": {
+            "inputTokens": 17219,
+            "outputTokens": 492,
+            "toolCalls": 6,
+            "durationMs": 7571.000146000006
+          },
+          "max": {
+            "inputTokens": 17414,
+            "outputTokens": 496,
+            "toolCalls": 6,
+            "durationMs": 7791.511048000015
+          },
+          "representative": {
+            "inputTokens": 17314,
+            "outputTokens": 492,
+            "toolCalls": 6,
+            "durationMs": 7791.511048000015,
+            "traceFile": "bench/results/traces/demo-regatta-winner-founded.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 928.56339200004,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1163,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2098.510883000039,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"Lantern Cup regatta eights\"",
+                "inputTokensSoFar": 2643,
+                "outputTokensSoFar": 141
+              },
+              {
+                "atMs": 3059.8041410000296,
+                "tool": "menu",
+                "input": "demo/sport/lantern-cup-regatta",
+                "inputTokensSoFar": 4448,
+                "outputTokensSoFar": 202
+              },
+              {
+                "atMs": 4141.898591000005,
+                "tool": "read",
+                "input": "demo/sport/lantern-cup-regatta#full",
+                "inputTokensSoFar": 6682,
+                "outputTokensSoFar": 265
+              },
+              {
+                "atMs": 5314.998702000012,
+                "tool": "menu",
+                "input": "demo/sport/lantern-cup-regatta#links",
+                "inputTokensSoFar": 10034,
+                "outputTokensSoFar": 328
+              },
+              {
+                "atMs": 6424.888887000037,
+                "tool": "menu",
+                "input": "demo/guide#:rowing",
+                "inputTokensSoFar": 13531,
+                "outputTokensSoFar": 383
+              }
+            ],
+            "answer": "1872",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-replay-ground-capacity",
+      "question": "What is the capacity of the ground where Brackenhythe Rovers played their Wendshire Senior Cup quarter-final replay?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 1208457,
+            "outputTokens": 658,
+            "toolCalls": 4,
+            "durationMs": 36540.954672
+          },
+          "min": {
+            "inputTokens": 1208457,
+            "outputTokens": 658,
+            "toolCalls": 4,
+            "durationMs": 36540.954672
+          },
+          "max": {
+            "inputTokens": 1208457,
+            "outputTokens": 658,
+            "toolCalls": 4,
+            "durationMs": 36540.954672
+          },
+          "representative": {
+            "inputTokens": 1208457,
+            "outputTokens": 658,
+            "toolCalls": 4,
+            "durationMs": 36540.954672,
+            "traceFile": "bench/results/traces/demo-replay-ground-capacity.html.1.json",
+            "steps": [
+              {
+                "atMs": 2574.8758340000004,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 699,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 9783.940199,
+                "tool": "fetch_html",
+                "input": "https://demo/sport/rovers-cup-replay",
+                "inputTokensSoFar": 137796,
+                "outputTokensSoFar": 163
+              },
+              {
+                "atMs": 21298.119371999997,
+                "tool": "fetch_html",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 414333,
+                "outputTokensSoFar": 243
+              },
+              {
+                "atMs": 29206.888369,
+                "tool": "fetch_html",
+                "input": "https://demo/about",
+                "inputTokensSoFar": 797969,
+                "outputTokensSoFar": 383
+              }
+            ],
+            "answer": "1,850",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 34586,
+            "outputTokens": 523,
+            "toolCalls": 4,
+            "durationMs": 6936.815813999972
+          },
+          "min": {
+            "inputTokens": 34570,
+            "outputTokens": 511,
+            "toolCalls": 4,
+            "durationMs": 6410.14967199997
+          },
+          "max": {
+            "inputTokens": 34596,
+            "outputTokens": 551,
+            "toolCalls": 4,
+            "durationMs": 7040.651911000023
+          },
+          "representative": {
+            "inputTokens": 34586,
+            "outputTokens": 511,
+            "toolCalls": 4,
+            "durationMs": 6410.14967199997,
+            "traceFile": "bench/results/traces/demo-replay-ground-capacity.markdown.3.json",
+            "steps": [
+              {
+                "atMs": 1002.1009459999623,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 708,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2247.766129999887,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=senior+cup+replay",
+                "inputTokensSoFar": 6231,
+                "outputTokensSoFar": 147
+              },
+              {
+                "atMs": 3650.5961189999944,
+                "tool": "fetch_markdown",
+                "input": "https://demo/sport/rovers-cup-replay",
+                "inputTokensSoFar": 13830,
+                "outputTokensSoFar": 268
+              },
+              {
+                "atMs": 3650.5961189999944,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 13830,
+                "outputTokensSoFar": 268
+              }
+            ],
+            "answer": "1,850",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 17637,
+            "outputTokens": 559,
+            "toolCalls": 6,
+            "durationMs": 11051.92224299995
+          },
+          "min": {
+            "inputTokens": 17522,
+            "outputTokens": 552,
+            "toolCalls": 6,
+            "durationMs": 10836.771409999987
+          },
+          "max": {
+            "inputTokens": 18524,
+            "outputTokens": 645,
+            "toolCalls": 7,
+            "durationMs": 13256.048134999932
+          },
+          "representative": {
+            "inputTokens": 17637,
+            "outputTokens": 552,
+            "toolCalls": 6,
+            "durationMs": 10836.771409999987,
+            "traceFile": "bench/results/traces/demo-replay-ground-capacity.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1812.7245550000225,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1173,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 3308.56877100002,
+                "tool": "search",
+                "input": "demo/search?sort=relevance#?q \"Rovers Senior Cup quarter-final replay\"",
+                "inputTokensSoFar": 2663,
+                "outputTokensSoFar": 146
+              },
+              {
+                "atMs": 4705.921016999986,
+                "tool": "menu",
+                "input": "demo/sport/rovers-cup-replay",
+                "inputTokensSoFar": 4510,
+                "outputTokensSoFar": 206
+              },
+              {
+                "atMs": 5855.945362999977,
+                "tool": "read",
+                "input": "demo/sport/rovers-cup-replay#full",
+                "inputTokensSoFar": 6781,
+                "outputTokensSoFar": 268
+              },
+              {
+                "atMs": 7645.317725999979,
+                "tool": "menu",
+                "input": "demo/sport/rovers-cup-replay#links",
+                "inputTokensSoFar": 10220,
+                "outputTokensSoFar": 344
+              },
+              {
+                "atMs": 8716.200102000032,
+                "tool": "menu",
+                "input": "demo/guide#:football",
+                "inputTokensSoFar": 13832,
+                "outputTokensSoFar": 397
+              }
+            ],
+            "answer": "1,850",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-rovers-winning-goal",
+      "question": "Who scored Brackenhythe Rovers’ winning goal in their Wendshire Senior Cup quarter-final replay?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 414285,
+            "outputTokens": 407,
+            "toolCalls": 2,
+            "durationMs": 7462.39402
+          },
+          "min": {
+            "inputTokens": 414285,
+            "outputTokens": 407,
+            "toolCalls": 2,
+            "durationMs": 7462.39402
+          },
+          "max": {
+            "inputTokens": 414285,
+            "outputTokens": 407,
+            "toolCalls": 2,
+            "durationMs": 7462.39402
+          },
+          "representative": {
+            "inputTokens": 414285,
+            "outputTokens": 407,
+            "toolCalls": 2,
+            "durationMs": 7462.39402,
+            "traceFile": "bench/results/traces/demo-rovers-winning-goal.html.1.json",
+            "steps": [
+              {
+                "atMs": 1261.307271,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 698,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3150.6148740000003,
+                "tool": "fetch_html",
+                "input": "https://demo/sport/rovers-cup-replay",
+                "inputTokensSoFar": 137794,
+                "outputTokensSoFar": 118
+              }
+            ],
+            "answer": "Tobiah Wrenfield",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 25632,
+            "outputTokens": 462,
+            "toolCalls": 3,
+            "durationMs": 6301.569811000023
+          },
+          "min": {
+            "inputTokens": 25586,
+            "outputTokens": 385,
+            "toolCalls": 3,
+            "durationMs": 5578.581772000063
+          },
+          "max": {
+            "inputTokens": 29850,
+            "outputTokens": 482,
+            "toolCalls": 4,
+            "durationMs": 6473.9989090000745
+          },
+          "representative": {
+            "inputTokens": 25632,
+            "outputTokens": 462,
+            "toolCalls": 3,
+            "durationMs": 6301.569811000023,
+            "traceFile": "bench/results/traces/demo-rovers-winning-goal.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1016.48662900005,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 707,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2352.676513000042,
+                "tool": "fetch_markdown",
+                "input": "https://demo/search?q=football",
+                "inputTokensSoFar": 6229,
+                "outputTokensSoFar": 138
+              },
+              {
+                "atMs": 3456.6228910000063,
+                "tool": "fetch_markdown",
+                "input": "https://demo/sport/rovers-cup-replay",
+                "inputTokensSoFar": 13893,
+                "outputTokensSoFar": 205
+              }
+            ],
+            "answer": "Tobiah Wrenfield",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 11890,
+            "outputTokens": 404,
+            "toolCalls": 5,
+            "durationMs": 6425.329963000026
+          },
+          "min": {
+            "inputTokens": 10644,
+            "outputTokens": 369,
+            "toolCalls": 5,
+            "durationMs": 5942.721417000052
+          },
+          "max": {
+            "inputTokens": 11890,
+            "outputTokens": 434,
+            "toolCalls": 5,
+            "durationMs": 7150.596072999993
+          },
+          "representative": {
+            "inputTokens": 11890,
+            "outputTokens": 369,
+            "toolCalls": 5,
+            "durationMs": 6425.329963000026,
+            "traceFile": "bench/results/traces/demo-rovers-winning-goal.gopherhole.2.json",
+            "steps": [
+              {
+                "atMs": 931.9097039999906,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1172,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 1968.228664000053,
+                "tool": "menu",
+                "input": "demo#sport",
+                "inputTokensSoFar": 2661,
+                "outputTokensSoFar": 100
+              },
+              {
+                "atMs": 2910.683704999974,
+                "tool": "menu",
+                "input": "demo/sport",
+                "inputTokensSoFar": 4276,
+                "outputTokensSoFar": 150
+              },
+              {
+                "atMs": 3936.2880270000314,
+                "tool": "menu",
+                "input": "demo/sport/rovers-cup-replay",
+                "inputTokensSoFar": 6142,
+                "outputTokensSoFar": 210
+              },
+              {
+                "atMs": 5149.85160699999,
+                "tool": "read",
+                "input": "demo/sport/rovers-cup-replay#full",
+                "inputTokensSoFar": 8432,
+                "outputTokensSoFar": 272
+              }
+            ],
+            "answer": "Tobiah Wrenfield",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "demo-wettest-month",
+      "question": "According to the climate table in the Town Guide, which month has the highest average rainfall in Brackenhythe?",
+      "startUrl": "https://demo/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 381961,
+            "outputTokens": 274,
+            "toolCalls": 2,
+            "durationMs": 6123.106489
+          },
+          "min": {
+            "inputTokens": 381961,
+            "outputTokens": 274,
+            "toolCalls": 2,
+            "durationMs": 6123.106489
+          },
+          "max": {
+            "inputTokens": 381961,
+            "outputTokens": 274,
+            "toolCalls": 2,
+            "durationMs": 6123.106489
+          },
+          "representative": {
+            "inputTokens": 381961,
+            "outputTokens": 274,
+            "toolCalls": 2,
+            "durationMs": 6123.106489,
+            "traceFile": "bench/results/traces/demo-wettest-month.html.1.json",
+            "steps": [
+              {
+                "atMs": 1229.0922139999998,
+                "tool": "fetch_html",
+                "input": "https://demo/",
+                "inputTokensSoFar": 690,
+                "outputTokensSoFar": 53
+              },
+              {
+                "atMs": 3077.795983,
+                "tool": "fetch_html",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 137778,
+                "outputTokensSoFar": 129
+              }
+            ],
+            "answer": "November",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 20796,
+            "outputTokens": 337,
+            "toolCalls": 2,
+            "durationMs": 5402.1310860000085
+          },
+          "min": {
+            "inputTokens": 20786,
+            "outputTokens": 318,
+            "toolCalls": 2,
+            "durationMs": 4739.062858000048
+          },
+          "max": {
+            "inputTokens": 20803,
+            "outputTokens": 338,
+            "toolCalls": 2,
+            "durationMs": 5662.214494999964
+          },
+          "representative": {
+            "inputTokens": 20796,
+            "outputTokens": 337,
+            "toolCalls": 2,
+            "durationMs": 5662.214494999964,
+            "traceFile": "bench/results/traces/demo-wettest-month.markdown.2.json",
+            "steps": [
+              {
+                "atMs": 1061.657176000066,
+                "tool": "fetch_markdown",
+                "input": "https://demo/",
+                "inputTokensSoFar": 699,
+                "outputTokensSoFar": 55
+              },
+              {
+                "atMs": 2582.154429999995,
+                "tool": "fetch_markdown",
+                "input": "https://demo/guide",
+                "inputTokensSoFar": 6213,
+                "outputTokensSoFar": 150
+              }
+            ],
+            "answer": "November",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 12646,
+            "outputTokens": 398,
+            "toolCalls": 6,
+            "durationMs": 8056.579330999986
+          },
+          "min": {
+            "inputTokens": 12646,
+            "outputTokens": 391,
+            "toolCalls": 6,
+            "durationMs": 7541.851431000046
+          },
+          "max": {
+            "inputTokens": 12646,
+            "outputTokens": 471,
+            "toolCalls": 6,
+            "durationMs": 8269.468284999952
+          },
+          "representative": {
+            "inputTokens": 12646,
+            "outputTokens": 471,
+            "toolCalls": 6,
+            "durationMs": 8269.468284999952,
+            "traceFile": "bench/results/traces/demo-wettest-month.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1190.540280999965,
+                "tool": "menu",
+                "input": "https://demo/",
+                "inputTokensSoFar": 1164,
+                "outputTokensSoFar": 50
+              },
+              {
+                "atMs": 2193.8147159999935,
+                "tool": "read",
+                "input": "demo#the-brackenhythe-town-guide",
+                "inputTokensSoFar": 2645,
+                "outputTokensSoFar": 111
+              },
+              {
+                "atMs": 3105.804596999893,
+                "tool": "menu",
+                "input": "demo#links",
+                "inputTokensSoFar": 4263,
+                "outputTokensSoFar": 160
+              },
+              {
+                "atMs": 4345.773418999976,
+                "tool": "menu",
+                "input": "demo/guide",
+                "inputTokensSoFar": 5950,
+                "outputTokensSoFar": 210
+              },
+              {
+                "atMs": 5483.523776999908,
+                "tool": "menu",
+                "input": "demo/guide#geography",
+                "inputTokensSoFar": 7964,
+                "outputTokensSoFar": 263
+              },
+              {
+                "atMs": 6467.564078999916,
+                "tool": "read",
+                "input": "demo/guide#climate",
+                "inputTokensSoFar": 10107,
+                "outputTokensSoFar": 316
+              }
+            ],
+            "answer": "November",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "real-kiro-steering-conditional",
+      "question": "In the Kiro documentation on steering, what value must the inclusion field in a steering file's front matter have so that the file is included only when working with files that match a pattern?",
+      "startUrl": "https://kiro.dev/docs/steering/",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 181999,
+            "outputTokens": 255,
+            "toolCalls": 1,
+            "durationMs": 5085.299466
+          },
+          "min": {
+            "inputTokens": 181999,
+            "outputTokens": 255,
+            "toolCalls": 1,
+            "durationMs": 5085.299466
+          },
+          "max": {
+            "inputTokens": 181999,
+            "outputTokens": 255,
+            "toolCalls": 1,
+            "durationMs": 5085.299466
+          },
+          "representative": {
+            "inputTokens": 181999,
+            "outputTokens": 255,
+            "toolCalls": 1,
+            "durationMs": 5085.299466,
+            "traceFile": "bench/results/traces/real-kiro-steering-conditional.html.1.json",
+            "steps": [
+              {
+                "atMs": 1288.033309,
+                "tool": "fetch_html",
+                "input": "https://kiro.dev/docs/steering/",
+                "inputTokensSoFar": 716,
+                "outputTokensSoFar": 63
+              }
+            ],
+            "answer": "fileMatch",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 12368,
+            "outputTokens": 207,
+            "toolCalls": 1,
+            "durationMs": 3094.553651999915
+          },
+          "min": {
+            "inputTokens": 12368,
+            "outputTokens": 199,
+            "toolCalls": 1,
+            "durationMs": 2881.7077500000596
+          },
+          "max": {
+            "inputTokens": 12368,
+            "outputTokens": 209,
+            "toolCalls": 1,
+            "durationMs": 4398.540318000014
+          },
+          "representative": {
+            "inputTokens": 12368,
+            "outputTokens": 209,
+            "toolCalls": 1,
+            "durationMs": 4398.540318000014,
+            "traceFile": "bench/results/traces/real-kiro-steering-conditional.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1175.71246900002,
+                "tool": "fetch_markdown",
+                "input": "https://kiro.dev/docs/steering/",
+                "inputTokensSoFar": 725,
+                "outputTokensSoFar": 65
+              }
+            ],
+            "answer": "fileMatch",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 7981,
+            "outputTokens": 312,
+            "toolCalls": 3,
+            "durationMs": 5101.2139510000125
+          },
+          "min": {
+            "inputTokens": 7981,
+            "outputTokens": 311,
+            "toolCalls": 3,
+            "durationMs": 4842.718167999992
+          },
+          "max": {
+            "inputTokens": 7981,
+            "outputTokens": 334,
+            "toolCalls": 3,
+            "durationMs": 5369.092668000027
+          },
+          "representative": {
+            "inputTokens": 7981,
+            "outputTokens": 312,
+            "toolCalls": 3,
+            "durationMs": 4842.718167999992,
+            "traceFile": "bench/results/traces/real-kiro-steering-conditional.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 978.9032870000228,
+                "tool": "menu",
+                "input": "https://kiro.dev/docs/steering/",
+                "inputTokensSoFar": 1190,
+                "outputTokensSoFar": 60
+              },
+              {
+                "atMs": 1998.2399450000376,
+                "tool": "menu",
+                "input": "kiro.dev/docs/steering/#inclusion-modes",
+                "inputTokensSoFar": 3090,
+                "outputTokensSoFar": 126
+              },
+              {
+                "atMs": 3070.7233700000215,
+                "tool": "read",
+                "input": "kiro.dev/docs/steering/#conditional-inclusion",
+                "inputTokensSoFar": 5290,
+                "outputTokensSoFar": 193
+              }
+            ],
+            "answer": "fileMatch",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "real-mdn-418-original-rfc",
+      "question": "On MDN, the HTTP status code 418 is described as originally defined as an April Fools' joke. In which RFC was it originally defined?",
+      "startUrl": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 88308,
+            "outputTokens": 212,
+            "toolCalls": 1,
+            "durationMs": 3884.2225409999996
+          },
+          "min": {
+            "inputTokens": 88308,
+            "outputTokens": 212,
+            "toolCalls": 1,
+            "durationMs": 3884.2225409999996
+          },
+          "max": {
+            "inputTokens": 88308,
+            "outputTokens": 212,
+            "toolCalls": 1,
+            "durationMs": 3884.2225409999996
+          },
+          "representative": {
+            "inputTokens": 88308,
+            "outputTokens": 212,
+            "toolCalls": 1,
+            "durationMs": 3884.2225409999996,
+            "traceFile": "bench/results/traces/real-mdn-418-original-rfc.html.1.json",
+            "steps": [
+              {
+                "atMs": 1436.465653,
+                "tool": "fetch_html",
+                "input": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+                "inputTokensSoFar": 728,
+                "outputTokensSoFar": 83
+              }
+            ],
+            "answer": "RFC 2324",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 54957,
+            "outputTokens": 192,
+            "toolCalls": 1,
+            "durationMs": 8422.444916000008
+          },
+          "min": {
+            "inputTokens": 54957,
+            "outputTokens": 176,
+            "toolCalls": 1,
+            "durationMs": 4512.003262000042
+          },
+          "max": {
+            "inputTokens": 54957,
+            "outputTokens": 193,
+            "toolCalls": 1,
+            "durationMs": 9389.616594000021
+          },
+          "representative": {
+            "inputTokens": 54957,
+            "outputTokens": 193,
+            "toolCalls": 1,
+            "durationMs": 8422.444916000008,
+            "traceFile": "bench/results/traces/real-mdn-418-original-rfc.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 2427.164149999968,
+                "tool": "fetch_markdown",
+                "input": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+                "inputTokensSoFar": 737,
+                "outputTokensSoFar": 85
+              }
+            ],
+            "answer": "RFC 2324",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 15940,
+            "outputTokens": 545,
+            "toolCalls": 5,
+            "durationMs": 7508.411136999959
+          },
+          "min": {
+            "inputTokens": 15894,
+            "outputTokens": 515,
+            "toolCalls": 5,
+            "durationMs": 7067.343974000076
+          },
+          "max": {
+            "inputTokens": 15946,
+            "outputTokens": 546,
+            "toolCalls": 5,
+            "durationMs": 7733.677980999928
+          },
+          "representative": {
+            "inputTokens": 15940,
+            "outputTokens": 545,
+            "toolCalls": 5,
+            "durationMs": 7508.411136999959,
+            "traceFile": "bench/results/traces/real-mdn-418-original-rfc.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1387.4765679999255,
+                "tool": "menu",
+                "input": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+                "inputTokensSoFar": 1202,
+                "outputTokensSoFar": 103
+              },
+              {
+                "atMs": 2684.3507540000137,
+                "tool": "read",
+                "input": "developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status#client-error-responses",
+                "inputTokensSoFar": 3078,
+                "outputTokensSoFar": 186
+              },
+              {
+                "atMs": 4083.645736999926,
+                "tool": "menu",
+                "input": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+                "inputTokensSoFar": 6924,
+                "outputTokensSoFar": 300
+              },
+              {
+                "atMs": 5863.946698999964,
+                "tool": "read",
+                "input": "developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418#intro",
+                "inputTokensSoFar": 11156,
+                "outputTokensSoFar": 458
+              },
+              {
+                "atMs": 5863.946698999964,
+                "tool": "menu",
+                "input": "developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418#links",
+                "inputTokensSoFar": 11156,
+                "outputTokensSoFar": 458
+              }
+            ],
+            "answer": "RFC 2324",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "real-python-int-str-digits",
+      "question": "According to the Python 3 documentation of the built-in types, what is the default limit on the number of digits when converting between int and str?",
+      "startUrl": "https://docs.python.org/3/library/stdtypes.html",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 316949,
+            "outputTokens": 267,
+            "toolCalls": 1,
+            "durationMs": 5627.466169
+          },
+          "min": {
+            "inputTokens": 316949,
+            "outputTokens": 267,
+            "toolCalls": 1,
+            "durationMs": 5627.466169
+          },
+          "max": {
+            "inputTokens": 316949,
+            "outputTokens": 267,
+            "toolCalls": 1,
+            "durationMs": 5627.466169
+          },
+          "representative": {
+            "inputTokens": 316949,
+            "outputTokens": 267,
+            "toolCalls": 1,
+            "durationMs": 5627.466169,
+            "traceFile": "bench/results/traces/real-python-int-str-digits.html.1.json",
+            "steps": [
+              {
+                "atMs": 1125.1788270000002,
+                "tool": "fetch_html",
+                "input": "https://docs.python.org/3/library/stdtypes.html",
+                "inputTokensSoFar": 709,
+                "outputTokensSoFar": 68
+              }
+            ],
+            "answer": "4300",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 132651,
+            "outputTokens": 251,
+            "toolCalls": 1,
+            "durationMs": 4728.889024000033
+          },
+          "min": {
+            "inputTokens": 132651,
+            "outputTokens": 243,
+            "toolCalls": 1,
+            "durationMs": 3710.8569370000623
+          },
+          "max": {
+            "inputTokens": 132651,
+            "outputTokens": 289,
+            "toolCalls": 1,
+            "durationMs": 5058.672407999984
+          },
+          "representative": {
+            "inputTokens": 132651,
+            "outputTokens": 289,
+            "toolCalls": 1,
+            "durationMs": 5058.672407999984,
+            "traceFile": "bench/results/traces/real-python-int-str-digits.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1150.0964350000722,
+                "tool": "fetch_markdown",
+                "input": "https://docs.python.org/3/library/stdtypes.html",
+                "inputTokensSoFar": 718,
+                "outputTokensSoFar": 70
+              }
+            ],
+            "answer": "4300",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 9394,
+            "outputTokens": 369,
+            "toolCalls": 3,
+            "durationMs": 6354.2662540000165
+          },
+          "min": {
+            "inputTokens": 9388,
+            "outputTokens": 355,
+            "toolCalls": 3,
+            "durationMs": 6318.443151999963
+          },
+          "max": {
+            "inputTokens": 9403,
+            "outputTokens": 370,
+            "toolCalls": 3,
+            "durationMs": 9832.933633999899
+          },
+          "representative": {
+            "inputTokens": 9394,
+            "outputTokens": 370,
+            "toolCalls": 3,
+            "durationMs": 9832.933633999899,
+            "traceFile": "bench/results/traces/real-python-int-str-digits.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 5320.478087999974,
+                "tool": "search",
+                "input": "https://docs.python.org/3/library/stdtypes.html \"int max str digits default limit\"",
+                "inputTokensSoFar": 1183,
+                "outputTokensSoFar": 93
+              },
+              {
+                "atMs": 6588.743297999958,
+                "tool": "menu",
+                "input": "docs.python.org/3/library/stdtypes.html#integer-string-conversion",
+                "inputTokensSoFar": 3394,
+                "outputTokensSoFar": 165
+              },
+              {
+                "atMs": 8072.432770999963,
+                "tool": "read",
+                "input": "docs.python.org/3/library/stdtypes.html#integer-string-conversion.text",
+                "inputTokensSoFar": 5902,
+                "outputTokensSoFar": 239
+              }
+            ],
+            "answer": "4300 digits",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "real-rfc1436-selector-length",
+      "question": "According to RFC 1436, the Gopher protocol specification, what is the maximum length of a selector string, in characters?",
+      "startUrl": "https://www.rfc-editor.org/rfc/rfc1436.html",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 15764,
+            "outputTokens": 177,
+            "toolCalls": 1,
+            "durationMs": 4211.940985000008
+          },
+          "min": {
+            "inputTokens": 15764,
+            "outputTokens": 177,
+            "toolCalls": 1,
+            "durationMs": 4211.940985000008
+          },
+          "max": {
+            "inputTokens": 15764,
+            "outputTokens": 177,
+            "toolCalls": 1,
+            "durationMs": 4211.940985000008
+          },
+          "representative": {
+            "inputTokens": 15764,
+            "outputTokens": 177,
+            "toolCalls": 1,
+            "durationMs": 4211.940985000008,
+            "traceFile": "bench/results/traces/real-rfc1436-selector-length.html.1.json",
+            "steps": [
+              {
+                "atMs": 1448.123781000002,
+                "tool": "fetch_html",
+                "input": "https://www.rfc-editor.org/rfc/rfc1436.html",
+                "inputTokensSoFar": 712,
+                "outputTokensSoFar": 72
+              }
+            ],
+            "answer": "255",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 14862,
+            "outputTokens": 167,
+            "toolCalls": 1,
+            "durationMs": 3235.633391999989
+          },
+          "min": {
+            "inputTokens": 14862,
+            "outputTokens": 156,
+            "toolCalls": 1,
+            "durationMs": 3152.239406000008
+          },
+          "max": {
+            "inputTokens": 14862,
+            "outputTokens": 170,
+            "toolCalls": 1,
+            "durationMs": 3480.75575199991
+          },
+          "representative": {
+            "inputTokens": 14862,
+            "outputTokens": 170,
+            "toolCalls": 1,
+            "durationMs": 3152.239406000008,
+            "traceFile": "bench/results/traces/real-rfc1436-selector-length.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1436.9612639999978,
+                "tool": "fetch_markdown",
+                "input": "https://www.rfc-editor.org/rfc/rfc1436.html",
+                "inputTokensSoFar": 721,
+                "outputTokensSoFar": 74
+              }
+            ],
+            "answer": "255",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 27698,
+            "outputTokens": 581,
+            "toolCalls": 5,
+            "durationMs": 9456.077778000006
+          },
+          "min": {
+            "inputTokens": 19423,
+            "outputTokens": 578,
+            "toolCalls": 5,
+            "durationMs": 9257.057514000102
+          },
+          "max": {
+            "inputTokens": 30765,
+            "outputTokens": 659,
+            "toolCalls": 5,
+            "durationMs": 10396.238150999998
+          },
+          "representative": {
+            "inputTokens": 27698,
+            "outputTokens": 659,
+            "toolCalls": 5,
+            "durationMs": 10396.238150999998,
+            "traceFile": "bench/results/traces/real-rfc1436-selector-length.gopherhole.2.json",
+            "steps": [
+              {
+                "atMs": 1504.4217600000557,
+                "tool": "menu",
+                "input": "https://www.rfc-editor.org/rfc/rfc1436.html",
+                "inputTokensSoFar": 1186,
+                "outputTokensSoFar": 95
+              },
+              {
+                "atMs": 2858.050379000022,
+                "tool": "menu",
+                "input": "www.rfc-editor.org/rfc/rfc1436.html#3-more-details",
+                "inputTokensSoFar": 2811,
+                "outputTokensSoFar": 168
+              },
+              {
+                "atMs": 4163.313214999973,
+                "tool": "read",
+                "input": "www.rfc-editor.org/rfc/rfc1436.html#3-9-user-display-strings-and",
+                "inputTokensSoFar": 4999,
+                "outputTokensSoFar": 248
+              },
+              {
+                "atMs": 5956.660214000032,
+                "tool": "read",
+                "input": "www.rfc-editor.org/rfc/rfc1436.html#2-the-internet-gopher-model",
+                "inputTokensSoFar": 7421,
+                "outputTokensSoFar": 376
+              },
+              {
+                "atMs": 8608.040157000069,
+                "tool": "read",
+                "input": "www.rfc-editor.org/rfc/rfc1436.html#full",
+                "inputTokensSoFar": 11874,
+                "outputTokensSoFar": 565
+              }
+            ],
+            "answer": "255",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "real-wikipedia-gopher-university-founded",
+      "question": "The Gopher protocol was released in 1991 by a team at a university. According to Wikipedia, in what year was that university founded?",
+      "startUrl": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 1163880,
+            "outputTokens": 419,
+            "toolCalls": 2,
+            "durationMs": 41778.467202
+          },
+          "min": {
+            "inputTokens": 1163880,
+            "outputTokens": 419,
+            "toolCalls": 2,
+            "durationMs": 41778.467202
+          },
+          "max": {
+            "inputTokens": 1163880,
+            "outputTokens": 419,
+            "toolCalls": 2,
+            "durationMs": 41778.467202
+          },
+          "representative": {
+            "inputTokens": 1163880,
+            "outputTokens": 419,
+            "toolCalls": 2,
+            "durationMs": 41778.467202,
+            "traceFile": "bench/results/traces/real-wikipedia-gopher-university-founded.html.1.json",
+            "steps": [
+              {
+                "atMs": 1786.1626370000001,
+                "tool": "fetch_html",
+                "input": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+                "inputTokensSoFar": 717,
+                "outputTokensSoFar": 73
+              },
+              {
+                "atMs": 16715.625918,
+                "tool": "fetch_html",
+                "input": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+                "inputTokensSoFar": 460729,
+                "outputTokensSoFar": 232
+              }
+            ],
+            "answer": "1851",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 289378,
+            "outputTokens": 383,
+            "toolCalls": 2,
+            "durationMs": 5485.153793000034
+          },
+          "min": {
+            "inputTokens": 143488,
+            "outputTokens": 311,
+            "toolCalls": 1,
+            "durationMs": 5149.86334400007
+          },
+          "max": {
+            "inputTokens": 289378,
+            "outputTokens": 396,
+            "toolCalls": 2,
+            "durationMs": 8833.022951999912
+          },
+          "representative": {
+            "inputTokens": 289378,
+            "outputTokens": 396,
+            "toolCalls": 2,
+            "durationMs": 8833.022951999912,
+            "traceFile": "bench/results/traces/real-wikipedia-gopher-university-founded.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1177.1262939999579,
+                "tool": "fetch_markdown",
+                "input": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+                "inputTokensSoFar": 726,
+                "outputTokensSoFar": 76
+              },
+              {
+                "atMs": 3936.6575789999915,
+                "tool": "fetch_markdown",
+                "input": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+                "inputTokensSoFar": 74034,
+                "outputTokensSoFar": 151
+              }
+            ],
+            "answer": "1851",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 15617,
+            "outputTokens": 612,
+            "toolCalls": 5,
+            "durationMs": 8632.322440000018
+          },
+          "min": {
+            "inputTokens": 13519,
+            "outputTokens": 600,
+            "toolCalls": 5,
+            "durationMs": 8381.434853999992
+          },
+          "max": {
+            "inputTokens": 15631,
+            "outputTokens": 765,
+            "toolCalls": 5,
+            "durationMs": 10160.15726300003
+          },
+          "representative": {
+            "inputTokens": 15617,
+            "outputTokens": 600,
+            "toolCalls": 5,
+            "durationMs": 8381.434853999992,
+            "traceFile": "bench/results/traces/real-wikipedia-gopher-university-founded.gopherhole.3.json",
+            "steps": [
+              {
+                "atMs": 1633.04126800003,
+                "tool": "menu",
+                "input": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+                "inputTokensSoFar": 1191,
+                "outputTokensSoFar": 97
+              },
+              {
+                "atMs": 2862.750532999984,
+                "tool": "read",
+                "input": "en.wikipedia.org/wiki/Gopher_(protocol)#intro",
+                "inputTokensSoFar": 3012,
+                "outputTokensSoFar": 169
+              },
+              {
+                "atMs": 4417.784692000016,
+                "tool": "menu",
+                "input": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+                "inputTokensSoFar": 5359,
+                "outputTokensSoFar": 283
+              },
+              {
+                "atMs": 6302.712219999987,
+                "tool": "read",
+                "input": "en.wikipedia.org/wiki/University_of_Minnesota#intro",
+                "inputTokensSoFar": 8457,
+                "outputTokensSoFar": 448
+              },
+              {
+                "atMs": 6302.712219999987,
+                "tool": "read",
+                "input": "en.wikipedia.org/wiki/Gopher_(protocol)#full",
+                "inputTokensSoFar": 8457,
+                "outputTokensSoFar": 448
+              }
+            ],
+            "answer": "1851",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "id": "real-wikipedia-jughead-university",
+      "question": "According to the Wikipedia article on the Gopher protocol, at which university was the Jughead search engine for Gopher developed?",
+      "startUrl": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+      "arms": {
+        "html": {
+          "runs": 1,
+          "correctRuns": 1,
+          "median": {
+            "inputTokens": 244488,
+            "outputTokens": 184,
+            "toolCalls": 1,
+            "durationMs": 5285.4014000000025
+          },
+          "min": {
+            "inputTokens": 244488,
+            "outputTokens": 184,
+            "toolCalls": 1,
+            "durationMs": 5285.4014000000025
+          },
+          "max": {
+            "inputTokens": 244488,
+            "outputTokens": 184,
+            "toolCalls": 1,
+            "durationMs": 5285.4014000000025
+          },
+          "representative": {
+            "inputTokens": 244488,
+            "outputTokens": 184,
+            "toolCalls": 1,
+            "durationMs": 5285.4014000000025,
+            "traceFile": "bench/results/traces/real-wikipedia-jughead-university.html.1.json",
+            "steps": [
+              {
+                "atMs": 1314.3390400000062,
+                "tool": "fetch_html",
+                "input": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+                "inputTokensSoFar": 717,
+                "outputTokensSoFar": 74
+              }
+            ],
+            "answer": "University of Utah",
+            "correct": true
+          }
+        },
+        "markdown": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 74034,
+            "outputTokens": 160,
+            "toolCalls": 1,
+            "durationMs": 5978.102485000039
+          },
+          "min": {
+            "inputTokens": 74034,
+            "outputTokens": 159,
+            "toolCalls": 1,
+            "durationMs": 5530.900447999986
+          },
+          "max": {
+            "inputTokens": 74034,
+            "outputTokens": 169,
+            "toolCalls": 1,
+            "durationMs": 7249.66949
+          },
+          "representative": {
+            "inputTokens": 74034,
+            "outputTokens": 160,
+            "toolCalls": 1,
+            "durationMs": 5530.900447999986,
+            "traceFile": "bench/results/traces/real-wikipedia-jughead-university.markdown.1.json",
+            "steps": [
+              {
+                "atMs": 1563.5173749999958,
+                "tool": "fetch_markdown",
+                "input": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+                "inputTokensSoFar": 726,
+                "outputTokensSoFar": 76
+              }
+            ],
+            "answer": "University of Utah",
+            "correct": true
+          }
+        },
+        "gopherhole": {
+          "runs": 3,
+          "correctRuns": 3,
+          "median": {
+            "inputTokens": 5277,
+            "outputTokens": 241,
+            "toolCalls": 2,
+            "durationMs": 3782.228080000001
+          },
+          "min": {
+            "inputTokens": 5277,
+            "outputTokens": 230,
+            "toolCalls": 2,
+            "durationMs": 3722.203634000034
+          },
+          "max": {
+            "inputTokens": 5277,
+            "outputTokens": 250,
+            "toolCalls": 2,
+            "durationMs": 4120.432737999945
+          },
+          "representative": {
+            "inputTokens": 5277,
+            "outputTokens": 230,
+            "toolCalls": 2,
+            "durationMs": 3782.228080000001,
+            "traceFile": "bench/results/traces/real-wikipedia-jughead-university.gopherhole.1.json",
+            "steps": [
+              {
+                "atMs": 1350.2768189999915,
+                "tool": "menu",
+                "input": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+                "inputTokensSoFar": 1191,
+                "outputTokensSoFar": 97
+              },
+              {
+                "atMs": 2443.9632449999917,
+                "tool": "read",
+                "input": "en.wikipedia.org/wiki/Gopher_(protocol)#jughead",
+                "inputTokensSoFar": 3012,
+                "outputTokensSoFar": 170
+              }
+            ],
+            "answer": "University of Utah",
+            "correct": true
+          }
+        }
+      }
+    }
+  ]
+}

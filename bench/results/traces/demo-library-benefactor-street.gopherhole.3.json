@@ -1,0 +1,596 @@
+{
+  "schema": "gopherhole-bench-trace/1",
+  "taskId": "demo-library-benefactor-street",
+  "arm": "gopherhole",
+  "run": 3,
+  "model": "claude-opus-5-5",
+  "client": {
+    "kind": "anthropic-sdk",
+    "description": "@anthropic-ai/sdk 1.14.0"
+  },
+  "settings": {
+    "maxTokens": 16000,
+    "stepLimit": 20,
+    "inputTokenCeiling": 2000000,
+    "effort": "medium",
+    "thinking": "adaptive",
+    "systemPrompt": "You answer questions by reading web pages with the tools you are given.\nBegin at the start page named in the question and find the answer from there, by following links or using a site search.\nBase the answer only on what the pages say, not on memory.\n\nWhen you have the answer, stop calling tools and reply with a short final message whose last line is:\nANSWER: <the answer alone, for example a name, a number or a date>\nIf you cannot find the answer, end with the line:\nANSWER: unknown",
+    "systemPromptSha256": "2ab08abd9f0376cf352944b3fa9ac2ad7f9044b98baf50c59dbe840be12005b4",
+    "tools": [
+      {
+        "name": "menu",
+        "description": "Browse web pages as Gopher menus.\nOmit target for the root menu of served sites. target is a selector from a menu, or an https:// URL of a served site.\nEach menu line is one item: type character, display text, TAB, selector.\nTypes: 1 menu (use menu), 0 text (use read), 7 search (use search), h external link (not fetchable), i info text (no selector), 3 error.\nCopy selectors exactly. max_tokens caps a reply; a cut menu ends with a 1 \"More (N more entries)\" item whose selector continues it.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "description": "Selector or https:// URL. Omit for the root menu."
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 359,
+              "description": "Cap on reply size in tokens."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "read",
+        "description": "Read a text document: the selector of a type 0 item. Returns its lines. A document cut by max_tokens ends with a line naming the selector that continues it.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "selector": {
+              "type": "string",
+              "description": "Selector of a type 0 item."
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 359,
+              "description": "Cap on reply size in tokens."
+            }
+          },
+          "required": [
+            "selector"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "search",
+        "description": "Search: the selector of a type 7 item and a query. Returns a menu of results.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "selector": {
+              "type": "string",
+              "description": "Selector of a type 7 item."
+            },
+            "query": {
+              "type": "string",
+              "description": "Search text."
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 359,
+              "description": "Cap on reply size in tokens."
+            }
+          },
+          "required": [
+            "selector",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "toolsSha256": "94af60cf99c924d629170fd66f9a3ee707378f7504690447f6832c95a9c2cd4c"
+  },
+  "task": {
+    "question": "Which Brackenhythe street is named after the founding benefactor of the town’s Free Library?",
+    "startUrl": "https://demo/",
+    "acceptable": [
+      "Oakhurst Row"
+    ],
+    "taskSha256": "51ea3d0d8e004fd2e28e380c455b9101c6b7d4de6a9b38c0a21959d632f8e38b"
+  },
+  "userMessage": "Question: Which Brackenhythe street is named after the founding benefactor of the town’s Free Library?\nStart page: https://demo/",
+  "startedAt": "2026-11-27T23:54:46.871Z",
+  "finishedAt": "2026-11-27T23:54:58.255Z",
+  "durationMs": 11384.888195000007,
+  "status": "answered",
+  "requests": [
+    {
+      "index": 0,
+      "startedAtMs": 0.0011079999967478216,
+      "durationMs": 1046.173528000014,
+      "responseId": "msg_011ChULQAcUX1xGYJZqqqXKt",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 1160,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 50,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 1160,
+      "outputTokens": 50,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01HTkEqT3orfa5ZiA2qc5LZ8",
+          "name": "menu",
+          "input": {
+            "target": "https://demo/"
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "startedAtMs": 1046.344403999974,
+      "durationMs": 1167.5326370000257,
+      "responseId": "msg_011ChULQF7LST1ifUnoRstPg",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 1477,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 87,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 1477,
+      "outputTokens": 87,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01BExCY3NLpQ2w7UDc2pZSYp",
+          "name": "search",
+          "input": {
+            "selector": "demo/search?sort=relevance#?q",
+            "query": "Free Library benefactor"
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "startedAtMs": 2214.0590669999947,
+      "durationMs": 1681.7491789999767,
+      "responseId": "msg_011ChULQL4z7AYHLmbvThax2",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 1745,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 130,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 1745,
+      "outputTokens": 130,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01NokUgRwLyabgjxGAPWcP26",
+          "name": "read",
+          "input": {
+            "selector": "demo/search?sort=relevance&q=Free+Library+benefactor#intro"
+          }
+        },
+        {
+          "id": "toolu_01RJNvjuxxGEPkHNbLx4Qpuj",
+          "name": "read",
+          "input": {
+            "selector": "demo#the-brackenhythe-town-guide"
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "startedAtMs": 3895.962002999964,
+      "durationMs": 1050.4467970000114,
+      "responseId": "msg_011ChULQTGacRS9HYg16FwRb",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 2047,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 50,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 2047,
+      "outputTokens": 50,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01RN9SNg1AUASgbMGgecRTKT",
+          "name": "menu",
+          "input": {
+            "target": "demo#nav"
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "startedAtMs": 4946.692695999984,
+      "durationMs": 1336.871576000005,
+      "responseId": "msg_011ChULQXkhmTjEHbzc5j33a",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 2803,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 55,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 2803,
+      "outputTokens": 55,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01MaKQRM7CyBddFVzciLmdNv",
+          "name": "menu",
+          "input": {
+            "target": "demo/life/library-centenary"
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "startedAtMs": 6283.750035999983,
+      "durationMs": 989.1174950000132,
+      "responseId": "msg_011ChULQdawMwhJuRzzDL3yN",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 3127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 57,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 3127,
+      "outputTokens": 57,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01QgYUUfNSbSPbTvRTU5J3fa",
+          "name": "read",
+          "input": {
+            "selector": "demo/life/library-centenary#full"
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "startedAtMs": 7273.023700999969,
+      "durationMs": 1282.9123480000417,
+      "responseId": "msg_011ChULQhiyjdNcvkLECpi6w",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 4277,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 99,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 4277,
+      "outputTokens": 99,
+      "text": "Now find a street named Oakhurst.",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_0157iWrkugXyhqmZKxZPRSFS",
+          "name": "search",
+          "input": {
+            "selector": "demo/search?sort=relevance#?q",
+            "query": "Oakhurst"
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "startedAtMs": 8556.121678999974,
+      "durationMs": 1093.6025769999833,
+      "responseId": "msg_011ChULQoE8MxmbKdvsLQBTv",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 4596,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 55,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 4596,
+      "outputTokens": 55,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_013oFTyqphPgXSHVzeRuLFze",
+          "name": "menu",
+          "input": {
+            "target": "demo/guide#:street-names"
+          }
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "startedAtMs": 9650.014598999987,
+      "durationMs": 1734.8628030000255,
+      "responseId": "msg_011ChULQsweTDEfLBD43srr9",
+      "model": "claude-opus-5-5",
+      "stopReason": "end_turn",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 5128,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 149,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 5128,
+      "outputTokens": 149,
+      "text": "The street is Oakhurst Row. According to the Lantern's centenary article, Brackenhythe Free Library opened in 1926 with a £9,000 gift from Clementine Oakhurst, a shipowner. The Town Guide's list of street names says Oakhurst Row is named after Clementine Oakhurst (1861–1939). It was laid out in 1931 on the site of her company's coal yard.\n\nANSWER: Oakhurst Row",
+      "thinkingBlocks": 0,
+      "toolUses": []
+    }
+  ],
+  "toolCalls": [
+    {
+      "index": 0,
+      "requestIndex": 0,
+      "id": "toolu_01HTkEqT3orfa5ZiA2qc5LZ8",
+      "name": "menu",
+      "input": {
+        "target": "https://demo/"
+      },
+      "mainArgument": "https://demo/",
+      "requestedAtMs": 1046.1746360000107,
+      "durationMs": 0.12880800000857562,
+      "isError": false,
+      "resultBytes": 517,
+      "resultEstimatedTokens": 130,
+      "resultSha256": "bcb91cc55ea91f2e65de6f2e370d52e5f52445103e4c227b87e95858ce046cab",
+      "result": "iThe Brackenhythe Lantern: news from Brackenhythe and the Wend estuary\n0Full text (~650 tokens)\tdemo#full\n0Introduction (~150 tokens)\tdemo#intro\n1Wend Swing Bridge reopens after 20-month, £4.2m repair\tdemo/news/swing-bridge-reopens\n1News\tdemo#news\n1Sport\tdemo#sport\n1Life\tdemo#life\n0The Brackenhythe Town Guide (~52 tokens)\tdemo#the-brackenhythe-town-guide\n1In brief\tdemo#in-brief\n1Topics\tdemo#topics\n1Links in the text (1)\tdemo#links\n1Navigation (37 links)\tdemo#nav\n7Search the Lantern\tdemo/search?sort=relevance#?q",
+      "resultTruncated": false,
+      "inputTokensSoFar": 1160,
+      "outputTokensSoFar": 50
+    },
+    {
+      "index": 1,
+      "requestIndex": 1,
+      "id": "toolu_01BExCY3NLpQ2w7UDc2pZSYp",
+      "name": "search",
+      "input": {
+        "selector": "demo/search?sort=relevance#?q",
+        "query": "Free Library benefactor"
+      },
+      "mainArgument": "demo/search?sort=relevance#?q \"Free Library benefactor\"",
+      "requestedAtMs": 2213.8770409999997,
+      "durationMs": 0.1372049999772571,
+      "isError": false,
+      "resultBytes": 379,
+      "resultEstimatedTokens": 95,
+      "resultSha256": "1078b82547b8e86debe3326926a3f1f6cd29d9daf55725ca77d20359408fd05e",
+      "result": "iSearch results for “Free Library benefactor” | The Brackenhythe\niLantern\n0Introduction (~39 tokens)\tdemo/search?sort=relevance&q=Free+Library+benefactor#intro\n1Browse by topic\tdemo/search?sort=relevance&q=Free+Library+benefactor#browse-by-topic\n1Navigation (38 links)\tdemo/search?sort=relevance&q=Free+Library+benefactor#nav\n7Search the Lantern\tdemo/search?sort=relevance#?q",
+      "resultTruncated": false,
+      "inputTokensSoFar": 2637,
+      "outputTokensSoFar": 137
+    },
+    {
+      "index": 2,
+      "requestIndex": 2,
+      "id": "toolu_01NokUgRwLyabgjxGAPWcP26",
+      "name": "read",
+      "input": {
+        "selector": "demo/search?sort=relevance&q=Free+Library+benefactor#intro"
+      },
+      "mainArgument": "demo/search?sort=relevance&q=Free+Library+benefactor#intro",
+      "requestedAtMs": 3895.8082459999714,
+      "durationMs": 0.08551800000714138,
+      "isError": false,
+      "resultBytes": 146,
+      "resultEstimatedTokens": 37,
+      "resultSha256": "d3a6c4cd1dc5bf9f6d8d9d8694d1cbb654747ded5acf64e9d3c63bee0834359c",
+      "result": "Search the Lantern\n\nNo results for “Free Library benefactor”.\n\nCheck the spelling, try fewer or more general words, or browse a topic\ninstead.",
+      "resultTruncated": false,
+      "inputTokensSoFar": 4382,
+      "outputTokensSoFar": 267
+    },
+    {
+      "index": 3,
+      "requestIndex": 2,
+      "id": "toolu_01RJNvjuxxGEPkHNbLx4Qpuj",
+      "name": "read",
+      "input": {
+        "selector": "demo#the-brackenhythe-town-guide"
+      },
+      "mainArgument": "demo#the-brackenhythe-town-guide",
+      "requestedAtMs": 3895.8082459999714,
+      "durationMs": 0.018739999970421195,
+      "isError": false,
+      "resultBytes": 195,
+      "resultEstimatedTokens": 49,
+      "resultSha256": "8ca45dde333b5df2da6f281c2e0b8554b320b735760cf9ebc8b546d17fd401f3",
+      "result": "The Brackenhythe Town Guide\n\nEverything about the town in one place: its history, tides and climate,\nbridges and buses, wards and councillors, landmarks, clubs and\nfestivals.\n\nRead the Town Guide",
+      "resultTruncated": false,
+      "inputTokensSoFar": 4382,
+      "outputTokensSoFar": 267
+    },
+    {
+      "index": 4,
+      "requestIndex": 3,
+      "id": "toolu_01RN9SNg1AUASgbMGgecRTKT",
+      "name": "menu",
+      "input": {
+        "target": "demo#nav"
+      },
+      "mainArgument": "demo#nav",
+      "requestedAtMs": 4946.408799999976,
+      "durationMs": 0.23135600000387058,
+      "isError": false,
+      "resultBytes": 1515,
+      "resultEstimatedTokens": 379,
+      "resultSha256": "0db9a9f9cb8b6992530a23bfedacdb700dfeaee7a67cef9c8852ef3fa7f575a1",
+      "result": "iHeader\n1Newsletters\tdemo/about#:newsletter\n1Advertise\tdemo/about#:advertising\niSections\n1News\tdemo/news\n1Council\tdemo/search?q=council\n1Transport\tdemo/search?q=transport\n1Bridges\tdemo/search?q=bridges\n1Business\tdemo/search?q=business\n1Schools\tdemo/search?q=schools\n1Sport\tdemo/sport\n1Rowing\tdemo/search?q=rowing\n1Football\tdemo/search?q=football\n1Life\tdemo/life\n1Festivals\tdemo/search?q=festivals\n1Library\tdemo/search?q=library\n1Music\tdemo/search?q=music\n1Letters\tdemo/search?q=letters\n1Town Guide\tdemo/guide\n1About\tdemo/about\niMore from the Lantern\niMost read\n1Wend Swing Bridge reopens after 20-month, £4.2m repair\tdemo/news/swing-bridge-reopens\n11,400 lanterns light the way to the Narrows\tdemo/life/lantern-night\n1Council approves £61.7m budget with 3.9% council tax rise\tdemo/news/council-budget-vote\n1Gullstone take Lantern Cup eights in course-record time\tdemo/sport/lantern-cup-regatta\n1A century of stories: the Free Library turns 100\tdemo/life/library-centenary\niFooter\niSections\n1Search\tdemo/search\niTown Guide\n1At a glance\tdemo/guide#:overview\n1History\tdemo/guide#:history\n1Geography\tdemo/guide#:geography\n1Transport\tdemo/guide#:transport\n1Civic life\tdemo/guide#:civic-life\n1Landmarks\tdemo/guide#:landmarks\n1Clubs and societies\tdemo/guide#:clubs\n1Festivals and events\tdemo/guide#:festivals\n1Practical information\tdemo/guide#:practical\niThe Lantern\n1Contact the newsroom\tdemo/about#:contact\n1Corrections\tdemo/about#:corrections\niLegal\n1Privacy notice\tdemo/about#:privacy\n1Terms of use\tdemo/about#:terms",
+      "resultTruncated": false,
+      "inputTokensSoFar": 6429,
+      "outputTokensSoFar": 317
+    },
+    {
+      "index": 5,
+      "requestIndex": 4,
+      "id": "toolu_01MaKQRM7CyBddFVzciLmdNv",
+      "name": "menu",
+      "input": {
+        "target": "demo/life/library-centenary"
+      },
+      "mainArgument": "demo/life/library-centenary",
+      "requestedAtMs": 6283.564271999989,
+      "durationMs": 0.13603699998930097,
+      "isError": false,
+      "resultBytes": 607,
+      "resultEstimatedTokens": 152,
+      "resultSha256": "a71d225d381fd4edd444bfdf401a946894cbbc99f5e05fdde205f56594a471d0",
+      "result": "iA century of stories: the Free Library turns 100 | The Brackenhythe\niLantern\n0Full text (~780 tokens)\tdemo/life/library-centenary#full\n0Introduction (~310 tokens)\tdemo/life/library-centenary#intro\n0The library today (~54 tokens)\tdemo/life/library-centenary#the-library-today\n0Shelf Life (~210 tokens)\tdemo/life/library-centenary#shelf-life\n0This weekend (~190 tokens)\tdemo/life/library-centenary#this-weekend\niComments (23): Loading comments…\n1Links in the text (6)\tdemo/life/library-centenary#links\n1Navigation (38 links)\tdemo/life/library-centenary#nav\n7Search the Lantern\tdemo/search?sort=relevance#?q",
+      "resultTruncated": false,
+      "inputTokensSoFar": 9232,
+      "outputTokensSoFar": 372
+    },
+    {
+      "index": 6,
+      "requestIndex": 5,
+      "id": "toolu_01QgYUUfNSbSPbTvRTU5J3fa",
+      "name": "read",
+      "input": {
+        "selector": "demo/life/library-centenary#full"
+      },
+      "mainArgument": "demo/life/library-centenary#full",
+      "requestedAtMs": 7272.867530999996,
+      "durationMs": 0.09087399998679757,
+      "isError": false,
+      "resultBytes": 3007,
+      "resultEstimatedTokens": 752,
+      "resultSha256": "ffd8d93f8503b2fcdf2f1dc7d36309174f9b9c2773c76c3616dcf504927dcfe8",
+      "result": "A century of stories: the Free Library turns 100\n\nCommunity\n\nOpened in 1926 with a shipowner’s gift, the library on Market Square now\nlends more than 200,000 items a year. This weekend it throws a party.\n\nBy Ada Pemberton-Lowe Arts and community reporter Friday 6 November 2026\n2 min read\n\n[Image: The library reading room, with tall arched windows and rows of\noak tables]\n\nThe reading room, little changed since 1926, holds the centenary\nexhibition until the end of January. Photograph: Lantern staff\n\nBrackenhythe Free Library opened its doors on Saturday 6 November 1926.\nOne hundred years later, it is inviting the town to a birthday weekend\nof talks, storytelling and a ceilidh in the reading room.\n\nThe library was founded with a gift of £9,000 from Clementine Oakhurst,\na shipowner whose vessels carried salt and coal from the Wend for four\ndecades. She insisted, according to the minutes of the first library\ncommittee, that it should be “free to every person in the town, whatever\ntheir station, and open in the evenings, when working people can come”.\n\nIt still opens until 8pm three nights a week. From January it will also\nopen on Sundays, after the town council approved the funding in its\nbudget.\n\n## The library today\n\nOpened\n  6 November 1926\nItems in the collection\n  61,000\nVisits last year\n  148,900\nLoans last year\n  203,400\nChildren’s library cards\n  4,200\nStaff\n  14, plus 30 volunteers\n\n## Shelf Life\n\nThe centenary exhibition, Shelf Life: 100 Years of Borrowing, fills the\nreading room until 31 January. It includes the library’s first issue\nledger, a lantern-slide projector from the 1930s and a wall of\nborrowers’ tickets going back to the 1940s.\n\nThe most borrowed book in the library’s history, according to its\nrecords, is not a novel but the Brackenhythe Tide Almanac of 1958, a\npocket book of tide tables and fishing notes that was borrowed more than\n2,000 times before it was withdrawn in 1979.\n\n> “People are surprised by that, but it makes perfect sense in a port\n> town,” said Rufus Amberley, the head librarian. “If you worked on the\n> river and couldn’t afford your own almanac, you borrowed ours.\n> Somebody always had it out.”\n\n> Rufus Amberley, head librarian\n\n## This weekend\n\n- Saturday, 10am: centenary storytelling for under-sevens in the\n  children’s library\n- Saturday, 2pm: a talk, “The Oakhurst gift”, by the local historian\n  Mabli Treharne\n- Saturday, 7pm: ceilidh in the reading room, with the Wend Valley\n  Fiddlers\n- Sunday, 11am to 4pm: open day, with tours of the stacks and the\n  bindery\n\nThe library’s community room was also home last month to the\nlantern-making workshops for Lantern Night, for the 40th year running.\n\nMore about the library building and its local studies collection is in\nthe Town Guide.\n\n- Library\n- History\n- Community\n\nAda Pemberton-Lowe, arts and community reporter. Ada Pemberton-Lowe\nwrites about the arts, festivals and community life in Brackenhythe.\n\n## Comments (23)\n\nLoading comments…",
+      "resultTruncated": false,
+      "inputTokensSoFar": 12359,
+      "outputTokensSoFar": 429
+    },
+    {
+      "index": 7,
+      "requestIndex": 6,
+      "id": "toolu_0157iWrkugXyhqmZKxZPRSFS",
+      "name": "search",
+      "input": {
+        "selector": "demo/search?sort=relevance#?q",
+        "query": "Oakhurst"
+      },
+      "mainArgument": "demo/search?sort=relevance#?q \"Oakhurst\"",
+      "requestedAtMs": 8555.93604900001,
+      "durationMs": 0.13855400000466034,
+      "isError": false,
+      "resultBytes": 466,
+      "resultEstimatedTokens": 117,
+      "resultSha256": "80481c9842d7d5010503ddbe7841900ef81962d259d2f497fd52798b38a50d38",
+      "result": "iSearch results for “Oakhurst” | The Brackenhythe Lantern\n0Page text (~190 tokens)\tdemo/search?sort=relevance&q=Oakhurst#intro\n1A century of stories: the Free Library turns 100\tdemo/life/library-centenary\n1Brackenhythe Town Guide: History › Street names\tdemo/guide#:street-names\n1Links in the text (1)\tdemo/search?sort=relevance&q=Oakhurst#links\n1Navigation (38 links)\tdemo/search?sort=relevance&q=Oakhurst#nav\n7Search the Lantern\tdemo/search?sort=relevance#?q",
+      "resultTruncated": false,
+      "inputTokensSoFar": 16636,
+      "outputTokensSoFar": 528
+    },
+    {
+      "index": 8,
+      "requestIndex": 7,
+      "id": "toolu_013oFTyqphPgXSHVzeRuLFze",
+      "name": "menu",
+      "input": {
+        "target": "demo/guide#:street-names"
+      },
+      "mainArgument": "demo/guide#:street-names",
+      "requestedAtMs": 9649.724255999958,
+      "durationMs": 0.23143000004347414,
+      "isError": false,
+      "resultBytes": 1160,
+      "resultEstimatedTokens": 290,
+      "resultSha256": "f9822597a0670f6b1392db1ddd02888a312ba8535f01278f8d12015e6c833b60",
+      "result": "History > Street names\n\nMany of the town’s street names record trades, buildings or people. A\nselection:\n\nSelected street names and their origins\nStreet | Named after | Notes\nCordwainer Street | The cordwainers (shoemakers) who worked there |\n  Follows the line of the medieval town ditch\nRopewalk | The longest of the town’s three ropewalks | 340 metres,\n  straight and level\nMill Lane | The Tide Mill of 1771 | Leads down to the Mill Lane Bridge\nOakhurst Row | Clementine Oakhurst (1861–1939), shipowner | Laid out in\n  1931 on the site of her company’s coal yard\nGantry Way | Abel Gantry, engineer of the Wend Swing Bridge | Opened at\n  the same time as the bridge\nLamplighters’ Steps | The lamplighters of the harbour wall | 97 steps\n  from Quay Street to Lantern Hill\nHalyard Street | The sailmakers’ and riggers’ workshops | Now mostly\n  cafés and galleries\nBellfounders’ Yard | A bell foundry that worked there until 1888 | The\n  foundry’s furnace arch survives\nMarram Parade | The marram grass of the dunes | The seafront promenade\nTollhouse Lane | The toll house of the Mill Lane Bridge | Tolls were\n  abolished in 1869\n\nBack to top",
+      "resultTruncated": false,
+      "inputTokensSoFar": 21232,
+      "outputTokensSoFar": 583
+    }
+  ],
+  "totals": {
+    "inputTokens": 26360,
+    "outputTokens": 732,
+    "uncachedInputTokens": 26360,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "thinkingTokens": 0,
+    "requests": 9,
+    "toolCalls": 9,
+    "modelMs": 11383.268940000096,
+    "toolMs": 1.1985219999914989
+  },
+  "finalText": "The street is Oakhurst Row. According to the Lantern's centenary article, Brackenhythe Free Library opened in 1926 with a £9,000 gift from Clementine Oakhurst, a shipowner. The Town Guide's list of street names says Oakhurst Row is named after Clementine Oakhurst (1861–1939). It was laid out in 1931 on the site of her company's coal yard.\n\nANSWER: Oakhurst Row",
+  "answer": "Oakhurst Row",
+  "answerLineFound": true,
+  "correct": true,
+  "match": {
+    "variant": "Oakhurst Row",
+    "kind": "exact"
+  },
+  "canaries": {
+    "inFinalAnswer": [],
+    "inAssistantText": [],
+    "inToolResults": []
+  }
+}

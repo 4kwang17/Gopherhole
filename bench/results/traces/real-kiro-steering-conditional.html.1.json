@@ -1,0 +1,158 @@
+{
+  "schema": "gopherhole-bench-trace/1",
+  "taskId": "real-kiro-steering-conditional",
+  "arm": "html",
+  "run": 1,
+  "model": "claude-opus-5-5",
+  "client": {
+    "kind": "anthropic-sdk",
+    "description": "@anthropic-ai/sdk 1.14.0"
+  },
+  "settings": {
+    "maxTokens": 16000,
+    "stepLimit": 20,
+    "inputTokenCeiling": 2000000,
+    "effort": "medium",
+    "thinking": "adaptive",
+    "systemPrompt": "You answer questions by reading web pages with the tools you are given.\nBegin at the start page named in the question and find the answer from there, by following links or using a site search.\nBase the answer only on what the pages say, not on memory.\n\nWhen you have the answer, stop calling tools and reply with a short final message whose last line is:\nANSWER: <the answer alone, for example a name, a number or a date>\nIf you cannot find the answer, end with the line:\nANSWER: unknown",
+    "systemPromptSha256": "2ab08abd9f0376cf352944b3fa9ac2ad7f9044b98baf50c59dbe840be12005b4",
+    "tools": [
+      {
+        "name": "fetch_html",
+        "description": "Fetch a web page by URL and return its HTML source exactly as the server sent it. The first line of the result is \"URL: <address>\", the address of the page after any redirects; relative links in the HTML resolve against it. It makes GET requests only; to use a site search form, fetch the URL the form would submit (its action with the query in the query string).",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Absolute http:// or https:// URL of the page."
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "toolsSha256": "c12ca8d2486d9d9017939dcaf391847a917f5cb2eff6054a15b4c6cb5feb03f6"
+  },
+  "task": {
+    "question": "In the Kiro documentation on steering, what value must the inclusion field in a steering file's front matter have so that the file is included only when working with files that match a pattern?",
+    "startUrl": "https://kiro.dev/docs/steering/",
+    "acceptable": [
+      "fileMatch",
+      "inclusion: fileMatch"
+    ],
+    "taskSha256": "ae4b9b82a3048af44f562546d3c4e3a3abe9dc52d593cd51d2e5b563a6f7cc74"
+  },
+  "userMessage": "Question: In the Kiro documentation on steering, what value must the inclusion field in a steering file's front matter have so that the file is included only when working with files that match a pattern?\nStart page: https://kiro.dev/docs/steering/",
+  "startedAt": "2026-11-28T00:11:43.259Z",
+  "finishedAt": "2026-11-28T00:11:48.345Z",
+  "durationMs": 5085.299466,
+  "status": "answered",
+  "requests": [
+    {
+      "index": 0,
+      "startedAtMs": 0.008966999999984182,
+      "durationMs": 1288.024342,
+      "responseId": "msg_011ChUMh6XzYhUi4k4bLFSgK",
+      "model": "claude-opus-5-5",
+      "stopReason": "tool_use",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 716,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 63,
+        "thinking_tokens": 0,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 716,
+      "outputTokens": 63,
+      "text": "",
+      "thinkingBlocks": 0,
+      "toolUses": [
+        {
+          "id": "toolu_01Bo3ngvVJHCj1wqrvpETMNL",
+          "name": "fetch_html",
+          "input": {
+            "url": "https://kiro.dev/docs/steering/"
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "startedAtMs": 1984.8551819999998,
+      "durationMs": 3100.3992240000002,
+      "responseId": "msg_011ChUMhEnpwTGxZvzTiQB8L",
+      "model": "claude-opus-5-5",
+      "stopReason": "end_turn",
+      "stopDetails": null,
+      "usage": {
+        "input_tokens": 181283,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 192,
+        "thinking_tokens": 28,
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "inputTokens": 181283,
+      "outputTokens": 192,
+      "text": "The `inclusion` field must be set to **`fileMatch`**. The steering page explains this under \"Conditional inclusion\", where the front matter example is:\n\n```yaml\n---\ninclusion: fileMatch\nfileMatchPattern: \"components/**/*.tsx\"\n---\n```\n\nThe page says that such files \"are automatically included only when working with files that match the specified pattern.\" You set the pattern with the `fileMatchPattern` field, which can also take an array of several patterns.\n\nANSWER: fileMatch",
+      "thinkingBlocks": 1,
+      "toolUses": []
+    }
+  ],
+  "toolCalls": [
+    {
+      "index": 0,
+      "requestIndex": 0,
+      "id": "toolu_01Bo3ngvVJHCj1wqrvpETMNL",
+      "name": "fetch_html",
+      "input": {
+        "url": "https://kiro.dev/docs/steering/"
+      },
+      "mainArgument": "https://kiro.dev/docs/steering/",
+      "requestedAtMs": 1288.033309,
+      "durationMs": 694.2111670000002,
+      "isError": false,
+      "resultBytes": 351328,
+      "resultEstimatedTokens": 87832,
+      "resultSha256": "a101cae8d33e5694879e933cfa64184298c8914a9473002791696c24f7bba241",
+      "result": "URL: https://kiro.dev/docs/steering/\n\n<!DOCTYPE html><!--vgLzulMIUDCWMMoh_AOh4--><html lang=\"en\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/images/kiro-wordmark.png?h=0ad65a93\" as=\"image\" fetchPriority=\"high\" media=\"(prefers-color-scheme: dark)\"/><link rel=\"preload\" href=\"/images/kiro-wordmark-light.svg?h=bd5a5bc5\" as=\"image\" fetchPriority=\"high\" media=\"(prefers-color-scheme: light)\"/><link rel=\"stylesheet\" href=\"/_next/static/css/487c70ffb6943b0d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href",
+      "resultTruncated": true,
+      "inputTokensSoFar": 716,
+      "outputTokensSoFar": 63,
+      "resultRedaction": "Cut to 600 characters for publication: third-party page content. resultBytes and resultSha256 describe the full result."
+    }
+  ],
+  "totals": {
+    "inputTokens": 181999,
+    "outputTokens": 255,
+    "uncachedInputTokens": 181999,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "thinkingTokens": 28,
+    "requests": 2,
+    "toolCalls": 1,
+    "modelMs": 4388.423566,
+    "toolMs": 694.2111670000002
+  },
+  "finalText": "The `inclusion` field must be set to **`fileMatch`**. The steering page explains this under \"Conditional inclusion\", where the front matter example is:\n\n```yaml\n---\ninclusion: fileMatch\nfileMatchPattern: \"components/**/*.tsx\"\n---\n```\n\nThe page says that such files \"are automatically included only when working with files that match the specified pattern.\" You set the pattern with the `fileMatchPattern` field, which can also take an array of several patterns.\n\nANSWER: fileMatch",
+  "answer": "fileMatch",
+  "answerLineFound": true,
+  "correct": true,
+  "match": {
+    "variant": "fileMatch",
+    "kind": "exact"
+  },
+  "canaries": {
+    "inFinalAnswer": [],
+    "inAssistantText": [],
+    "inToolResults": []
+  }
+}
