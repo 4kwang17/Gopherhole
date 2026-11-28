@@ -1,0 +1,49 @@
+[Unit]
+Description=Gopherhole gateway
+Documentation=https://github.com/example/gopherhole
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gopherhole
+Group=gopherhole
+WorkingDirectory=/opt/gopherhole/current
+
+# Environment comes from the operator-editable file; never overwrite it on deploy.
+EnvironmentFile=/etc/gopherhole/env
+
+ExecStart=/usr/local/bin/node --enable-source-maps /opt/gopherhole/current/packages/server/dist/main.js
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# --- Capability: bind ports below 1024 without root --------------------------
+# No other capability is granted or inherited.
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+
+# --- Memory limit sized for a 1 GB VM ----------------------------------------
+# Node.js + demo site + in-memory cache sits well under 200 MB at idle.
+# 768 MB leaves ~256 MB for the OS and Nginx.
+MemoryMax=768M
+
+# --- Filesystem hardening ----------------------------------------------------
+ProtectSystem=strict
+ReadWritePaths=/opt/gopherhole
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+# --- Logging -----------------------------------------------------------------
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=gopherhole
+
+[Install]
+WantedBy=multi-user.target

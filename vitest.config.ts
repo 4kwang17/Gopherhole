@@ -6,6 +6,7 @@ export default defineConfig({
       'packages/*/src/**/*.test.ts',
       'apps/*/src/**/*.test.{ts,tsx}',
       'bench/src/**/*.test.ts',
+      'deploy/gce/**/*.test.ts',
     ],
     passWithNoTests: true,
     // Several tests render the demo site's 250 KB pages many times over. They finish in

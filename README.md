@@ -128,7 +128,17 @@ fixtures/pages         HTML pages used by the compiler's tests
 
 ## Deployment
 
-`Dockerfile` and `fly.toml` are included but untested: neither Docker nor flyctl was available where they were written. The process needs a host that exposes a raw TCP port for Gopher (port 70 by convention), which rules out platforms that only route HTTP.
+The process needs a host that exposes a raw TCP port for Gopher (port 70), which rules out platforms that only route HTTP (Vercel, Render, etc.).
+
+`deploy/gce/` contains scripts for a Debian 12 Google Compute Engine VM. One command builds, packs, copies to the VM, installs Node.js and Nginx, starts the systemd service, and runs Certbot for TLS:
+
+```sh
+bash deploy/gce/deploy.sh my-instance us-central1-a my-project gopher.example.com
+```
+
+Add `--dry-run` to preview every step without touching the VM. See [`deploy/gce/README.md`](deploy/gce/README.md) for prerequisites, rollback and removal instructions.
+
+These scripts have not yet been run against a real VM. They are tested offline (syntax checking, dry-run output) but the first real deployment may need adjustments.
 
 ## License
 
