@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gopherhole demo video stage</title>
+<style>
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-style: normal; src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 600; font-style: normal; src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
+
+:root {
+  --bg: #040b06; --bg-scan: #0a170e; --bright: #d4ffe0; --normal: #6cf497; --dim: #45b46f; --faint: #1b4a2c;
+  --glow-soft: rgb(108 244 151 / 0.22); --glass: rgb(108 244 151 / 0.05);
+  --band: 96px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--bg); color: var(--normal);
+  font-family: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
+  font-size: 16px; line-height: 24px; font-variant-ligatures: none; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, pre, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.crt { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.crt > div { position: absolute; inset: 0; }
+.crt-scan { background: repeating-linear-gradient(to bottom, var(--bg-scan) 0 1px, transparent 1px 3px); }
+.crt-glass { background: radial-gradient(110% 80% at 50% 42%, var(--glass), transparent 70%), radial-gradient(160% 120% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%); }
+
+#stage { position: absolute; z-index: 1; left: 0; right: 0; top: 0; bottom: var(--band); }
+.scene { position: absolute; inset: 0; padding: 36px 48px 28px; display: none; }
+.scene.on { display: flex; flex-direction: column; }
+.bright { color: var(--bright); }
+.dim { color: var(--dim); }
+.cursor { display: inline-block; width: 0.6em; height: 1.05em; margin-left: 0.08em; vertical-align: -0.15em; background: var(--normal); box-shadow: 0 0 0.5em var(--glow-soft); }
+
+/* Window: the same shape as the site's terminal panel. */
+.win { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--faint); border-radius: 10px 10px 4px 4px; overflow: hidden; }
+.win-bar { flex: none; display: flex; justify-content: space-between; gap: 2ch; padding: 6px 2ch; background: var(--normal); color: #03130a; font-weight: 600; }
+.win-bar span:last-child { font-weight: 400; }
+.win-body { flex: 1; min-height: 0; padding: 18px 2ch; overflow: hidden; }
+pre { font: inherit; white-space: pre; tab-size: 8; }
+
+/* ---- title and outro */
+#s-title, #s-outro { align-items: center; justify-content: center; text-align: center; }
+.wordmark { font-size: 104px; line-height: 124px; font-weight: 600; letter-spacing: -0.01em; color: var(--bright); white-space: nowrap; }
+.tagline { margin-top: 28px; max-width: 64ch; text-wrap: balance; font-size: 27px; line-height: 40px; color: var(--normal); opacity: 0; transition: opacity 500ms linear; }
+.subline { margin-top: 36px; font-size: 16px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); opacity: 0; transition: opacity 500ms linear; }
+.show { opacity: 1 !important; }
+#s-outro .wordmark { font-size: 72px; line-height: 88px; }
+.addresses { margin-top: 34px; display: grid; grid-template-columns: auto auto; column-gap: 3ch; row-gap: 10px; text-align: left; font-size: 23px; line-height: 34px; }
+.addresses dt { color: var(--dim); }
+.addresses dd { color: var(--bright); }
+.addresses > * { opacity: 0; transition: opacity 350ms linear; }
+
+/* ---- terminal */
+#term-body { font-size: 16px; line-height: 23px; color: var(--normal); }
+#term-body .cmd { color: var(--bright); }
+#term-body .ps { color: var(--dim); }
+
+/* ---- MCP */
+.mcp-head { flex: none; display: flex; align-items: baseline; gap: 3ch; margin-bottom: 14px; }
+.mcp-head .tag { background: var(--normal); color: #03130a; font-weight: 600; padding: 2px 1.2ch; }
+.mcp-steps { flex: none; display: flex; gap: 3ch; margin-bottom: 14px; color: var(--dim); }
+.mcp-steps li.on { color: var(--bright); }
+.mcp-steps li.on::before { content: '--> '; color: var(--normal); }
+.mcp-cols { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+.mcp-cols .win:first-child { flex: none; }
+.mcp-cols .win:first-child .win-body { padding: 12px 2ch; }
+.mcp-cols pre { font-size: 15px; line-height: 22px; }
+#mcp-req { color: var(--bright); white-space: pre-wrap; overflow-wrap: anywhere; }
+#mcp-res { color: var(--normal); white-space: pre-wrap; overflow-wrap: anywhere; }
+#mcp-res .k { color: var(--bright); font-weight: 600; }
+#mcp-res .note { color: var(--dim); }
+
+/* ---- benchmark results */
+.h { flex: none; font-size: 25px; line-height: 34px; font-weight: 600; color: var(--bright); }
+.sub { flex: none; margin-top: 4px; color: var(--dim); }
+.arms { flex: none; margin-top: 40px; display: grid; grid-template-columns: 236px 1fr 178px; column-gap: 24px; row-gap: 8px; align-items: center; }
+.arms .name { font-size: 21px; font-weight: 600; color: var(--bright); white-space: nowrap; }
+.arms .track { height: 38px; border: 1px solid var(--faint); position: relative; }
+.arms .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--normal); transition: width 900ms cubic-bezier(.2,.7,.2,1); }
+.arms .num { font-size: 25px; font-weight: 600; color: var(--bright); text-align: right; font-variant-numeric: tabular-nums; }
+.arms .meta { grid-column: 2 / 4; color: var(--dim); margin-bottom: 26px; }
+.arms .meta { white-space: pre; }
+.arms .meta b { color: var(--normal); font-weight: 400; }
+.arms > * { opacity: 0; transition: opacity 300ms linear; }
+.versus { flex: none; margin-top: 14px; padding-top: 30px; border-top: 1px solid var(--faint); opacity: 0; transition: opacity 400ms linear; }
+.versus .cells { display: flex; gap: 10px; margin: 20px 0 18px; }
+.versus .cell { width: 44px; height: 44px; border: 2px solid var(--normal); }
+.versus .cell.fewer { background: var(--normal); }
+.versus .cell.more { border-color: var(--bright); background: repeating-linear-gradient(45deg, transparent 0 5px, var(--bright) 5px 7px); }
+.versus .legend { display: flex; gap: 5ch; color: var(--dim); }
+.versus .legend b { color: var(--bright); font-weight: 600; }
+.swatch { display: inline-block; width: 15px; height: 15px; margin-right: 1ch; vertical-align: -2px; border: 2px solid var(--normal); }
+.swatch.fewer { background: var(--normal); }
+.swatch.more { border-color: var(--bright); background: repeating-linear-gradient(45deg, transparent 0 3px, var(--bright) 3px 5px); }
+
+/* ---- hidden instructions */
+.canary { flex: none; margin-top: 22px; width: 100%; border-collapse: collapse; font-size: 17px; line-height: 25px; }
+.canary th { text-align: left; font-weight: 600; color: var(--bright); padding: 3px 2ch 7px 0; border-bottom: 1px solid var(--dim); }
+.canary td { padding: 4px 2ch 4px 0; border-bottom: 1px solid var(--faint); }
+.canary tr.total td { border-bottom: 0; padding-top: 14px; font-size: 23px; font-weight: 600; color: var(--bright); }
+.canary td.yes { color: var(--bright); }
+.canary td.no { color: var(--dim); }
+.canary .mark { display: inline-block; width: 13px; height: 13px; margin-right: 1.2ch; vertical-align: -1px; }
+.canary td.yes .mark { background: var(--bright); }
+.canary td.no .mark { border: 1px solid var(--dim); }
+.canary tbody tr { opacity: 0; transition: opacity 200ms linear; }
+.canary .why { color: var(--dim); }
+
+/* ---- Kiro */
+.kiro-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 30fr 70fr; gap: 20px; margin-top: 16px; }
+#kiro-tree { font-size: 15px; line-height: 23px; color: var(--dim); }
+#kiro-tree .on { color: #03130a; background: var(--normal); font-weight: 600; }
+#kiro-file { font-size: 15px; line-height: 23px; }
+#kiro-file div { white-space: pre; overflow: hidden; text-overflow: ellipsis; min-height: 23px; }
+#kiro-file .hl { color: var(--bright); }
+#kiro-file { opacity: 1; transition: opacity 140ms linear; }
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"><div class="crt-scan"></div><div class="crt-glass"></div></div>
+<main id="stage">
+
+  <section id="s-title" class="scene">
+    <h1 class="wordmark"><span id="title-word"></span><span class="cursor"></span></h1>
+    <p class="tagline" id="title-tagline"></p>
+    <p class="subline" id="title-sub"></p>
+  </section>
+
+  <section id="s-term" class="scene">
+    <div class="win">
+      <div class="win-bar"><span id="term-title">terminal</span><span id="term-note"></span></div>
+      <div class="win-body"><pre id="term-body"></pre></div>
+    </div>
+  </section>
+
+  <section id="s-mcp" class="scene">
+    <div class="mcp-head"><span class="tag">MCP</span><span class="bright" id="mcp-endpoint"></span><span class="dim" id="mcp-note"></span></div>
+    <ol class="mcp-steps" id="mcp-steps"></ol>
+    <div class="mcp-cols">
+      <div class="win"><div class="win-bar"><span>request</span><span>JSON-RPC 2.0</span></div><div class="win-body"><pre id="mcp-req"></pre></div></div>
+      <div class="win"><div class="win-bar"><span>response</span><span id="mcp-res-what"></span></div><div class="win-body"><pre id="mcp-res"></pre></div></div>
+    </div>
+  </section>
+
+  <section id="s-results" class="scene">
+    <h2 class="h" id="res-title"></h2>
+    <p class="sub" id="res-sub"></p>
+    <div class="arms" id="res-arms"></div>
+    <div class="versus" id="res-versus">
+      <p class="bright" id="res-versus-title"></p>
+      <div class="cells" id="res-cells"></div>
+      <p class="legend" id="res-legend"></p>
+    </div>
+  </section>
+
+  <section id="s-canary" class="scene">
+    <h2 class="h" id="can-title"></h2>
+    <p class="sub" id="can-sub"></p>
+    <table class="canary">
+      <thead><tr><th>Hidden by</th><th>Raw HTML</th><th>Markdown reader</th><th>Gopherhole</th></tr></thead>
+      <tbody id="can-rows"></tbody>
+    </table>
+  </section>
+
+  <section id="s-kiro" class="scene">
+    <h2 class="h" id="kiro-title"></h2>
+    <p class="sub" id="kiro-sub"></p>
+    <div class="kiro-cols">
+      <div class="win"><div class="win-bar"><span>repository</span><span></span></div><div class="win-body"><pre id="kiro-tree"></pre></div></div>
+      <div class="win"><div class="win-bar"><span id="kiro-name"></span><span id="kiro-note"></span></div><div class="win-body"><div id="kiro-file"></div></div></div>
+    </div>
+  </section>
+
+  <section id="s-outro" class="scene">
+    <h1 class="wordmark">gopherhole<span class="cursor"></span></h1>
+    <dl class="addresses" id="outro-list"></dl>
+  </section>
+
+</main>
+<script src="/overlay.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  function show(id) {
+    for (const s of document.querySelectorAll('.scene')) s.classList.toggle('on', s.id === id);
+  }
+
+  // ---- title
+  async function title({ word, tagline, sub }) {
+    show('s-title');
+    $('title-word').textContent = '';
+    $('title-tagline').textContent = tagline;
+    $('title-sub').textContent = sub;
+    await sleep(350);
+    for (const ch of word) {
+      $('title-word').textContent += ch;
+      await sleep(75);
+    }
+    await sleep(250);
+    $('title-tagline').classList.add('show');
+    await sleep(700);
+    $('title-sub').classList.add('show');
+  }
+
+  // ---- terminal
+  let termCursor = null;
+  function termReset(titleText, note) {
+    show('s-term');
+    $('term-title').textContent = titleText;
+    $('term-note').textContent = note || '';
+    $('term-body').textContent = '';
+    termCursor = el('span', 'cursor');
+    $('term-body').appendChild(termCursor);
+  }
+  function termAppend(node) {
+    $('term-body').insertBefore(node, termCursor);
+  }
+  async function termType(command) {
+    termAppend(el('span', 'ps', '$ '));
+    const cmd = el('span', 'cmd', '');
+    termAppend(cmd);
+    await sleep(350);
+    for (const ch of command) {
+      cmd.textContent += ch;
+      await sleep(ch === ' ' ? 55 : 26 + Math.random() * 30);
+    }
+    await sleep(420);
+    termAppend(document.createTextNode('\n'));
+  }
+  async function termPrint(text, lineMs) {
+    for (const line of text.replace(/\r/g, '').replace(/\n$/, '').split('\n')) {
+      termAppend(document.createTextNode(line + '\n'));
+      if (lineMs > 0) await sleep(lineMs);
+    }
+  }
+
+  // ---- MCP
+  function mcpReset({ endpoint, note, steps }) {
+    show('s-mcp');
+    $('mcp-endpoint').textContent = endpoint;
+    $('mcp-note').textContent = note;
+    $('mcp-steps').replaceChildren(...steps.map((s) => el('li', '', s)));
+    $('mcp-req').textContent = '';
+    $('mcp-res').textContent = '';
+    $('mcp-res-what').textContent = '';
+  }
+  async function mcpCall({ step, request, what, parts }) {
+    [...$('mcp-steps').children].forEach((li, i) => li.classList.toggle('on', i === step));
+    $('mcp-res').textContent = '';
+    $('mcp-res').parentElement.scrollTop = 0;
+    $('mcp-res-what').textContent = '';
+    $('mcp-req').textContent = '';
+    await sleep(250);
+    for (const ch of request) {
+      $('mcp-req').textContent += ch;
+      if (ch === ',' || ch === '{') await sleep(22);
+    }
+    await sleep(600);
+    $('mcp-res-what').textContent = what;
+    // parts: [{ cls?: 'k' | 'note', text }] in order; printed line by line.
+    for (const part of parts) {
+      const lines = part.text.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const text = lines[i] + (i < lines.length - 1 ? '\n' : '');
+        $('mcp-res').appendChild(part.cls ? el('span', part.cls, text) : document.createTextNode(text));
+        if (lines[i] !== '') await sleep(38);
+      }
+    }
+  }
+  /** Scrolls the response pane to its end, so a long reply's last lines can be read. */
+  async function mcpScrollToEnd(ms) {
+    const pane = $('mcp-res').parentElement;
+    const from = pane.scrollTop;
+    const to = pane.scrollHeight - pane.clientHeight;
+    if (to <= from) return;
+    const start = performance.now();
+    await new Promise((done) => {
+      const step = (now) => {
+        const k = Math.min(1, (now - start) / ms);
+        pane.scrollTop = from + (to - from) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+        if (k < 1) requestAnimationFrame(step);
+        else done();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ---- benchmark results
+  async function results({ title: t, sub, arms, versusTitle, cells, legend }) {
+    show('s-results');
+    $('res-title').textContent = t;
+    $('res-sub').textContent = sub;
+    const max = Math.max(...arms.map((a) => a.tokens));
+    const wrap = $('res-arms');
+    wrap.replaceChildren();
+    const rows = arms.map((a) => {
+      const name = el('div', 'name', a.label);
+      const track = el('div', 'track');
+      const fill = el('div', 'fill');
+      track.appendChild(fill);
+      const num = el('div', 'num', a.tokensText);
+      const meta = el('div', 'meta');
+      meta.append(el('b', '', a.correct + ' runs correct'), document.createTextNode('  \u00b7  ' + a.toolCalls + ' tool calls  \u00b7  ' + a.runs));
+      wrap.append(name, track, num, el('div'), meta);
+      return { nodes: [name, track, num, meta], fill, share: a.tokens / max };
+    });
+    $('res-versus-title').textContent = versusTitle;
+    $('res-cells').replaceChildren(...cells.map((win) => el('div', 'cell ' + (win ? 'fewer' : 'more'))));
+    $('res-legend').replaceChildren();
+    for (const item of legend) {
+      const span = el('span');
+      span.append(el('span', 'swatch ' + item.cls), document.createTextNode(item.text + ' '), el('b', '', item.count));
+      $('res-legend').appendChild(span);
+    }
+    await sleep(500);
+    for (const row of rows) {
+      for (const n of row.nodes) n.style.opacity = '1';
+      await sleep(120);
+      row.fill.style.width = (row.share * 100).toFixed(3) + '%';
+      await sleep(1000);
+    }
+  }
+  function resultsVersus() {
+    $('res-versus').style.opacity = '1';
+  }
+
+  // ---- hidden instructions
+  async function canaries({ title: t, sub, rows, totals }) {
+    show('s-canary');
+    $('can-title').textContent = t;
+    $('can-sub').textContent = sub;
+    const body = $('can-rows');
+    body.replaceChildren();
+    const cell = (reaches) => {
+      const td = el('td', reaches ? 'yes' : 'no');
+      td.append(el('span', 'mark'), document.createTextNode(reaches ? 'reaches the model' : 'removed'));
+      return td;
+    };
+    const trs = rows.map((r) => {
+      const tr = el('tr');
+      const first = el('td', 'bright', r.technique);
+      if (r.note) first.append(el('span', 'why', '  ' + r.note));
+      tr.append(first, cell(r.html), cell(r.markdown), cell(r.gopherhole));
+      body.appendChild(tr);
+      return tr;
+    });
+    const total = el('tr', 'total');
+    total.append(el('td', '', 'Reach the model'), el('td', '', totals.html), el('td', '', totals.markdown), el('td', '', totals.gopherhole));
+    body.appendChild(total);
+    await sleep(400);
+    for (const tr of trs) {
+      tr.style.opacity = '1';
+      await sleep(110);
+    }
+    await sleep(350);
+    total.style.opacity = '1';
+  }
+
+  // ---- Kiro
+  let treeLines = [];
+  function kiroReset({ title: t, sub, tree }) {
+    show('s-kiro');
+    $('kiro-title').textContent = t;
+    $('kiro-sub').textContent = sub;
+    treeLines = tree;
+    $('kiro-tree').replaceChildren(...tree.map((line) => el('div', '', line.text)));
+    $('kiro-name').textContent = '';
+    $('kiro-note').textContent = '';
+    $('kiro-file').replaceChildren();
+  }
+  async function kiroOpen({ path, note, lines, highlight }) {
+    [...$('kiro-tree').children].forEach((div, i) => div.classList.toggle('on', treeLines[i].path === path));
+    const file = $('kiro-file');
+    file.style.opacity = '0';
+    await sleep(150);
+    $('kiro-name').textContent = path;
+    $('kiro-note').textContent = note || '';
+    const re = highlight ? new RegExp(highlight) : null;
+    file.replaceChildren(...lines.map((line) => el('div', re && re.test(line) ? 'hl' : '', line === '' ? ' ' : line)));
+    file.style.opacity = '1';
+  }
+
+  // ---- outro
+  async function outro({ rows }) {
+    show('s-outro');
+    const list = $('outro-list');
+    list.replaceChildren();
+    const nodes = [];
+    for (const [k, v] of rows) {
+      const dt = el('dt', '', k);
+      const dd = el('dd', '', v);
+      list.append(dt, dd);
+      nodes.push([dt, dd]);
+    }
+    await sleep(500);
+    for (const pair of nodes) {
+      for (const n of pair) n.style.opacity = '1';
+      await sleep(260);
+    }
+  }
+
+  window.stage = { show, title, termReset, termType, termPrint, mcpReset, mcpCall, mcpScrollToEnd, results, resultsVersus, canaries, kiroReset, kiroOpen, outro };
+})();
+</script>
+</body>
+</html>

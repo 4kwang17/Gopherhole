@@ -23,18 +23,17 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 
 ## Not done
 
-1. **Kiro use.** Started: a custom agent with hooks, and one feature (the Google Cloud deployment) built by Kiro from its own spec. See `docs/kiro-log.md`. It is still a small share of the code base. The free plan's 50 credits a month are half used (25.14 on 28 November; they reset on 1 December).
-2. **Open issues in the deploy script** (see `docs/kiro-log.md`): the Gopher check does not retry after a restart, and the health check does not follow the redirect to HTTPS, so a successful deploy can report a failure.
-3. **Devpost project.** Registered on 28 November as a team of two. The draft "Gopherhole" is 3 of 5 steps done: team, overview and additional info are complete. Category entered: Frankenstein (the other Gopher gateways in this hackathon are resurrection entries; this one is a 1991 protocol stitched to MCP agents). It can be changed until the deadline. Still missing before it can be submitted:
+1. **Kiro use.** Started: a custom agent with hooks, two features built by Kiro from its own specs (the Google Cloud deployment, the run-count reporting), and a batch of follow-up fixes. See `docs/kiro-log.md`. It is still a small share of the code base. The free plan's 50 credits a month are half used (25.14 on 28 November; they reset on 1 December).
+2. **Devpost project.** Registered on 28 November as a team of two. The draft "Gopherhole" is 3 of 5 steps done: team, overview and additional info are complete. Category entered: Frankenstein (the other Gopher gateways in this hackathon are resurrection entries; this one is a 1991 protocol stitched to MCP agents). It can be changed until the deadline. Still missing before it can be submitted:
    - the demo video URL (required; YouTube, public or unlisted);
    - for Best Student Project: LinkedIn profile, student email, year and degree, and school for each member (not entered yet, so no bonus prize is selected);
    - blog and social post URLs, if entering those prizes.
    The Kiro write-up in the draft says plainly that the first version was written with Claude Code. Update it as more is built in Kiro.
-4. **Submission materials.** A first draft of the video script is in `docs/video-script.md`. Write-up, blog post and social post are not started.
-5. **Small flaws seen on the live Replay view.** The run counts in the header run together ("Raw HTML: 1Markdown reader: 3Gopherhole: 3"), and times show six decimal places of milliseconds. Fix through Kiro.
+3. **Submission materials.** The demo video is made: `video/out/gopherhole-demo.mp4`, 2:45, 1920 x 1080, captions and no sound (see `docs/video-script.md`). It still has to be uploaded to YouTube (public or unlisted) by a team member, and its URL added to the Devpost draft. Blog post and social post are not started.
 
 ## Done on 28 November
 
+- **Replay view and deploy checks.** The run counts that ran together, the six-decimal times, and the two false failures in `deploy.sh` were fixed by Kiro (session 5 in `docs/kiro-log.md`) and deployed.
 - **GitHub.** Public at https://github.com/4kwang17/Gopherhole, MIT license detected, `.kiro/` at the root. Traces were redacted before the first push (see `bench/results/traces/REDACTIONS.md`). The live gateway's User-Agent names the repository.
 - **HTTPS.** Enabled with `deploy.sh --tls`.
 - **Benchmark with a model.** 20 tasks, three arms, Claude Opus 5.5: markdown and Gopherhole 3 runs per task, raw HTML 1 run per task. Results are in `bench/results/summary.md`. Cost about $67 at list price, pilot and re-runs included.
@@ -103,7 +102,7 @@ The credit request form closes Wednesday 2 December, 7:00 am, and review can tak
 - [ ] Public GitHub repository, license visible in About, `.kiro/` at the root and not ignored
 - [ ] Working URL, plus the Gopher host and port
 - [ ] Text description of features
-- [ ] Demo video under 3 minutes, public on YouTube, no third-party logos or copyrighted music
+- [ ] Demo video under 3 minutes, public on YouTube, no third-party logos or copyrighted music (made: 2:45, no logos, no music; not uploaded yet)
 - [ ] Write-up of how Kiro was used, accurate about what Kiro did
 - [ ] Category: Resurrection
 - [ ] Best Student Project: LinkedIn profile, student email, year and degree, school name

@@ -51,6 +51,15 @@ Models offered on this plan: `auto`, `claude-sonnet-4.5`, `claude-haiku-4.5` and
 - No corrections were needed. 940 tests pass. One session, about 6 credits.
 - Deployed to the live VM the same day.
 
+### 5. Four follow-up fixes (agent `gopherhole-dev`)
+
+- Prompt: four small bug fixes in one batch, no new spec folder; record them as ticked follow-up items in the two existing specs' `tasks.md`.
+- Replay view: the per-arm run counts in the header ran together ("Raw HTML: 1Markdown reader: 3Gopherhole: 3"). Kiro separated them ("Raw HTML 1 · Markdown reader 3 · Gopherhole 3").
+- Replay view: durations showed fractional milliseconds ("41,778.467202 ms"). Kiro changed `formatMs` to seconds with one decimal from 1000 ms up ("41.8 s") and whole milliseconds below, and added `apps/web/src/lib/format.test.ts`.
+- `deploy.sh`: the Gopher port check now retries for up to 20 seconds, and with `--tls` the health check uses HTTPS and confirms that plain HTTP redirects. Kiro added five assertions to `check.sh` and updated the deployment README. These were the two open issues from session 3.
+- No corrections were needed. 947 tests pass, typecheck and build pass, `check.sh` 42 of 42. One session, about 4 credits.
+- Deployed to the live VM the same day with `deploy.sh --tls`. Every check passed on this redeploy, including the two that had reported false failures before.
+
 ### What the hooks did
 
 Checked on 28 November by asking Kiro, in an unattended session with no tools allowed, to quote the hook output it had received:
@@ -59,13 +68,11 @@ Checked on 28 November by asking Kiro, in an unattended session with no tools al
 - `stop` (end of turn): not confirmed. Asked in the next turn of the same conversation, Kiro said it had received no stop-hook output. Either the hook does not run in unattended mode or its output is not carried into the next turn. Do not claim it ran.
 - `postToolUse` (after a write under `packages/core/`): not exercised. No session so far has written under `packages/core/`.
 
-### Open issue found in Kiro's deploy script
+### Deployment notes
 
-- `deploy.sh` checks the Gopher port once, a few seconds after the service restarts. On a redeploy the check ran before the listener was up and reported a failure although the deployment was fine (the port answered seconds later). The check should retry for a short time. Not yet sent back to Kiro.
-
-- With `--tls`, `deploy.sh` checks `http://<host>/healthz` and gets the redirect to HTTPS instead of `ok`, so it reports a failure although HTTPS works. The check should follow the redirect or use HTTPS. Not yet sent back to Kiro.
+- The two false failures in `deploy.sh`'s checks (the Gopher port checked once, too early; `/healthz` requested over plain HTTP after HTTPS was on) were sent back to Kiro and fixed in session 5.
 - HTTPS was enabled with `deploy.sh --tls` on 28 November: Certbot obtained the certificate and added the TLS server and the redirect to the nginx configuration, as Kiro's design intended.
 
 ### Credits
 
-- 30.92 of 50 used at the last check on 28 November, plus two short hook checks afterwards. The free plan resets on 1 December.
+- 35.01 of 50 used at the last check on 28 November (`/usage`). The free plan resets on 1 December.

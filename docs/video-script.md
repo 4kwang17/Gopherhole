@@ -1,36 +1,65 @@
-# Demo video script (first draft)
+# Demo video
 
-Limit: under 3 minutes, public on YouTube, no third-party logos and no copyrighted music. Target length 2:45.
+Limit: under 3 minutes, on YouTube (public or unlisted), no third-party logos and no copyrighted music.
 
-Items in [square brackets] do not exist yet. Do not record a line that depends on one until it is real: every number spoken or shown must come from `bench/results/`.
+The video is recorded by a script, `video/record.cjs`, and written to `video/out/gopherhole-demo.mp4` (not committed). As recorded on 28 November it is 2:45 long, 1920 x 1080 at 30 frames a second, about 39 MB.
 
-Show sites as plain hostnames. When a real site's page is on screen, keep it to the gateway's text output; do not show the site's own logo or artwork.
+It has captions and no narration. The audio track is silence. There is no music.
 
-## Shot list
+## What is on screen is real
 
-| Time | On screen | Voice |
-|---|---|---|
-| 0:00–0:12 | A terminal. Type `printf '\r\n' \| nc 136-87-128-176.sslip.io 70` and the root menu appears. | "This is Gopher, the protocol the web replaced in 1993. I brought it back for a reader that did not exist then: AI agents." |
-| 0:12–0:30 | The web client, bloat gauge open on the Wikipedia article about Gopher. | "An agent that opens a web page pays for all of it. This article is 489,754 bytes of HTML. As markdown it is still 148,429. The menu Gopherhole serves first is 991 bytes." |
-| 0:30–0:55 | Keyboard only: open the RFC 1436 page, show its sections as menu items, open section 3, then one subsection. | "Gopherhole compiles a page into a tree. Sections become menus, prose becomes documents, each with a size hint. This is the Gopher RFC itself, served back over Gopher. The agent reads the outline, then only the branch it needs." |
-| 0:55–1:15 | The demo site. Press `/`, type a search, results appear as links. Then "Open the original page" beside it for two seconds. | "A search form becomes a Gopher search item, so an agent can search without a browser. This demo site is synthetic. It is built to be as heavy as an ad-supported news page, and its numbers are reported separately from real sites." |
-| 1:15–1:40 | An MCP client connected to `https://136-87-128-176.sslip.io/mcp`, calling `menu`, then `read`. | "Agents use it through three MCP tools: menu, read and search. Every call takes a token budget. Same menus, same server, same bytes as the Gopher port." |
-| 1:40–2:05 | The replay view: the two-page Wikipedia task, three arms side by side, token counters running. Then the summary table. | "I ran twenty tasks on Claude Opus 5.5. The markdown reader and Gopherhole each answered all sixty runs correctly. The markdown reader read about one million input tokens. Gopherhole read about three hundred and thirty thousand. It won eighteen tasks and lost two, and it makes about twice as many tool calls." |
-| 2:05–2:20 | The hidden-instruction table from `bench/results/canary-survival.md`. | "The demo site hides fourteen instructions aimed at AI agents. All fourteen reach a model through raw HTML and thirteen through markdown. Four get through Gopherhole. It reduces hidden-text injection. It does not prevent it." |
-| 2:20–2:40 | [Kiro on screen: the spec, the correctness properties, a hook firing, the steering files.] | "[How Kiro was used, in two sentences that match the write-up exactly. Only what Kiro actually did.]" |
-| 2:40–2:45 | The root menu again, with the URL and the Gopher address. | "Gopherhole. The web, as a tree, for agents. Port 70 is open." |
+- **Browser scenes** film the deployed site, driven with the keyboard. The script presses keys; it does not click or edit the page.
+- **The terminal scene** prints the output of the two commands it shows. The script runs them while recording. It is drawn in a page styled like a terminal, not captured from a terminal emulator.
+- **The MCP scene** shows three JSON-RPC requests the script sends to the live endpoint while recording, and their replies. The `tools/list` reply is shown in a shortened form: each tool's name, the first line of its description and its argument names. The two `tools/call` replies are shown as received.
+- **Every figure** is read at recording time from `bench/results/summary.md`, `bench/results/canary-survival.json`, `bench/results/replay.json`, or the live `/api/inspect` and `/api/replay`. No number is typed into the script. If the two benchmark files disagree, or a caption's claim no longer holds (for example the three replayed runs no longer give the same correct answer), the script stops with an error.
+- **The Kiro scene** shows files from the repository: the first lines of a steering file, the hooks in the custom agent, a spec's requirements and tasks, and the work log. Long lines are cut at the right edge.
 
-## Before recording
+The caption band at the bottom, and the key caps that flash on it, are drawn by the recorder (`video/overlay.js`). They are not part of the product.
 
-- [x] The public Gopher port answers from outside (checked 28 November).
-- [x] The benchmark has been run and `replay.json` exists, so the replay view shows recorded runs.
-- [ ] Every figure in the script has been re-checked against the current files in `bench/results/`. The byte counts above are from the files generated on 28 November and will change if the pages change.
-- [ ] The Kiro segment shows real sessions, not staged screens.
-- [ ] Sound effects are off unless they are your own.
+## Scenes
 
-## Lines to avoid
+| Start | Scene | On screen | Captions |
+|---|---|---|---|
+| 0:00 | `title` | Title card | "One gateway, three doors: real Gopher on port 70, an MCP server for agents, and a web client." |
+| 0:06 | `bloat` | Live site: the root menu, then the Wikipedia article on Gopher with the bloat gauge | The page's HTML size and estimated tokens, how many are content, and the size of the menu served instead |
+| 0:23 | `tree` | Live site: RFC 1436 as a tree, into section 3, then section 3.8 as text, then the Wire view | "Headings become menus. Prose becomes documents, each with a size hint." The agent reads only the part it needs |
+| 0:45 | `gopher` | Terminal: the root menu and the RFC's menu over `nc` on port 70 | "The same menus are served over real Gopher, RFC 1436, on TCP port 70. No HTTP, no JSON." |
+| 1:03 | `mcp` | Requests to `/mcp`: `tools/list`, `menu`, `read` with a token budget | Three tools; one line per item; a document cut by the budget names the selector that continues it |
+| 1:21 | `replay` | Live site: the Replay view playing the two-page Wikipedia task in three arms | The three arms give the same correct answer; the input tokens of each |
+| 1:42 | `results` | The benchmark totals and the task-by-task comparison | Correct runs, summed input tokens, and "It is not free": the tasks it lost and the tool calls |
+| 2:00 | `canaries` | The 14 planted instructions, by arm | How many reach a model through each arm. "It reduces hidden-text prompt injection. It does not prevent it." |
+| 2:14 | `kiro` | Steering file, agent hooks, spec, tasks, work log | "The first version of the code was written with Claude Code; then the work moved into Kiro." What Kiro wrote and built |
+| 2:39 | `outro` | Addresses: web, Gopher, MCP, repository | "Gopherhole. The web, as a tree, for agents. Port 70 is open." |
+
+The exact captions are in `video/record.cjs`. The Kiro captions must stay in step with `docs/kiro-log.md` and the write-up on Devpost: change all three together.
+
+## Recording it again
+
+Record again after anything shown in it changes: the web client, the benchmark results, the Kiro files, or the live address.
+
+```sh
+# every scene, then the final file
+PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core node video/record.cjs
+
+# one or two scenes, then the final file
+node video/record.cjs replay results
+
+# also keep four stills per scene in video/.work/stills, to check them
+node video/record.cjs --frames kiro
+```
+
+It needs `ffmpeg`, and `playwright-core` with its Chromium. `GOPHERHOLE_URL` points it at another deployment. The script refuses to write a video of 3 minutes or more.
+
+## Before uploading
+
+- [ ] Watch it once from start to end.
+- [ ] Every figure still matches the current files in `bench/results/`. Recording again makes sure of it.
+- [ ] The Kiro captions still match `docs/kiro-log.md` and the Devpost write-up.
+- [ ] On YouTube: visibility public or unlisted, no password, not marked as made for kids.
+
+## Lines to avoid in any new caption
 
 - "Blocks" or "prevents" prompt injection.
-- Any percentage that is not printed in a results file.
+- Any percentage or ratio that is not printed in a results file.
 - Calling the demo site a real publication.
 - Any claim about how the project was built that the repository history does not support.
