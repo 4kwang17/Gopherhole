@@ -100,7 +100,8 @@ describe('buildReport', () => {
     expect(s).toContain(`| ${t2.id} | Gopherhole | 0 of 1 | 5,000 |`);
     expect(s).toContain('1 step_limit');
     expect(s).toContain(`| ${t3.id} | Markdown reader | no runs |`);
-    expect(s).toContain(`Tasks where Gopherhole did worse than the markdown reader (more median input tokens, or fewer correct runs): ${t2.id}.`);
+    expect(s).toContain('**Runs per arm:** Raw HTML: 3 runs per task, Markdown reader: 3 runs per task, Gopherhole: 3 runs per task.');
+    expect(s).toContain(`Tasks where Gopherhole did worse than the markdown reader (more median input tokens, or lower correct-run share): ${t2.id}.`);
     expect(s).toContain(`| ${t2.id} | Gopherhole | 1 of 1 | THISTLE-CRAB-791 |`);
     expect(s).toContain(`Left out of replay.json because not every arm has runs: ${t3.id}.`);
     expect(s).toContain('Input tokens of a run = the sum');
@@ -114,6 +115,7 @@ describe('buildReport', () => {
     expect(replay.ranAt).toBe('2026-11-28T00:00:00.000Z');
     expect(replay.model).toMatch(/^test-model \(SCRIPTED FAKE MODEL/);
     expect(replay.runsPerArm).toBe(3);
+    expect(replay.runsPerArmDetail).toEqual({ html: 3, markdown: 3, gopherhole: 3 });
     expect(replay.tasks.map((t) => t.id)).toEqual([t1.id, t2.id]);
     const arm = replay.tasks[0]?.arms.gopherhole;
     expect(arm?.runs).toBe(3);

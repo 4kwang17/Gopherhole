@@ -101,7 +101,16 @@ export interface ReplayData {
   readonly ranAt?: string;
   /** The model id every arm ran on. */
   readonly model: string;
+  /**
+   * Maximum run count across all arms. Kept for backward compatibility with old replay files and
+   * deployed clients. New code should prefer `runsPerArmDetail` when present.
+   */
   readonly runsPerArm: number;
+  /**
+   * Actual run count for each arm. Present in replay files generated after this field was added.
+   * When absent, fall back to `runsPerArm` for every arm.
+   */
+  readonly runsPerArmDetail?: Readonly<Record<ArmId, number>>;
   readonly tasks: readonly ReplayTask[];
 }
 

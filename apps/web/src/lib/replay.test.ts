@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ReplayRun, ReplayTask } from '@gopherhole/server/api-types';
 import { SAMPLE_REPLAY } from '../mock/sample-replay';
-import { armFrame, clampPosition, inputScale, lastPosition, playbackReducer, type Playback } from './replay';
+import { armFrame, clampPosition, findTask, inputScale, lastPosition, playbackReducer, runsForArm, type Playback } from './replay';
 
 const run: ReplayRun = {
   inputTokens: 5000,
@@ -62,6 +62,30 @@ describe('timeline', () => {
 
   it('scales all arms against the largest input total', () => {
     expect(inputScale(task)).toBe(task.arms.html.representative.inputTokens);
+  });
+});
+
+describe('runsForArm', () => {
+  it('uses runsPerArmDetail when present', () => {
+    expect(runsForArm(SAMPLE_REPLAY, 'html')).toBe(1);
+    expect(runsForArm(SAMPLE_REPLAY, 'markdown')).toBe(3);
+    expect(runsForArm(SAMPLE_REPLAY, 'gopherhole')).toBe(3);
+  });
+
+  it('falls back to runsPerArm when runsPerArmDetail is absent', () => {
+    const { runsPerArmDetail: _detail, ...withoutDetail } = SAMPLE_REPLAY;
+    expect(runsForArm(withoutDetail, 'html')).toBe(SAMPLE_REPLAY.runsPerArm);
+    expect(runsForArm(withoutDetail, 'gopherhole')).toBe(SAMPLE_REPLAY.runsPerArm);
+  });
+});
+
+describe('findTask', () => {
+  it('returns the first task when id is undefined', () => {
+    expect(findTask(SAMPLE_REPLAY, undefined)?.id).toBe(SAMPLE_REPLAY.tasks[0]?.id);
+  });
+
+  it('returns null when the data has no tasks', () => {
+    expect(findTask({ ...SAMPLE_REPLAY, tasks: [] }, undefined)).toBeNull();
   });
 });
 

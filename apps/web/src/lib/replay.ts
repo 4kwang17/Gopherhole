@@ -84,6 +84,11 @@ export function findTask(data: ReplayData, id: string | undefined): ReplayTask |
   return data.tasks.find((t) => t.id === id) ?? data.tasks[0] ?? null;
 }
 
+/** Returns the recorded run count for a specific arm, using `runsPerArmDetail` when present. */
+export function runsForArm(data: ReplayData, arm: ArmId): number {
+  return data.runsPerArmDetail?.[arm] ?? data.runsPerArm;
+}
+
 // ---------------------------------------------------------------------------
 // Playback state
 // ---------------------------------------------------------------------------

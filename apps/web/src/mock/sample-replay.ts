@@ -40,6 +40,7 @@ export const SAMPLE_REPLAY: ReplayData = {
   ranAt: '2026-11-27T22:15:00Z',
   model: 'sample-model (invented, not a real run)',
   runsPerArm: 3,
+  runsPerArmDetail: { html: 1, markdown: 3, gopherhole: 3 },
   tasks: [
     {
       id: 'demo-ferry',

@@ -174,7 +174,6 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
   const ends = all.map((e) => e.trace.finishedAt).sort();
   const runCounts = rows.flatMap((r) => ARMS.map((a) => r.cells[a]?.runs ?? 0));
   const maxRuns = Math.max(...runCounts);
-  const minRuns = Math.min(...runCounts);
   const complete = rows.filter((r) => ARMS.every((a) => r.cells[a] !== undefined));
   const incomplete = rows.filter((r) => !ARMS.every((a) => r.cells[a] !== undefined));
 
@@ -185,7 +184,13 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
   out.push('');
   out.push(`- **Model:** \`${model}\`, the same for every arm and every run (client: ${first.client.description}).`);
   out.push(`- **Runs recorded:** from ${starts[0]} to ${ends[ends.length - 1]} (UTC); ${all.length} runs in total.`);
-  out.push(`- **Runs per arm:** ${minRuns === maxRuns ? `${maxRuns} for every task and arm` : `from ${minRuns} to ${maxRuns}; see the Runs column`}.`);
+  const runsPerArmDetail: Record<ArmId, number> = {
+    html: Math.max(...rows.map((r) => r.cells.html?.runs ?? 0)),
+    markdown: Math.max(...rows.map((r) => r.cells.markdown?.runs ?? 0)),
+    gopherhole: Math.max(...rows.map((r) => r.cells.gopherhole?.runs ?? 0)),
+  };
+  const armRunLine = ARMS.map((a) => `${ARM_LABEL[a]}: ${runsPerArmDetail[a]} run${runsPerArmDetail[a] === 1 ? '' : 's'} per task`).join(', ');
+  out.push(`- **Runs per arm:** ${armRunLine}.`);
   out.push(
     `- **Settings:** max_tokens ${fmt(first.settings.maxTokens)} per request, adaptive thinking, effort ${first.settings.effort}, no prompt caching; ` +
       `at most ${first.settings.stepLimit} requests per run; a run stops once its input tokens reach ${fmt(first.settings.inputTokenCeiling)}. ` +
@@ -227,14 +232,21 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
       );
     }
     out.push('');
+    const shareOf = (c: CellStats) => (c.runs === 0 ? 0 : c.correctRuns / c.runs);
     const vs = (a: ArmId, b: ArmId) => {
       const fewer = complete.filter((r) => (r.cells[a] as CellStats).input.median < (r.cells[b] as CellStats).input.median).length;
       const more = complete.filter((r) => (r.cells[a] as CellStats).input.median > (r.cells[b] as CellStats).input.median).length;
-      const moreCorrect = complete.filter((r) => (r.cells[a] as CellStats).correctRuns > (r.cells[b] as CellStats).correctRuns).length;
-      const lessCorrect = complete.filter((r) => (r.cells[a] as CellStats).correctRuns < (r.cells[b] as CellStats).correctRuns).length;
+      const moreCorrect = complete.filter((r) => shareOf(r.cells[a] as CellStats) > shareOf(r.cells[b] as CellStats)).length;
+      const lessCorrect = complete.filter((r) => shareOf(r.cells[a] as CellStats) < shareOf(r.cells[b] as CellStats)).length;
+      const shareStr = (arm: ArmId) => {
+        const totalCorrect = complete.reduce((acc, r) => acc + (r.cells[arm] as CellStats).correctRuns, 0);
+        const totalRuns = complete.reduce((acc, r) => acc + (r.cells[arm] as CellStats).runs, 0);
+        return `${totalCorrect}/${totalRuns}`;
+      };
       return (
         `- ${ARM_LABEL[a]} against ${ARM_LABEL[b]}: fewer median input tokens on ${fewer} task(s), more on ${more}, equal on ${complete.length - fewer - more}; ` +
-        `more correct runs on ${moreCorrect} task(s), fewer on ${lessCorrect}, equal on ${complete.length - moreCorrect - lessCorrect}.`
+        `correct on ${shareStr(a)} runs (${ARM_LABEL[a]}) vs ${shareStr(b)} runs (${ARM_LABEL[b]}), ` +
+        `higher share on ${moreCorrect} task(s), lower on ${lessCorrect}, equal on ${complete.length - moreCorrect - lessCorrect}.`
       );
     };
     out.push(vs('gopherhole', 'markdown'));
@@ -243,13 +255,13 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
     const losses = complete.filter(
       (r) =>
         (r.cells.gopherhole as CellStats).input.median > (r.cells.markdown as CellStats).input.median ||
-        (r.cells.gopherhole as CellStats).correctRuns < (r.cells.markdown as CellStats).correctRuns,
+        shareOf(r.cells.gopherhole as CellStats) < shareOf(r.cells.markdown as CellStats),
     );
     out.push('');
     out.push(
       losses.length === 0
-        ? 'Gopherhole used no more median input tokens than the markdown reader, with no fewer correct runs, on every task above.'
-        : `Tasks where Gopherhole did worse than the markdown reader (more median input tokens, or fewer correct runs): ${losses.map((r) => r.id).join(', ')}.`,
+        ? 'Gopherhole used no more median input tokens than the markdown reader, with no lower correct-run share, on every task above.'
+        : `Tasks where Gopherhole did worse than the markdown reader (more median input tokens, or lower correct-run share): ${losses.map((r) => r.id).join(', ')}.`,
     );
   } else {
     out.push('No task has runs in all three arms yet.');
@@ -330,6 +342,7 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
           ranAt: starts[0] as string,
           model: fake ? `${model} (SCRIPTED FAKE MODEL, NOT A BENCHMARK RESULT)` : model,
           runsPerArm: maxRuns,
+          runsPerArmDetail: runsPerArmDetail,
           tasks: replayTasks,
         };
   if (replay === null) warnings.push('No task has runs in all three arms, so replay.json was not written.');

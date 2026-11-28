@@ -1,10 +1,10 @@
 # Benchmark summary
 
-Generated 2026-11-28T00:16:33.795Z by `npm run bench -- report` from the raw traces in bench/results/traces/. Do not edit by hand.
+Generated 2026-11-28T00:29:05.046Z by `npm run bench -- report` from the raw traces in bench/results/traces/. Do not edit by hand.
 
 - **Model:** `claude-opus-5-5`, the same for every arm and every run (client: @anthropic-ai/sdk 1.14.0).
 - **Runs recorded:** from 2026-11-27T23:43:21.609Z to 2026-11-28T00:16:26.863Z (UTC); 140 runs in total.
-- **Runs per arm:** from 1 to 3; see the Runs column.
+- **Runs per arm:** Raw HTML: 1 run per task, Markdown reader: 3 runs per task, Gopherhole: 3 runs per task.
 - **Settings:** max_tokens 16,000 per request, adaptive thinking, effort medium, no prompt caching; at most 20 requests per run; a run stops once its input tokens reach 2,000,000. Same system prompt, user message and starting URL in every arm.
 - **Tasks:** 20 in bench/tasks (14 on the synthetic demo site, 6 on real sites).
 - **Set aside:** 7 trace(s) of runs that ended with a transient API error and were re-run (bench/results/traces/replaced/); they are not counted.
@@ -28,11 +28,11 @@ Over the 20 task(s) with runs in all three arms. Per task, the arms are compared
 | Markdown reader | 60 of 60 | 1,000,806 | 7,246 | 50 |
 | Gopherhole | 60 of 60 | 329,721 | 9,975 | 109 |
 
-- Gopherhole against Markdown reader: fewer median input tokens on 18 task(s), more on 2, equal on 0; more correct runs on 0 task(s), fewer on 0, equal on 20.
-- Gopherhole against Raw HTML: fewer median input tokens on 19 task(s), more on 1, equal on 0; more correct runs on 20 task(s), fewer on 0, equal on 0.
-- Markdown reader against Raw HTML: fewer median input tokens on 20 task(s), more on 0, equal on 0; more correct runs on 20 task(s), fewer on 0, equal on 0.
+- Gopherhole against Markdown reader: fewer median input tokens on 18 task(s), more on 2, equal on 0; correct on 60/60 runs (Gopherhole) vs 60/60 runs (Markdown reader), higher share on 0 task(s), lower on 0, equal on 20.
+- Gopherhole against Raw HTML: fewer median input tokens on 19 task(s), more on 1, equal on 0; correct on 60/60 runs (Gopherhole) vs 20/20 runs (Raw HTML), higher share on 0 task(s), lower on 0, equal on 20.
+- Markdown reader against Raw HTML: fewer median input tokens on 20 task(s), more on 0, equal on 0; correct on 60/60 runs (Markdown reader) vs 20/20 runs (Raw HTML), higher share on 0 task(s), lower on 0, equal on 20.
 
-Tasks where Gopherhole did worse than the markdown reader (more median input tokens, or fewer correct runs): demo-library-benefactor-street, real-rfc1436-selector-length.
+Tasks where Gopherhole did worse than the markdown reader (more median input tokens, or lower correct-run share): demo-library-benefactor-street, real-rfc1436-selector-length.
 
 ## Every task, every arm
 

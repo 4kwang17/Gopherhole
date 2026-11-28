@@ -14,6 +14,7 @@ import {
   inputScale,
   lastPosition,
   playbackReducer,
+  runsForArm,
   type PlaybackAction,
 } from '../lib/replay';
 import { percent } from '../lib/gauge';
@@ -143,7 +144,13 @@ function ReplayBody({
         )}
         <div>
           <dt>Runs per arm</dt>
-          <dd>{formatNumber(data.runsPerArm)}</dd>
+          <dd>
+            {ARM_ORDER.map((arm) => (
+              <span key={arm} className="runs-per-arm">
+                {ARM_LABELS[arm]}: {formatNumber(runsForArm(data, arm))}
+              </span>
+            ))}
+          </dd>
         </div>
       </dl>
       <p className="dim replay-intro">
@@ -175,12 +182,12 @@ function ReplayBody({
           </ul>
         </nav>
       ) : null}
-      <TaskReplay key={task.id} task={task} runsPerArm={data.runsPerArm} goBack={goBack} />
+      <TaskReplay key={task.id} task={task} goBack={goBack} />
     </>
   );
 }
 
-function TaskReplay({ task, runsPerArm, goBack }: { task: ReplayTask; runsPerArm: number; goBack: () => boolean }) {
+function TaskReplay({ task, goBack }: { task: ReplayTask; goBack: () => boolean }) {
   const last = lastPosition(task);
   const [playback, dispatch] = useReducer(
     (state: typeof INITIAL_PLAYBACK, action: PlaybackAction) => playbackReducer(last, state, action),
@@ -267,7 +274,7 @@ function TaskReplay({ task, runsPerArm, goBack }: { task: ReplayTask; runsPerArm
           <ArmColumn key={arm} arm={arm} data={task.arms[arm]} position={position} scale={scale} />
         ))}
       </div>
-      <Summary task={task} runsPerArm={runsPerArm} />
+      <Summary task={task} />
     </div>
   );
 }
@@ -347,12 +354,16 @@ function range(data: ReplayArm, key: keyof ReplayTotals, format: (n: number) => 
   );
 }
 
-function Summary({ task, runsPerArm }: { task: ReplayTask; runsPerArm: number }) {
+function Summary({ task }: { task: ReplayTask }) {
+  const maxRuns = Math.max(...ARM_ORDER.map((arm) => task.arms[arm].runs));
+  const allSame = ARM_ORDER.every((arm) => task.arms[arm].runs === maxRuns);
+  const caption = allSame
+    ? `All ${formatNumber(maxRuns)} runs per arm for this task: the median, with the lowest and highest value below it.`
+    : `Runs per arm for this task (${ARM_ORDER.map((arm) => `${ARM_LABELS[arm]}: ${formatNumber(task.arms[arm].runs)}`).join(', ')}): the median, with the lowest and highest value below it.`;
   return (
     <div className="summary">
       <p className="summary-caption" id="summary-caption">
-        All {formatNumber(runsPerArm)} runs per arm for this task: the median, with the lowest and highest value
-        below it.
+        {caption}
       </p>
       <div className="summary-wrap" tabIndex={0} role="region" aria-labelledby="summary-caption">
         <table className="summary-table" aria-labelledby="summary-caption">
