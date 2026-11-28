@@ -25,9 +25,14 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 
 1. **Kiro use.** Started: a custom agent with hooks, and one feature (the Google Cloud deployment) built by Kiro from its own spec. See `docs/kiro-log.md`. It is still a small share of the code base. The free plan's 50 credits a month are half used (25.14 on 28 November; they reset on 1 December).
 2. **Open issues in the deploy script** (see `docs/kiro-log.md`): the Gopher check does not retry after a restart, and the health check does not follow the redirect to HTTPS, so a successful deploy can report a failure.
-3. **Devpost project.** Registered for the hackathon on 28 November as a team of two; a draft project exists and is still untitled. It needs its name, description, links, video and the Kiro write-up before it can be submitted.
+3. **Devpost project.** Registered on 28 November as a team of two. The draft "Gopherhole" has its name, pitch, story, tags, links, three screenshots, testing instructions and a first Kiro write-up. It cannot be submitted yet. Still missing:
+   - the demo video URL (required; YouTube, public or unlisted);
+   - answers only the team can give: category, country of residence, the age and jurisdiction confirmations for both members, whether they registered for Kiroween 2025, whether either is an AWS employee, two survey questions;
+   - for Best Student Project: LinkedIn profile, student email, year and degree, and school for each member;
+   - blog and social post URLs, if entering those prizes.
+   The Kiro write-up in the draft says plainly that the first version was written with Claude Code. Update it as more is built in Kiro.
 4. **Submission materials.** A first draft of the video script is in `docs/video-script.md`. Write-up, blog post and social post are not started.
-5. **Known flaw in the benchmark summary.** The "more correct runs" lines compare counts, not rates, so they mislead when arms have different run counts. Fix the report generator and regenerate.
+5. **Small flaws seen on the live Replay view.** The run counts in the header run together ("Raw HTML: 1Markdown reader: 3Gopherhole: 3"), and times show six decimal places of milliseconds. Fix through Kiro.
 
 ## Done on 28 November
 
