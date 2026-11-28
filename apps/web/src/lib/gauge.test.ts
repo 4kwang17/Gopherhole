@@ -43,7 +43,8 @@ describe('format', () => {
     expect(formatNumber(2410.5)).toBe('2,410.5');
     expect(formatBytes(1)).toBe('1 byte');
     expect(formatBytes(626)).toBe('626 bytes');
-    expect(formatMs(7420)).toBe('7,420 ms');
+    expect(formatMs(850)).toBe('850 ms');
+    expect(formatMs(7420)).toBe('7.4 s');
   });
 
   it('writes dates in UTC', () => {

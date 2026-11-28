@@ -145,9 +145,10 @@ function ReplayBody({
         <div>
           <dt>Runs per arm</dt>
           <dd>
-            {ARM_ORDER.map((arm) => (
+            {ARM_ORDER.map((arm, i) => (
               <span key={arm} className="runs-per-arm">
-                {ARM_LABELS[arm]}: {formatNumber(runsForArm(data, arm))}
+                {i > 0 ? <span className="runs-sep" aria-hidden="true"> · </span> : null}
+                {ARM_LABELS[arm]} {formatNumber(runsForArm(data, arm))}
               </span>
             ))}
           </dd>

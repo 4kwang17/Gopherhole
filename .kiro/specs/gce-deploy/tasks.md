@@ -65,3 +65,9 @@
   - After `systemctl restart`, poll `systemctl is-active` for up to 30 seconds; on timeout, print the last 20 journal lines and exit non-zero.
   - Add matching sub-checks to `check.sh` (checks 10b–10e).
   - Update `requirements.md` and `tasks.md` in this spec.
+
+## Follow-up fixes
+
+- [x] F3. `deploy.sh` Gopher port check: retry the `nc` probe for up to 20 seconds (1-second sleep between attempts) before reporting failure, so a fresh daemon has time to start listening. Update the dry-run plan output and add a `check.sh` assertion that the retry is mentioned.
+- [x] F4. `deploy.sh` with `--tls`: check `https://<hostname>/healthz` (not `http://`), and also confirm that `http://` returns a 3xx redirect. Update the dry-run plan output, add `check.sh` assertions for the https URL and the redirect mention, and update `deploy/gce/README.md` step 5 description.
+

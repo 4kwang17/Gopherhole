@@ -13,7 +13,11 @@ export function formatBytes(bytes: number): string {
 }
 
 export function formatMs(ms: number): string {
-  return `${formatNumber(ms)} ms`;
+  if (!Number.isFinite(ms)) return '–';
+  if (ms >= 1000) {
+    return `${(ms / 1000).toFixed(1)} s`;
+  }
+  return `${Math.round(ms)} ms`;
 }
 
 export function plural(count: number, one: string, many: string): string {

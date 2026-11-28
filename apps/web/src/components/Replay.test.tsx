@@ -32,9 +32,9 @@ describe('replay view', () => {
     render(<App api={api} />);
     await screen.findByText(SAMPLE_REPLAY.model);
     expect(screen.queryByText('Sample data.')).toBeNull();
-    expect(screen.getByText('Runs per arm').nextElementSibling?.textContent).toContain('Raw HTML: 1');
-    expect(screen.getByText('Runs per arm').nextElementSibling?.textContent).toContain('Markdown reader: 3');
-    expect(screen.getByText('Runs per arm').nextElementSibling?.textContent).toContain('Gopherhole: 3');
+    expect(screen.getByText('Runs per arm').nextElementSibling?.textContent).toContain('Raw HTML 1');
+    expect(screen.getByText('Runs per arm').nextElementSibling?.textContent).toContain('Markdown reader 3');
+    expect(screen.getByText('Runs per arm').nextElementSibling?.textContent).toContain('Gopherhole 3');
     expect(screen.getByText('Runs started').nextElementSibling?.textContent).toBe('2026-11-27 22:15 UTC');
     expect(screen.queryByText('Generated')).toBeNull();
 

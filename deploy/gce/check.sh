@@ -93,6 +93,30 @@ if echo "$DRY_TLS_OUT" | grep "install.sh" | grep -q -- "--tls"; then
 else
   fail "dry-run --tls does not pass --tls to install.sh"
 fi
+# With --tls, the healthz check should reference https://
+if echo "$DRY_TLS_OUT" | grep -q "https://gopher.example.com/healthz"; then
+  ok "dry-run --tls references https:// for healthz"
+else
+  fail "dry-run --tls does not reference https:// for healthz"
+fi
+# With --tls, there should also be a check that http:// redirects
+if echo "$DRY_TLS_OUT" | grep -iq "redirect"; then
+  ok "dry-run --tls mentions http redirect check"
+else
+  fail "dry-run --tls does not mention http redirect check"
+fi
+# Without --tls, healthz check should reference http:// only
+if echo "$DRY_OUT" | grep -q "http://gopher.example.com/healthz"; then
+  ok "dry-run (no --tls) references http:// for healthz"
+else
+  fail "dry-run (no --tls) does not reference http:// for healthz"
+fi
+# Gopher check output should mention retry
+if echo "$DRY_OUT" | grep -iq "retr"; then
+  ok "dry-run Gopher check mentions retry"
+else
+  fail "dry-run Gopher check does not mention retry"
+fi
 
 # ---------------------------------------------------------------------------
 # 5. deploy.sh --dry-run exits 0

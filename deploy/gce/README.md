@@ -73,7 +73,7 @@ Prints every step without touching the VM.
 2. Packs `packages/server/dist/`, `apps/web/dist/` and `bench/results/` into a `.tar.gz`.
 3. Copies the archive and the scripts in this directory to `/tmp/gopherhole-deploy/` on the VM.
 4. Runs `install.sh` on the VM as root (with `--tls` if you passed it).
-5. Verifies the deployment: Gopher on port 70, `GET /healthz`, `GET /api/info`.
+5. Verifies the deployment: Gopher on port 70 (retrying for up to 20 seconds so the daemon has time to start), `GET /healthz` (over HTTPS when `--tls` was used, plain HTTP otherwise; also confirms that plain HTTP redirects to HTTPS when TLS is active), `GET /api/info`.
 
 `install.sh` on the VM:
 

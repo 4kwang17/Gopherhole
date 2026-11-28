@@ -59,9 +59,15 @@ if "$DRY_RUN"; then
     echo "  5. gcloud compute ssh ${GCE_INSTANCE} sudo bash ${REMOTE_TMP}/install.sh <archive> ${PUBLIC_HOSTNAME}"
     echo "     (plain HTTP; re-run with --tls after DNS is set to enable HTTPS)"
   fi
-  echo "  6. Verify: Gopher root menu on ${PUBLIC_HOSTNAME}:70 ends with '.' line"
-  echo "  7. Verify: GET http://${PUBLIC_HOSTNAME}/healthz returns ok"
-  echo "  8. Verify: GET http://${PUBLIC_HOSTNAME}/api/info reports gopherHost=${PUBLIC_HOSTNAME} gopherPort=70"
+  echo "  6. Verify: Gopher root menu on ${PUBLIC_HOSTNAME}:70 ends with '.' line (retrying up to 20 s)"
+  if "$ENABLE_TLS"; then
+    echo "  7. Verify: GET https://${PUBLIC_HOSTNAME}/healthz returns ok"
+    echo "     Confirm: GET http://${PUBLIC_HOSTNAME}/healthz returns a 3xx redirect to https"
+    echo "  8. Verify: GET https://${PUBLIC_HOSTNAME}/api/info reports gopherHost=${PUBLIC_HOSTNAME} gopherPort=70"
+  else
+    echo "  7. Verify: GET http://${PUBLIC_HOSTNAME}/healthz returns ok"
+    echo "  8. Verify: GET http://${PUBLIC_HOSTNAME}/api/info reports gopherHost=${PUBLIC_HOSTNAME} gopherPort=70"
+  fi
   echo ""
   exit 0
 fi
@@ -102,21 +108,40 @@ gcloud compute ssh "${GCE_INSTANCE}" --zone="${GCE_ZONE}" --project="${GCE_PROJE
   --command="sudo bash ${REMOTE_TMP}/install.sh ${INSTALL_FLAGS} ${REMOTE_ARCHIVE} ${PUBLIC_HOSTNAME}"
 
 step "Verifying deployment..."
-step "  (a) Gopher root menu on ${PUBLIC_HOSTNAME}:70"
-GOPHER_OUT="$(printf '\r\n' | nc -q5 -w10 "${PUBLIC_HOSTNAME}" 70 2>/dev/null || true)"
-LAST_LINE="$(printf '%s' "$GOPHER_OUT" | tr -d '\r' | awk 'NF' | tail -1)"
-if [[ "$LAST_LINE" == "." ]]; then
+step "  (a) Gopher root menu on ${PUBLIC_HOSTNAME}:70 (retrying up to 20 s)"
+GOPHER_OK=false
+for _attempt in $(seq 1 20); do
+  GOPHER_OUT="$(printf '\r\n' | nc -q5 -w5 "${PUBLIC_HOSTNAME}" 70 2>/dev/null || true)"
+  LAST_LINE="$(printf '%s' "$GOPHER_OUT" | tr -d '\r' | awk 'NF' | tail -1)"
+  if [[ "$LAST_LINE" == "." ]]; then
+    GOPHER_OK=true
+    break
+  fi
+  sleep 1
+done
+if "$GOPHER_OK"; then
   info "Gopher: OK"
 else
-  fail "Gopher: last non-empty line was '${LAST_LINE}', expected '.'"
+  fail "Gopher: last non-empty line was '${LAST_LINE}', expected '.' (after 20 attempts)"
 fi
 
-step "  (b) GET http://${PUBLIC_HOSTNAME}/healthz"
-HEALTHZ="$(curl -sf --max-time 10 "http://${PUBLIC_HOSTNAME}/healthz" 2>/dev/null || true)"
-[[ "$HEALTHZ" == "ok" ]] && info "healthz: OK" || fail "/healthz returned '${HEALTHZ}'"
+step "  (b) GET /healthz"
+if "$ENABLE_TLS"; then
+  HEALTHZ="$(curl -sf --max-time 10 "https://${PUBLIC_HOSTNAME}/healthz" 2>/dev/null || true)"
+  [[ "$HEALTHZ" == "ok" ]] && info "healthz (https): OK" || fail "/healthz returned '${HEALTHZ}' (https)"
+  HTTP_STATUS="$(curl -so /dev/null -w '%{http_code}' --max-time 10 "http://${PUBLIC_HOSTNAME}/healthz" 2>/dev/null || true)"
+  [[ "$HTTP_STATUS" == "301" || "$HTTP_STATUS" == "302" || "$HTTP_STATUS" == "308" ]] \
+    && info "http -> https redirect: OK (${HTTP_STATUS})" \
+    || fail "expected http redirect to https, got HTTP ${HTTP_STATUS}"
+else
+  HEALTHZ="$(curl -sf --max-time 10 "http://${PUBLIC_HOSTNAME}/healthz" 2>/dev/null || true)"
+  [[ "$HEALTHZ" == "ok" ]] && info "healthz: OK" || fail "/healthz returned '${HEALTHZ}'"
+fi
 
-step "  (c) GET http://${PUBLIC_HOSTNAME}/api/info"
-API_INFO="$(curl -sf --max-time 10 "http://${PUBLIC_HOSTNAME}/api/info" 2>/dev/null || true)"
+step "  (c) GET /api/info"
+INFO_SCHEME="http"
+"$ENABLE_TLS" && INFO_SCHEME="https"
+API_INFO="$(curl -sf --max-time 10 "${INFO_SCHEME}://${PUBLIC_HOSTNAME}/api/info" 2>/dev/null || true)"
 echo "$API_INFO" | grep -q "\"${PUBLIC_HOSTNAME}\"" || fail "/api/info missing host. Got: ${API_INFO}"
 info "api/info gopherHost: OK"
 echo "$API_INFO" | grep -q '"gopherPort":70' || fail "/api/info missing gopherPort:70. Got: ${API_INFO}"
