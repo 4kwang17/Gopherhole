@@ -25,10 +25,9 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 
 1. **Kiro use.** Started: a custom agent with hooks, and one feature (the Google Cloud deployment) built by Kiro from its own spec. See `docs/kiro-log.md`. It is still a small share of the code base. The free plan's 50 credits a month are half used (25.14 on 28 November; they reset on 1 December).
 2. **Open issues in the deploy script** (see `docs/kiro-log.md`): the Gopher check does not retry after a restart, and the health check does not follow the redirect to HTTPS, so a successful deploy can report a failure.
-3. **Devpost project.** Registered on 28 November as a team of two. The draft "Gopherhole" has its name, pitch, story, tags, links, three screenshots, testing instructions and a first Kiro write-up. It cannot be submitted yet. Still missing:
+3. **Devpost project.** Registered on 28 November as a team of two. The draft "Gopherhole" is 3 of 5 steps done: team, overview and additional info are complete. Category entered: Frankenstein (the other Gopher gateways in this hackathon are resurrection entries; this one is a 1991 protocol stitched to MCP agents). It can be changed until the deadline. Still missing before it can be submitted:
    - the demo video URL (required; YouTube, public or unlisted);
-   - answers only the team can give: category, country of residence, the age and jurisdiction confirmations for both members, whether they registered for Kiroween 2025, whether either is an AWS employee, two survey questions;
-   - for Best Student Project: LinkedIn profile, student email, year and degree, and school for each member;
+   - for Best Student Project: LinkedIn profile, student email, year and degree, and school for each member (not entered yet, so no bonus prize is selected);
    - blog and social post URLs, if entering those prizes.
    The Kiro write-up in the draft says plainly that the first version was written with Claude Code. Update it as more is built in Kiro.
 4. **Submission materials.** A first draft of the video script is in `docs/video-script.md`. Write-up, blog post and social post are not started.
@@ -43,7 +42,7 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 
 ## Competing entries
 
-Found on Devpost on 28 November, already submitted to Kiroween 2026: at least two gateways that turn web pages into Gopher menus (one with a bloat meter, both speaking real Gopher) and a Gopher browser. Neither gateway targets AI agents or offers MCP tools. So "web page to Gopher menu" is not the differentiator. Lead with what only this entry has: the MCP tools with token budgets, the measured comparison against a markdown reader, and the hidden-instruction table. Consider entering Frankenstein (a 1991 protocol stitched to MCP agents) instead of Resurrection; decide before submitting.
+Found on Devpost on 28 November, already submitted to Kiroween 2026: at least two gateways that turn web pages into Gopher menus (one with a bloat meter, both speaking real Gopher) and a Gopher browser. Neither gateway targets AI agents or offers MCP tools. So "web page to Gopher menu" is not the differentiator. Lead with what only this entry has: the MCP tools with token budgets, the measured comparison against a markdown reader, and the hidden-instruction table. The draft is entered under Frankenstein (a 1991 protocol stitched to MCP agents) for that reason.
 
 ## Kiro
 
