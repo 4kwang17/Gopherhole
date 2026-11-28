@@ -88,7 +88,19 @@ What this shows, and what it does not:
 
 **Hidden instructions.** The bundled demo site plants 14 instructions aimed at AI agents, each hidden with a different technique. Counting which ones are present in what each approach hands to a model: 14 of 14 through raw HTML, 13 of 14 through markdown, 4 of 14 through Gopherhole. The four that get through are image alt text, text hidden only by a stylesheet rule, white text on a white background, and the control that is plainly visible. This measures what reaches a model, not whether a model obeys it. Gopherhole reduces hidden-text prompt injection; it does not prevent prompt injection.
 
-**Not yet measured.** The benchmark that runs a model on 20 tasks in three arms (raw HTML, markdown, Gopherhole) is built and tested with a scripted stand-in for the model, but it has not been run against a real model, so there are no figures for tokens per task or for accuracy. `npm run bench -- run` prints the plan and its rough cost and stops; it runs only with `--confirm`.
+**Tasks run by a model.** Twenty question-answering tasks (14 on the bundled demo site, 6 on real sites) were run on Claude Opus 5.5 in three arms: a tool that returns raw HTML, a tool that returns the page as markdown, and Gopherhole's three tools. The figures below were copied from `bench/results/summary.md` as generated on 28 November 2026; token counts are the ones the model API reported.
+
+| Arm | Runs per task | Correct runs | Input tokens (sum of per-task medians) | Tool calls (sum of per-task medians) |
+|---|---:|---:|---:|---:|
+| Raw HTML | 1 | 20 of 20 | 12,738,267 | 47 |
+| Markdown reader | 3 | 60 of 60 | 1,000,806 | 50 |
+| Gopherhole | 3 | 60 of 60 | 329,721 | 109 |
+
+- Gopherhole used fewer input tokens than the markdown reader on 18 tasks and more on 2. The two it lost: a question about RFC 1436, a page that is already lean (27,698 against 14,862), and one demo-site task (49,125 against 24,739).
+- It costs more round trips: about twice the tool calls of the markdown reader, and more output tokens (9,975 against 7,246).
+- The raw HTML arm ran once per task because it is by far the most expensive; the other two ran three times. That was decided on cost before the full run.
+- Every arm answered every task correctly, so on this task set the difference is cost, not accuracy.
+- The summary file has every task in every arm, and the raw trace of every run is in `bench/results/traces/`. The web client's Replay view plays the recorded runs side by side.
 
 ## Limits
 
@@ -122,23 +134,32 @@ packages/demo-site     the bundled fictional site
 packages/server        Gopher daemon, HTTP API, MCP endpoint
 apps/web               the web client
 bench                  benchmark tasks, runner and results
+deploy/gce             scripts for a Google Compute Engine VM
 fixtures/pages         HTML pages used by the compiler's tests
 .kiro/steering         the project's rules and interface notes
+.kiro/specs            feature specs (requirements, design, tasks)
+.kiro/agents           the Kiro agent used for feature work, with its hooks
 ```
 
 ## Deployment
 
-The process needs a host that exposes a raw TCP port for Gopher (port 70), which rules out platforms that only route HTTP (Vercel, Render, etc.).
+The process needs a host that exposes a raw TCP port for Gopher (port 70 by convention), which rules out platforms that only route HTTP.
 
-`deploy/gce/` contains scripts for a Debian 12 Google Compute Engine VM. One command builds, packs, copies to the VM, installs Node.js and Nginx, starts the systemd service, and runs Certbot for TLS:
+`deploy/gce/` holds scripts for a Debian 12 VM on Google Compute Engine. One command builds, packs what the server needs, copies it to the VM, installs Node.js and nginx, starts a systemd service that runs without root, and checks the result from outside:
 
 ```sh
-bash deploy/gce/deploy.sh my-instance us-central1-a my-project gopher.example.com
+bash deploy/gce/deploy.sh <instance> <zone> <project> <public-hostname>
 ```
 
-Add `--dry-run` to preview every step without touching the VM. See [`deploy/gce/README.md`](deploy/gce/README.md) for prerequisites, rollback and removal instructions.
+Add `--dry-run` to see every step without touching the VM, and `--tls` to request an HTTPS certificate (off by default, because it accepts the certificate authority's terms). See [`deploy/gce/README.md`](deploy/gce/README.md) for prerequisites, logs, rollback and removal.
 
-These scripts have not yet been run against a real VM. They are tested offline (syntax checking, dry-run output) but the first real deployment may need adjustments.
+These scripts deployed the instance below on 28 November 2026, on an e2-micro VM:
+
+- Gopher: `printf '\r\n' | nc 136-87-128-176.sslip.io 70`
+- Web client: http://136-87-128-176.sslip.io
+- MCP: `http://136-87-128-176.sslip.io/mcp`
+
+It is served over plain HTTP for now. `Dockerfile` and `fly.toml` are also in the repository as an alternative; they have never been run.
 
 ## License
 
