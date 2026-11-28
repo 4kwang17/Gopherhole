@@ -63,6 +63,9 @@ Checked on 28 November by asking Kiro, in an unattended session with no tools al
 
 - `deploy.sh` checks the Gopher port once, a few seconds after the service restarts. On a redeploy the check ran before the listener was up and reported a failure although the deployment was fine (the port answered seconds later). The check should retry for a short time. Not yet sent back to Kiro.
 
+- With `--tls`, `deploy.sh` checks `http://<host>/healthz` and gets the redirect to HTTPS instead of `ok`, so it reports a failure although HTTPS works. The check should follow the redirect or use HTTPS. Not yet sent back to Kiro.
+- HTTPS was enabled with `deploy.sh --tls` on 28 November: Certbot obtained the certificate and added the TLS server and the redirect to the nginx configuration, as Kiro's design intended.
+
 ### Credits
 
 - 30.92 of 50 used at the last check on 28 November, plus two short hook checks afterwards. The free plan resets on 1 December.

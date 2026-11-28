@@ -156,10 +156,10 @@ Add `--dry-run` to see every step without touching the VM, and `--tls` to reques
 These scripts deployed the instance below on 28 November 2026, on an e2-micro VM:
 
 - Gopher: `printf '\r\n' | nc 136-87-128-176.sslip.io 70`
-- Web client: http://136-87-128-176.sslip.io
-- MCP: `http://136-87-128-176.sslip.io/mcp`
+- Web client: https://136-87-128-176.sslip.io
+- MCP: `https://136-87-128-176.sslip.io/mcp`
 
-It is served over plain HTTP for now. `Dockerfile` and `fly.toml` are also in the repository as an alternative; they have never been run.
+`Dockerfile` and `fly.toml` are also in the repository as an alternative; they have never been run.
 
 ## License
 

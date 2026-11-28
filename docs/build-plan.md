@@ -24,7 +24,7 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 ## Not done
 
 1. **Kiro use.** Started: a custom agent with hooks, and one feature (the Google Cloud deployment) built by Kiro from its own spec. See `docs/kiro-log.md`. It is still a small share of the code base. The free plan's 50 credits a month are half used (25.14 on 28 November; they reset on 1 December).
-2. **HTTPS.** The deployment is plain HTTP. `deploy.sh --tls` requests a certificate; it accepts the certificate authority's terms, so it waits for the owner's go-ahead.
+2. **Open issues in the deploy script** (see `docs/kiro-log.md`): the Gopher check does not retry after a restart, and the health check does not follow the redirect to HTTPS, so a successful deploy can report a failure.
 3. **GitHub.** Local commits only. The rules need a public GitHub repository with the license visible and `.kiro/` committed. Then set `REPO_URL` on the VM so the User-Agent names it.
 4. **Submission materials.** A first draft of the video script is in `docs/video-script.md`. Write-up, blog post and social post are not started.
 5. **Known flaw in the benchmark summary.** The "more correct runs" lines compare counts, not rates, so they mislead when arms have different run counts. Fix the report generator and regenerate.
@@ -32,7 +32,7 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 ## Done on 28 November
 
 - **Benchmark with a model.** 20 tasks, three arms, Claude Opus 5.5: markdown and Gopherhole 3 runs per task, raw HTML 1 run per task. Results are in `bench/results/summary.md`. Cost about $67 at list price, pilot and re-runs included.
-- **Deployment.** Live on a Google Compute Engine e2-micro VM (`gopherhole`, us-west1-b, address 136.87.128.176): Gopher on port 70 and the web client, API and MCP endpoint on port 80, at `136-87-128-176.sslip.io`. The app must stay up through judging (16 December to 29 January).
+- **Deployment.** Live on a Google Compute Engine e2-micro VM (`gopherhole`, us-west1-b, address 136.87.128.176): Gopher on port 70 and the web client, API and MCP endpoint over HTTPS, at `136-87-128-176.sslip.io`. The app must stay up through judging (16 December to 29 January).
 
 ## Competing entries
 
