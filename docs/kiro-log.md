@@ -43,6 +43,26 @@ Models offered on this plan: `auto`, `claude-sonnet-4.5`, `claude-haiku-4.5` and
 - Side effect: the CLI rewrote `.kiro/agents/gopherhole-dev.json` into its newer agent format when the agent was first used. It still validates.
 - Credits used so far, all sessions: 25.14 of 50. This feature took about 22 of them across five sessions.
 
+### 4. Reporting run counts per arm, spec-first (agent `gopherhole-dev`)
+
+- Why: after the benchmark ran with 3 runs per task in two arms and 1 run in the raw HTML arm, two generated outputs misled. The summary's "more correct runs" lines compared counts (3 of 3 against 1 of 1), and the Replay header said "Runs per arm 3".
+- Kiro wrote `.kiro/specs/report-run-counts/` (requirements, design, tasks), then changed `bench/src/report.ts`, added an optional `runsPerArmDetail` field to `ReplayData`, and updated the Replay view, its helper and their tests.
+- Kiro regenerated `bench/results/summary.md` and `replay.json` from the existing traces. Checked by diff: only the run-count line, the three comparison lines, the "did worse" line and the new field changed. No token figure and no correct-run count changed.
+- No corrections were needed. 940 tests pass. One session, about 6 credits.
+- Deployed to the live VM the same day.
+
 ### What the hooks did
 
-- Not yet verified: whether the agent's `agentSpawn`, `postToolUse` and `stop` hooks fired in these unattended runs. Kiro mentioned the start hook's output once (it saw the agent file as modified at session start), which suggests `agentSpawn` ran. Check this before describing hooks in the write-up.
+Checked on 28 November by asking Kiro, in an unattended session with no tools allowed, to quote the hook output it had received:
+
+- `agentSpawn` (start of session): confirmed. Kiro quoted a block headed "[Session Start Hook Output]" holding the repository state and the two most recent commits, with the correct hash of a commit made minutes earlier.
+- `stop` (end of turn): not confirmed. Asked in the next turn of the same conversation, Kiro said it had received no stop-hook output. Either the hook does not run in unattended mode or its output is not carried into the next turn. Do not claim it ran.
+- `postToolUse` (after a write under `packages/core/`): not exercised. No session so far has written under `packages/core/`.
+
+### Open issue found in Kiro's deploy script
+
+- `deploy.sh` checks the Gopher port once, a few seconds after the service restarts. On a redeploy the check ran before the listener was up and reported a failure although the deployment was fine (the port answered seconds later). The check should retry for a short time. Not yet sent back to Kiro.
+
+### Credits
+
+- 30.92 of 50 used at the last check on 28 November, plus two short hook checks afterwards. The free plan resets on 1 December.
