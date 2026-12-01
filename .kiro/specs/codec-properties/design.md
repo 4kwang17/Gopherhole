@@ -13,14 +13,14 @@
 | P7 — Port round trip | **Partly covered** | `codec.test.ts` › "reads a bad port as 0" is a unit test on two inputs; "writes exactly one type character and a valid port" tests three inputs. No exhaustive property test over the full 0–65535 range and all hostile values. |
 | P8 — Type: exactly one code point | **Partly covered** | `codec.test.ts` › "writes exactly one type character" checks three specific inputs. `codec.test.ts` › "keeps an astral type character whole" checks one astral. No property test over arbitrary type strings. |
 | P9 — `sanitizeField` non-expanding and idempotent | **Missing** | No property test verifies that `sanitizeField` never increases the UTF-8 byte length of its input, or that applying it twice yields the same result. The 255-byte selector cap is the renderer's responsibility and is covered by `compiler.property.test.ts` invariant 5. |
-| P10 — `parseRequest` correctness | **Missing** | `codec.test.ts` › "parseRequest" has six unit cases. No property test for arbitrary selectors and search strings without forbidden characters. |
+| P10 — `parseRequest` correctness | **Partly covered** | `codec.test.ts` › "parseRequest" has six unit cases. No property test for arbitrary selectors and search strings without forbidden characters. |
 | P11 — `formatMenuCompact` ≤ wire | **Covered** | `codec.property.test.ts` › "formatMenuCompact" › "is never longer than the wire form, in characters or bytes" |
 
 ## Summary
 
 - **Covered (no work needed):** P1, P3, P4, P11
-- **Partly covered (need a property test):** P2 (parsed count = input count for arbitrary menus), P6 (clampDisplay over arbitrary strings), P7 (port round trip over full range), P8 (type: exactly one code point for arbitrary strings)
-- **Missing (need new property tests):** P5 (no forbidden chars in wire fields), P10 (parseRequest for arbitrary inputs)
+- **Partly covered (need a property test):** P2 (parsed count = input count for arbitrary menus), P6 (clampDisplay over arbitrary strings), P7 (port round trip over full range), P8 (type: exactly one code point for arbitrary strings), P10 (parseRequest for arbitrary inputs)
+- **Missing (need new property tests):** P5 (no forbidden chars in wire fields)
 
 P9 is a special case: `serializeMenu` does not truncate selectors and the 255-byte cap is
 the renderer's responsibility, already covered by `compiler.property.test.ts` invariant 5.
