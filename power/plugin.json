@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gopherhole",
+  "version": "1.0.0",
+  "description": "Browse web pages as a typed Gopher tree so your agent reads only the sections it needs, not the whole page.",
+  "author": {
+    "name": "Gopherhole",
+    "url": "https://github.com/4kwang17/Gopherhole"
+  },
+  "repository": "https://github.com/4kwang17/Gopherhole",
+  "keywords": [
+    "browse",
+    "documentation",
+    "web page",
+    "gopher",
+    "gopherhole",
+    "read docs",
+    "token budget",
+    "web browsing",
+    "agent browsing"
+  ],
+  "homepage": "https://136-87-128-176.sslip.io",
+  "license": "MIT"
+}

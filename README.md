@@ -138,6 +138,7 @@ apps/web               the web client
 bench                  benchmark tasks, runner and results
 deploy/gce             scripts for a Google Compute Engine VM
 fixtures/pages         HTML pages used by the compiler's tests
+power/                 Kiro power: plugin.json, mcp.json, dev.kiro/ instructions and steering
 .kiro/steering         the project's rules and interface notes
 .kiro/specs            feature specs (requirements, design, tasks)
 .kiro/agents           the Kiro agent used for feature work, with its hooks
@@ -162,6 +163,17 @@ These scripts deployed the instance below on 28 November 2026, on an e2-micro VM
 - MCP: `https://136-87-128-176.sslip.io/mcp`
 
 `Dockerfile` and `fly.toml` are also in the repository as an alternative; they have never been run.
+
+## Kiro power
+
+The `power/` directory is a Kiro power that connects the deployed MCP server to Kiro. Installing it gives Kiro the `menu`, `read` and `search` tools and loads standing browsing conventions into its context whenever you ask it to browse the web or look up documentation.
+
+To install locally:
+
+1. Open Kiro and go to the Powers panel.
+2. Choose **Add Custom Power**, then **Import power from a folder**.
+3. Select the `power/` directory in this repository.
+4. Test it by typing a browsing keyword (for example "browse" or "documentation") in a conversation.
 
 ## How it was built
 
