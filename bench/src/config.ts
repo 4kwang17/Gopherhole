@@ -70,6 +70,13 @@ export const RUN_DEFAULTS = {
   /** `max_tokens` of each request. Non-streaming requests; the SDK's own guidance is about 16000. */
   maxTokens: 16_000,
   effort: 'medium',
+  /**
+   * Top-level automatic prompt caching (`cache_control: { type: 'ephemeral' }`, 5-minute TTL):
+   * each request caches the conversation so far, so the next request of the run reads it from
+   * cache instead of paying full price for it again. It changes the bill and the model time,
+   * not the token measure (`measure.ts` sums cached and uncached input). `--no-cache` turns it off.
+   */
+  promptCaching: true,
 } as const;
 
 export type Effort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';

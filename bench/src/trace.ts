@@ -126,6 +126,11 @@ export interface Trace {
     readonly inputTokenCeiling: number;
     readonly effort: Effort;
     readonly thinking: 'adaptive';
+    /**
+     * Whether every request sent top-level `cache_control`. Absent in traces recorded before
+     * 2 December 2026: those runs set no `cache_control`. Read it with `usedPromptCaching`.
+     */
+    readonly promptCaching?: boolean;
     readonly systemPrompt: string;
     readonly systemPromptSha256: string;
     readonly tools: readonly Anthropic.Tool[];
@@ -214,6 +219,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 const isCount = (v: unknown): boolean => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
 /** Problems with a parsed trace; empty when the fields the report uses are all there. */
+/** A trace recorded before the setting existed ran without prompt caching. */
+export function usedPromptCaching(settings: Trace['settings']): boolean {
+  return settings.promptCaching === true;
+}
+
 export function validateTrace(value: unknown, fileName?: string): string[] {
   if (!isRecord(value)) return ['not a JSON object'];
   const t = value;

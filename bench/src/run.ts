@@ -18,7 +18,7 @@ import { userMessage, SYSTEM_PROMPT } from './prompt';
 import { runOnce, SetupError, taskSha256, type Clock, type RunSettings } from './runner';
 import type { ModelClient } from './model/client';
 import type { Task } from './tasks';
-import { readTraces, setAsideTrace, sha256, writeTrace, type Trace } from './trace';
+import { readTraces, setAsideTrace, sha256, usedPromptCaching, writeTrace, type Trace } from './trace';
 
 export interface PlannedRun {
   readonly task: Task;
@@ -69,6 +69,9 @@ function settingsConflicts(trace: Trace, input: PlanInput, toolShas: Record<ArmI
   if (trace.settings.effort !== s.effort) out.push(`${name} was recorded with effort ${trace.settings.effort}, not ${s.effort}`);
   if (trace.settings.stepLimit !== s.stepLimit) out.push(`${name} was recorded with step limit ${trace.settings.stepLimit}, not ${s.stepLimit}`);
   if (trace.settings.inputTokenCeiling !== s.inputTokenCeiling) out.push(`${name} was recorded with input ceiling ${trace.settings.inputTokenCeiling}, not ${s.inputTokenCeiling}`);
+  if (usedPromptCaching(trace.settings) !== s.promptCaching) {
+    out.push(`${name} was recorded ${usedPromptCaching(trace.settings) ? 'with' : 'without'} prompt caching (use ${s.promptCaching ? '--no-cache' : 'the default'} or another --results folder)`);
+  }
   if (trace.settings.maxTokens !== s.maxTokens) out.push(`${name} was recorded with max_tokens ${trace.settings.maxTokens}, not ${s.maxTokens}`);
   if (trace.settings.systemPromptSha256 !== sha256(SYSTEM_PROMPT)) out.push(`${name} was recorded with a different system prompt`);
   if (trace.settings.toolsSha256 !== toolShas[trace.arm]) out.push(`${name} was recorded with different ${trace.arm} tool definitions`);
@@ -163,7 +166,7 @@ export function describePlan(plan: Plan, armTools: Readonly<Record<ArmId, ArmToo
   lines.push('Benchmark plan. Nothing has been sent to a model.');
   lines.push('');
   lines.push(`  Model:           ${s.model} (set BENCH_MODEL to change; every arm uses this one model)`);
-  lines.push(`  Request:         max_tokens ${fmt(s.maxTokens)}, adaptive thinking, effort ${s.effort}, no prompt caching, no fallbacks`);
+  lines.push(`  Request:         max_tokens ${fmt(s.maxTokens)}, adaptive thinking, effort ${s.effort}, ${s.promptCaching ? 'automatic prompt caching' : 'no prompt caching'}, no fallbacks`);
   lines.push(`  Limits per run:  ${s.stepLimit} requests; stops once its input tokens reach ${fmt(s.inputTokenCeiling)}`);
   lines.push(`  Tasks (${plan.tasks.length}):      ${plan.tasks.map((t) => t.id).join(', ')}`);
   lines.push(`  Arms:            ${plan.arms.join(', ')}`);

@@ -10,8 +10,8 @@ export const MEASURE = {
     'usage.input_tokens + usage.cache_creation_input_tokens + usage.cache_read_input_tokens, exactly as the API ' +
     'reported them. Every request re-sends the conversation so far, so a page read early in a run is counted again ' +
     'in each later request: the figure is what the model read, and what a run without prompt caching is billed for. ' +
-    'The benchmark sets no cache_control, so the two cache fields are expected to be 0; they are kept separately in ' +
-    'each trace and included in the sum whatever their value, so the figure does not depend on caching.',
+    'Whether a run used prompt caching is recorded in its trace; the two cache fields are kept separately in each ' +
+    'trace and included in the sum whatever their value, so the figure does not depend on caching.',
   outputTokens:
     'Output tokens of a run = the sum of usage.output_tokens over its requests. It includes thinking tokens (adaptive ' +
     'thinking is on, the same for every arm); usage.output_tokens_details.thinking_tokens is kept separately in each trace.',

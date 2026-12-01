@@ -80,6 +80,17 @@ describe('runOnce', () => {
     expect(firsts[0]).not.toHaveProperty('cache_control');
   });
 
+  it('sends top-level cache_control on every request when prompt caching is on, and records it', async () => {
+    const settings = { ...TEST_SETTINGS, promptCaching: true };
+    const steps = [{ toolUses: [{ name: 'fetch_html', input: { url: 'https://demo/' } }] }, { text: 'ANSWER: x' }];
+    const { client, trace: pending } = run('html', steps, settings);
+    const trace = await pending;
+    expect(client.requests).toHaveLength(2);
+    for (const request of client.requests) expect(request.cache_control).toEqual({ type: 'ephemeral' });
+    expect(trace.settings.promptCaching).toBe(true);
+    expect(validateTrace(trace, `${task.id}.html.1.json`)).toEqual([]);
+  });
+
   it('passes thinking blocks and tool results back in the conversation', async () => {
     const { client, trace } = run('html', [{ toolUses: [{ name: 'fetch_html', input: { url: 'https://demo/' } }] }, { text: 'ANSWER: x' }]);
     await trace;

@@ -103,6 +103,17 @@ describe('planRuns', () => {
     expect(text).toMatch(/different markdown tool definitions/);
     expect(text).toMatch(/different definition of task/);
   });
+
+  it('reads a trace without the prompt-caching field as a run without caching', () => {
+    const dir = tempDir();
+    const old = fakeTrace({ task: taskA, arm: 'html', run: 1, tools: armTools.html });
+    const { promptCaching: _absent, ...settings } = old.settings;
+    writeTrace(dir, { ...old, settings });
+    const plain = planRuns({ tasks: [taskA], arms: ['html'], runs: 1, settings: TEST_SETTINGS, tracesDir: dir, armTools });
+    expect(plain.conflicts).toEqual([]);
+    const cached = planRuns({ tasks: [taskA], arms: ['html'], runs: 1, settings: { ...TEST_SETTINGS, promptCaching: true }, tracesDir: dir, armTools });
+    expect(cached.conflicts.join('\n')).toMatch(/recorded without prompt caching/);
+  });
 });
 
 describe('the estimate', () => {

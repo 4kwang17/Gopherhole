@@ -16,6 +16,7 @@ export const TEST_SETTINGS: RunSettings = {
   stepLimit: RUN_DEFAULTS.stepLimit,
   inputTokenCeiling: RUN_DEFAULTS.inputTokenCeiling,
   effort: RUN_DEFAULTS.effort,
+  promptCaching: false,
 };
 
 export interface FakeTraceSpec {
@@ -104,6 +105,7 @@ export function fakeTrace(spec: FakeTraceSpec): Trace {
       inputTokenCeiling: settings.inputTokenCeiling,
       effort: settings.effort,
       thinking: 'adaptive',
+      promptCaching: settings.promptCaching,
       systemPrompt: SYSTEM_PROMPT,
       systemPromptSha256: sha256(SYSTEM_PROMPT),
       tools: [...spec.tools.tools],

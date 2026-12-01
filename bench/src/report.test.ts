@@ -85,6 +85,18 @@ describe('buildReport', () => {
     expect(buildReport(tasks, set(twoModels), { ...OPTIONS, model: 'test-model' }).ok).toBe(true);
     const mixed = [...fixture(), fakeTrace({ task: t3, arm: 'markdown', run: 1, tools: tools.markdown, settings: { ...TEST_SETTINGS, stepLimit: 5 } })];
     expect(buildReport(tasks, set(mixed), OPTIONS)).toMatchObject({ ok: false, reason: 'refused' });
+    const cachingMixed = [...fixture(), fakeTrace({ task: t3, arm: 'markdown', run: 1, tools: tools.markdown, settings: { ...TEST_SETTINGS, promptCaching: true } })];
+    expect(buildReport(tasks, set(cachingMixed), OPTIONS)).toMatchObject({ ok: false, reason: 'refused' });
+  });
+
+  it('says whether the runs used prompt caching', () => {
+    const plain = buildReport(tasks, set(fixture()), OPTIONS);
+    if (!plain.ok) throw new Error(plain.message);
+    expect(plain.summary).toMatch(/no prompt caching/);
+    const cached = fixture().map((t) => ({ ...t, settings: { ...t.settings, promptCaching: true } }));
+    const report = buildReport(tasks, set(cached), OPTIONS);
+    if (!report.ok) throw new Error(report.message);
+    expect(report.summary).toMatch(/automatic prompt caching/);
   });
 
   it('shows every task and every arm, losses and missing runs included', () => {

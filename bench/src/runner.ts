@@ -32,6 +32,8 @@ export interface RunSettings {
   readonly stepLimit: number;
   readonly inputTokenCeiling: number;
   readonly effort: Effort;
+  /** Sends top-level `cache_control: { type: 'ephemeral' }` on every request. */
+  readonly promptCaching: boolean;
 }
 
 export interface Clock {
@@ -124,6 +126,7 @@ export async function runOnce(input: RunInput): Promise<Trace> {
       messages,
       thinking: { type: 'adaptive' },
       output_config: { effort: settings.effort },
+      ...(settings.promptCaching ? { cache_control: { type: 'ephemeral' as const } } : {}),
     };
     const requestStart = clock.now();
     let response: Anthropic.Message;
@@ -280,6 +283,7 @@ export async function runOnce(input: RunInput): Promise<Trace> {
       inputTokenCeiling: settings.inputTokenCeiling,
       effort: settings.effort,
       thinking: 'adaptive',
+      promptCaching: settings.promptCaching,
       systemPrompt: SYSTEM_PROMPT,
       systemPromptSha256: sha256(SYSTEM_PROMPT),
       tools,

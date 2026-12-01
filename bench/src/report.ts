@@ -12,7 +12,7 @@ import { ARMS, type ArmId } from './arms/tools';
 import { MEASURE } from './measure';
 import { closestToMedian, spread, type Spread } from './stats';
 import type { Task } from './tasks';
-import type { RunStatus, Trace, TraceSet } from './trace';
+import { usedPromptCaching, type RunStatus, type Trace, type TraceSet } from './trace';
 
 export interface ReportOptions {
   /** Use only traces of this model. Needed when the traces span several models. */
@@ -135,11 +135,11 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
   const settingsKeys = uniq(
     all.map((e) => {
       const s = e.trace.settings;
-      return JSON.stringify([s.maxTokens, s.stepLimit, s.inputTokenCeiling, s.effort, s.thinking, s.systemPromptSha256]);
+      return JSON.stringify([s.maxTokens, s.stepLimit, s.inputTokenCeiling, s.effort, s.thinking, usedPromptCaching(s), s.systemPromptSha256]);
     }),
   );
   if (settingsKeys.length > 1) {
-    return { ok: false, reason: 'refused', message: 'The traces were recorded with different settings (limits, effort or system prompt); keep one setup per results folder.' };
+    return { ok: false, reason: 'refused', message: 'The traces were recorded with different settings (limits, effort, prompt caching or system prompt); keep one setup per results folder.' };
   }
   for (const arm of ARMS) {
     if (uniq(all.filter((e) => e.trace.arm === arm).map((e) => e.trace.settings.toolsSha256)).length > 1) {
@@ -192,7 +192,8 @@ export function buildReport(tasks: readonly Task[], set: TraceSet, options: Repo
   const armRunLine = ARMS.map((a) => `${ARM_LABEL[a]}: ${runsPerArmDetail[a]} run${runsPerArmDetail[a] === 1 ? '' : 's'} per task`).join(', ');
   out.push(`- **Runs per arm:** ${armRunLine}.`);
   out.push(
-    `- **Settings:** max_tokens ${fmt(first.settings.maxTokens)} per request, adaptive thinking, effort ${first.settings.effort}, no prompt caching; ` +
+    `- **Settings:** max_tokens ${fmt(first.settings.maxTokens)} per request, adaptive thinking, effort ${first.settings.effort}, ` +
+      `${usedPromptCaching(first.settings) ? 'automatic prompt caching (input-token figures include cached tokens)' : 'no prompt caching'}; ` +
       `at most ${first.settings.stepLimit} requests per run; a run stops once its input tokens reach ${fmt(first.settings.inputTokenCeiling)}. ` +
       'Same system prompt, user message and starting URL in every arm.',
   );

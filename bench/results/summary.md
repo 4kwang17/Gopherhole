@@ -1,6 +1,6 @@
 # Benchmark summary
 
-Generated 2026-11-28T00:29:05.046Z by `npm run bench -- report` from the raw traces in bench/results/traces/. Do not edit by hand.
+Generated 2026-12-01T22:17:30.261Z by `npm run bench -- report` from the raw traces in bench/results/traces/. Do not edit by hand.
 
 - **Model:** `claude-opus-5-5`, the same for every arm and every run (client: @anthropic-ai/sdk 1.14.0).
 - **Runs recorded:** from 2026-11-27T23:43:21.609Z to 2026-11-28T00:16:26.863Z (UTC); 140 runs in total.
@@ -11,7 +11,7 @@ Generated 2026-11-28T00:29:05.046Z by `npm run bench -- report` from the raw tra
 
 ## How the figures are measured
 
-- Input tokens of a run = the sum, over every Messages API request the run made, of usage.input_tokens + usage.cache_creation_input_tokens + usage.cache_read_input_tokens, exactly as the API reported them. Every request re-sends the conversation so far, so a page read early in a run is counted again in each later request: the figure is what the model read, and what a run without prompt caching is billed for. The benchmark sets no cache_control, so the two cache fields are expected to be 0; they are kept separately in each trace and included in the sum whatever their value, so the figure does not depend on caching.
+- Input tokens of a run = the sum, over every Messages API request the run made, of usage.input_tokens + usage.cache_creation_input_tokens + usage.cache_read_input_tokens, exactly as the API reported them. Every request re-sends the conversation so far, so a page read early in a run is counted again in each later request: the figure is what the model read, and what a run without prompt caching is billed for. Whether a run used prompt caching is recorded in its trace; the two cache fields are kept separately in each trace and included in the sum whatever their value, so the figure does not depend on caching.
 - Output tokens of a run = the sum of usage.output_tokens over its requests. It includes thinking tokens (adaptive thinking is on, the same for every arm); usage.output_tokens_details.thinking_tokens is kept separately in each trace.
 - Tool calls = the tool calls the benchmark executed and returned to the model.
 - Time = wall-clock milliseconds from the start of the first request to the end of the last, including tool execution (a gateway fetch, or a cache hit) and the model time; both parts are also kept separately in each trace.

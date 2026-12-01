@@ -43,10 +43,11 @@ const HELP = `Gopherhole benchmark
 
   npm run bench -- run [--confirm] [--tasks <id,...>] [--arms <arm,...>] [--runs <n>]
                        [--step-limit <n>] [--input-ceiling <n>] [--effort <level>]
-                       [--retry-errors] [--results <dir>]
+                       [--no-cache] [--retry-errors] [--results <dir>]
       Prints the plan and stops. With --confirm, runs every task in every arm with the
       model in BENCH_MODEL (default ${RUN_DEFAULTS.model}) and writes one trace per run in
       <results>/traces. Runs whose trace exists are skipped. Costs real money.
+      Prompt caching is on unless --no-cache; one results folder holds one or the other.
 
   npm run bench -- report [--model <id>] [--results <dir>]
       Writes summary.md and replay.json from the traces. Writes nothing when there are none.
@@ -170,6 +171,7 @@ async function commandRun(argv: string[]): Promise<number> {
       'input-ceiling': { type: 'string' },
       effort: { type: 'string' },
       'retry-errors': { type: 'boolean' },
+      'no-cache': { type: 'boolean' },
       results: { type: 'string' },
     },
     strict: true,
@@ -185,6 +187,7 @@ async function commandRun(argv: string[]): Promise<number> {
     stepLimit: positiveInt('step-limit', values['step-limit'], RUN_DEFAULTS.stepLimit),
     inputTokenCeiling: positiveInt('input-ceiling', values['input-ceiling'], RUN_DEFAULTS.inputTokenCeiling),
     effort,
+    promptCaching: RUN_DEFAULTS.promptCaching && values['no-cache'] !== true,
   };
   const dir = resultsDir(values.results);
   const tracesDir = join(dir, TRACES_SUBDIR);
