@@ -99,6 +99,7 @@ The free plan's credits reset on 1 December. Kiro CLI 3.7.0.
 - Coverage it found: 4 covered, 5 partly covered (unit tests only), 2 missing (no forbidden character inside any field of the wire output; the sanitizer never adds bytes). It added 14 fast-check tests to `packages/core/src/codec.property.test.ts`.
 - Two of its new tests failed at first, one of them twice. Each time the test was wrong, not the codec: a line splits on TAB into four fields, not three; a fractional port is truncated, not zeroed; and `-0` needs normalizing before comparison. No codec code changed.
 - Review finding sent back to Kiro (7b), fixed by Kiro: property P9 was titled "selector length at most 255 bytes" and its acceptance criterion claimed the codec enforces that cap, which it does not (the renderer does, covered by the compiler's invariant 5), and the test for P9 checked something else. Kiro rewrote P9 to state what is true and tested: the sanitizer never adds bytes and is idempotent.
+- Second review finding (7c), fixed by Kiro: the coverage table marked P10 as missing although `parseRequest` has six unit tests, and Kiro's own report had called it partly covered. The spec now reads 4 covered, 5 partly covered, 2 missing.
 - 964 tests pass; typecheck passes.
 
 ### What the hooks did on 2 December
@@ -108,4 +109,4 @@ The free plan's credits reset on 1 December. Kiro CLI 3.7.0.
 
 ### Credits on 2 December
 
-- 12.88 of 50 used after sessions 6a to 7b (`/usage`).
+- About 13 of 50 used after sessions 6a to 7c (`/usage` showed 12.88).

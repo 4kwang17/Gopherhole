@@ -536,48 +536,84 @@ const SCENES = {
   kiro: {
     label: 'How it was built',
     async run(c) {
+      // Narration timing, from `python video/narrate.py speak`. Each step of this scene starts with its segment.
+      const timingFile = path.join(WORK, 'narration', 'timing.json');
+      if (!fs.existsSync(timingFile)) throw new Error('run `python video/narrate.py speak` first: the kiro scene is timed to its narration');
+      const timing = JSON.parse(fs.readFileSync(timingFile, 'utf8'));
+      const segments = timing.scenes.kiro.segments;
+      const starts = segments.map((_, i) => timing.lead + segments.slice(0, i).reduce((a, b) => a + b + timing.gap, 0));
+      const endAt = timing.lead + timing.scenes.kiro.seconds + 1.2;
+
       const tracked = execSync('git ls-files .kiro docs/kiro-log.md', { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').sort();
-      const tree = [];
-      const seen = new Set();
-      for (const file of tracked) {
-        const parts = file.split('/');
-        for (let depth = 0; depth < parts.length - 1; depth++) {
-          const dir = parts.slice(0, depth + 1).join('/');
-          if (seen.has(dir)) continue;
-          seen.add(dir);
-          tree.push({ text: `${'  '.repeat(depth)}${parts[depth]}/`, path: null });
-        }
-        tree.push({ text: `${'  '.repeat(parts.length - 1)}${parts[parts.length - 1]}`, path: file });
-      }
       const agentFile = '.kiro/agents/gopherhole-dev.json';
+      const powerSpec = '.kiro/specs/kiro-power/design.md';
+      const codecSpec = '.kiro/specs/codec-properties/design.md';
+      const shown = new Set(['.kiro/steering/gopher-protocol.md', agentFile, '.kiro/settings/mcp.json', powerSpec, codecSpec, 'docs/kiro-log.md']);
+      // The tree lists the files this scene opens, and how many files each folder holds.
+      const visibleTree = [];
+      const walk = (prefix, depth) => {
+        const children = new Map();
+        for (const f of tracked) {
+          if (!f.startsWith(prefix)) continue;
+          const rest = f.slice(prefix.length).split('/');
+          children.set(rest[0], children.get(rest[0]) === true || rest.length > 1);
+        }
+        for (const [name, isDir] of [...children].sort((x, y) => x[0].localeCompare(y[0]))) {
+          const full = prefix + name;
+          const indent = '  '.repeat(depth);
+          if (!isDir) {
+            if (shown.has(full)) visibleTree.push({ text: `${indent}${name}`, path: full });
+            continue;
+          }
+          const inside = tracked.filter((f) => f.startsWith(`${full}/`));
+          visibleTree.push({ text: `${indent}${name}/  (${inside.length} file${inside.length === 1 ? '' : 's'})`, path: null });
+          if (inside.some((f) => shown.has(f))) walk(`${full}/`, depth + 1);
+        }
+      };
+      walk('', 0);
+
       const agentLines = fs.readFileSync(path.join(ROOT, agentFile), 'utf8').split('\n');
-      const hooksAt = agentLines.findIndex((line) => /^\s*"hooks":/.test(line));
+      const mcpAt = agentLines.findIndex((line) => /^\s*"mcpServers":/.test(line));
+      const powerLines = fs.readFileSync(path.join(ROOT, powerSpec), 'utf8').split('\n');
+      const sourcesAt = powerLines.findIndex((line) => /^## Sources/.test(line));
+      const sourceRows = powerLines.slice(sourcesAt).filter((line) => /^\| `[^`]+` \|/.test(line)).length;
+      const codecLines = fs.readFileSync(path.join(ROOT, codecSpec), 'utf8').split('\n');
+      const coverageAt = codecLines.findIndex((line) => /^## Coverage table/.test(line));
       const log = fs.readFileSync(path.join(ROOT, 'docs', 'kiro-log.md'), 'utf8').split('\n');
-      const logAt = log.findIndex((line) => /^### 3\. /.test(line));
-      const steeringCount = tracked.filter((f) => f.startsWith('.kiro/steering/')).length;
+      const logAt = log.findIndex((line) => /^### 6\. /.test(line));
+      const logText = log.join('\n');
+      const properties = Number((logText.match(/with (\d+) properties/) || [])[1]);
+      const added = Number((logText.match(/added (\d+) fast-check tests/) || [])[1]);
+      if (!properties || !added || !sourceRows) throw new Error('kiro scene: a figure could not be read from docs/kiro-log.md or the kiro-power spec');
       const specCount = new Set(tracked.filter((f) => f.startsWith('.kiro/specs/')).map((f) => f.split('/')[2])).size;
 
       await c.openStage();
       await c.stage('kiroReset', {
         title: 'Kiro in this repository',
-        sub: 'The files below are in the public repository. The full account is in docs/kiro-log.md.',
-        tree,
+        sub: `${specCount} specs, ${tracked.filter((f) => f.startsWith('.kiro/steering/')).length} steering files, a custom agent. The full account is in docs/kiro-log.md.`,
+        tree: visibleTree,
       });
-      await c.stage('kiroOpen', { path: '.kiro/steering/gopher-protocol.md', note: `1 of ${steeringCount} steering files`, lines: readLines('.kiro/steering/gopher-protocol.md', 0, 22), highlight: '^(inclusion|#)' });
+      await c.stage('kiroOpen', { path: '.kiro/steering/gopher-protocol.md', note: 'steering', lines: readLines('.kiro/steering/gopher-protocol.md', 0, 22), highlight: '^(inclusion|#)' });
       await c.cap('Steering files set the rules first. The first version of the code was written with Claude Code; then the work moved into Kiro.');
       await c.rec.start();
-      await sleep(6400);
-      await c.cap('Kiro wrote its own custom agent: a spec-first working rule, three hooks, and the project’s own MCP endpoint as a server.');
-      await c.stage('kiroOpen', { path: agentFile, note: 'written by Kiro', lines: agentLines.slice(hooksAt, hooksAt + 22), highlight: '"(hooks|trigger|name)"' });
-      await sleep(5600);
-      await c.cap(`Kiro built features from specs it wrote first: requirements, a design, and tasks it ticked off. ${specCount} specs so far.`);
-      await c.stage('kiroOpen', { path: '.kiro/specs/gce-deploy/requirements.md', note: 'written by Kiro', lines: readLines('.kiro/specs/gce-deploy/requirements.md', 0, 22), highlight: '^(#|\\d+\\.)' });
-      await sleep(3600);
-      await c.stage('kiroOpen', { path: '.kiro/specs/gce-deploy/tasks.md', note: 'written and ticked by Kiro', lines: readLines('.kiro/specs/gce-deploy/tasks.md', 0, 22), highlight: '^- \\[x\\]' });
-      await sleep(3400);
+      const t0 = Date.now();
+      const until = async (seconds) => {
+        const wait = t0 + seconds * 1000 - Date.now();
+        if (wait > 0) await sleep(wait);
+      };
+      await until(starts[1] - 0.25);
+      await c.cap('Kiro wrote its own custom agent: a spec-first rule, hooks, and our deployed gateway as its MCP server.');
+      await c.stage('kiroOpen', { path: agentFile, note: 'written by Kiro', lines: agentLines.slice(mcpAt, mcpAt + 22), highlight: '"(mcpServers|gopherhole-live|url)"' });
+      await until(starts[2] - 0.25);
+      await c.cap(`To build a Kiro power, Kiro learned the format by reading kiro.dev through Gopherhole. Its spec lists all ${sourceRows} sections it read.`);
+      await c.stage('kiroOpen', { path: powerSpec, note: 'written by Kiro', lines: powerLines.slice(sourcesAt, sourcesAt + 22), highlight: '^\\| `kiro\\.dev' });
+      await until(starts[3] - 0.25);
+      await c.cap(`From RFC 1436, read the same way, Kiro derived ${properties} correctness properties for the codec and added ${added} property tests for the gaps.`);
+      await c.stage('kiroOpen', { path: codecSpec, note: 'written by Kiro', lines: codecLines.slice(coverageAt, coverageAt + 22), highlight: '\\*\\*(Missing|Partly covered)\\*\\*' });
+      await until(starts[4] - 0.25);
       await c.cap('Every Kiro session is logged in the repository, with the corrections that were sent back for Kiro to fix.');
-      await c.stage('kiroOpen', { path: 'docs/kiro-log.md', note: 'the work log', lines: log.slice(logAt, logAt + 22), highlight: '^(###|- Corrections|- Kiro wrote)' });
-      await sleep(4800);
+      await c.stage('kiroOpen', { path: 'docs/kiro-log.md', note: 'the work log', lines: log.slice(logAt, logAt + 22), highlight: '^(###|- Review|  \\d\\.)' });
+      await until(endAt);
     },
   },
 

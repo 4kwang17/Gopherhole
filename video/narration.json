@@ -1,0 +1,42 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "lead": 0.35,
+  "note": "Spoken narration, one entry per scene, in the order of ORDER in record.cjs. Figures come from bench/results/ (summary.md, canary-survival.json) and docs/kiro-log.md. Numbers are spelled out so the voice reads them naturally. The kiro scene is split into segments; record.cjs times that scene's steps from the segment lengths in video/.work/narration/timing.json. \"Keyro\" is how Kiro is spelled here so the voice says KEE-roh (Kokoro reads \"Kiro\" as KY-roh).",
+  "scenes": {
+    "title": [
+      "Meet Gopherhole: one gateway, three ways in."
+    ],
+    "bloat": [
+      "When an AI agent opens a web page, it pays for all of it: the scripts, the styling, the navigation, and somewhere in the middle, the text it came for. This Wikipedia article is almost half a megabyte of HTML. Gopherhole hands it a small menu instead."
+    ],
+    "tree": [
+      "Every page is compiled into a tree. This is RFC fourteen thirty-six, the original Gopher spec. Headings become menus, prose becomes documents, and each one comes with a size hint. So the agent reads the outline first, and then opens only the section it needs. The wire view shows exactly what a Gopher client receives."
+    ],
+    "gopher": [
+      "And this is real Gopher, not an imitation. The same menus are served over TCP port seventy, just like in nineteen ninety-one. A request is a single line. The reply is a list of typed items that any Gopher client understands."
+    ],
+    "mcp": [
+      "Agents reach the same tree through an MCP server with three tools: menu, read, and search. Every call takes a token budget, and when a document gets cut short, the reply tells the agent exactly where to pick up."
+    ],
+    "replay": [
+      "So, does it help? We measured it. Twenty question-answering tasks on Claude Opus five point five, each one read three ways: raw HTML, a markdown reader, and Gopherhole. Here's one task, replayed side by side. All three find the right answer. What differs is how much they had to read to get there."
+    ],
+    "results": [
+      "Across all twenty tasks, the markdown reader and Gopherhole were right every single time, and Gopherhole read about a third as many tokens. But it isn't free. It lost on two tasks, and it makes more tool calls."
+    ],
+    "canaries": [
+      "The demo site hides fourteen instructions for agents. Raw HTML lets all fourteen through, markdown thirteen, Gopherhole four. That reduces hidden-text prompt injection; it doesn't prevent it."
+    ],
+    "kiro": [
+      "So, how did we build it? Claude Code wrote the first version, and then the work moved into Keyro. Steering files set the rules.",
+      "Keyro wrote its own agent, with hooks, and with our deployed gateway as its MCP server.",
+      "So when it built a Keyro power, it learned the format by browsing the Keyro docs through Gopherhole itself.",
+      "It read the Gopher RFC the same way, worked out eleven correctness properties for our codec, and added fourteen property tests.",
+      "And every session is logged, including the mistakes we sent back for Keyro to fix."
+    ],
+    "outro": [
+      "Gopherhole. The web, as a tree, for agents. Port seventy is open."
+    ]
+  }
+}
