@@ -2,7 +2,7 @@
 
 A factual record of what was done with Kiro in this repository, for the submission write-up. One entry per session. Only what happened goes here.
 
-How the sessions are run: Kiro CLI 3.6.2, signed in on the free plan, driven without a terminal UI (`kiro-cli chat --no-interactive`). The prompts are written by Claude Code acting for the repository's owner; Kiro reads the repository, decides what to do, edits the files and runs the commands. Claude Code then checks the result, sends corrections back to Kiro when something is wrong, and makes the commit. The code base that existed before the first entry (commits `ae8d22c` and `8c7c521`) was written with Claude Code, not with Kiro.
+How the sessions are run: Kiro CLI (3.6.2 on 28 November, 3.7.0 on 2 December), signed in on the free plan, driven without a terminal UI (`kiro-cli chat --no-interactive`). The prompts are written by Claude Code acting for the repository's owner; Kiro reads the repository, decides what to do, edits the files and runs the commands. Claude Code then checks the result, sends corrections back to Kiro when something is wrong, and makes the commit. The code base that existed before the first entry (commits `ae8d22c` and `8c7c521`) was written with Claude Code, not with Kiro.
 
 Models offered on this plan: `auto`, `claude-sonnet-4.5`, `claude-haiku-4.5` and several open-weight models. Sessions use `auto` unless an entry says otherwise.
 
@@ -76,3 +76,36 @@ Checked on 28 November by asking Kiro, in an unattended session with no tools al
 ### Credits
 
 - 35.01 of 50 used at the last check on 28 November (`/usage`). The free plan resets on 1 December.
+
+## 2026-12-02
+
+The free plan's credits reset on 1 December. Kiro CLI 3.7.0.
+
+### 6. Kiro reads documentation through Gopherhole, then builds a Kiro power (agent `gopherhole-dev`)
+
+- 6a. Prompt: make the deployed gateway available to Kiro as an MCP server. Kiro added `gopherhole-live` (`https://136-87-128-176.sslip.io/mcp`) to the custom agent next to the localhost server, allowed its three read-only tools without prompts, and created `.kiro/settings/mcp.json` for the default agent and the IDE. The CLI rewrote the agent file in its own format while doing so; Kiro then added the allow rules the CLI had left out. `kiro-cli agent validate` exits 0. About 1.4 credits.
+- 6b. Prompt: build a Kiro power in `power/`, spec-first, learning what a power is only by reading Kiro's documentation through the `gopherhole-live` tools, with no other way of fetching pages. Kiro made 38 calls to the gateway's `menu` and `read` tools, over 35 selectors on kiro.dev (the powers overview, the page on creating a power, and the MCP configuration pages), and listed every selector it read in the spec's Sources table. It then wrote `.kiro/specs/kiro-power/` (requirements, design, tasks) and the power: `plugin.json`, `mcp.json`, `dev.kiro/INSTRUCTIONS.md` and `dev.kiro/steering/browsing.md`. About 4.8 credits.
+- One thing the documentation did not say: the schema for a power's `mcp.json` requires `"type": "streamable-http"` for a remote server. Kiro found this by validating its files against the Agent Plugins JSON schemas, which it fetched directly from agent-plugins.org (the gateway serves HTML pages, not JSON). The spec says so.
+- Review findings sent back to Kiro (6c), each fixed by Kiro:
+  1. `plugin.json` gave `https://github.com/gopherhole/gopherhole` as the author's URL, which does not exist. Now the real repository, also added as the optional `repository` field.
+  2. The README did not mention the power. Kiro added it to the layout and wrote a short install section from the documentation's "testing locally" steps, which it re-read through the gateway.
+  3. The spec's Sources section now says the schemas were not read through the gateway.
+- Checked by hand: the tool names, the `max_tokens` argument and the continuation behaviour the power describes match the live server's `tools/list`. The power has not yet been installed in the Kiro IDE.
+
+### 7. Correctness properties for the Gopher codec, spec-first (agent `gopherhole-dev`)
+
+- Prompt: derive the codec's correctness properties from the protocol steering file and from RFC 1436, read through `gopherhole-live`; map each to the existing tests; add property tests for the gaps; do not change the codec unless a property fails.
+- Kiro read RFC 1436 through the gateway (9 tool calls: the RFC's menu and the menu of section 3, then sections 1, 2, 3.4, 3.5, 3.8 and 3.9) and wrote `.kiro/specs/codec-properties/` with 11 properties, each stated as "for all ..." with its RFC section or steering rule.
+- Coverage it found: 4 covered, 5 partly covered (unit tests only), 2 missing (no forbidden character inside any field of the wire output; the sanitizer never adds bytes). It added 14 fast-check tests to `packages/core/src/codec.property.test.ts`.
+- Two of its new tests failed at first, one of them twice. Each time the test was wrong, not the codec: a line splits on TAB into four fields, not three; a fractional port is truncated, not zeroed; and `-0` needs normalizing before comparison. No codec code changed.
+- Review finding sent back to Kiro (7b), fixed by Kiro: property P9 was titled "selector length at most 255 bytes" and its acceptance criterion claimed the codec enforces that cap, which it does not (the renderer does, covered by the compiler's invariant 5), and the test for P9 checked something else. Kiro rewrote P9 to state what is true and tested: the sanitizer never adds bytes and is idempotent.
+- 964 tests pass; typecheck passes.
+
+### What the hooks did on 2 December
+
+- `agentSpawn`: confirmed again. Asked to quote hook output, Kiro quoted the repository-state block from the start of session 7.
+- `postToolUse` (after a write under `packages/core/`): session 7 wrote under `packages/core/`, but Kiro did not report receiving the hook's output. Still not confirmed. Do not claim it ran.
+
+### Credits on 2 December
+
+- 12.88 of 50 used after sessions 6a to 7b (`/usage`).

@@ -180,7 +180,7 @@ To install locally:
 Gopherhole was written for the Kiroween 2026 hackathon.
 
 - The first version of the code base (commits `ae8d22c` and `8c7c521`) was written with Claude Code, not with Kiro.
-- The work then moved into Kiro (Kiro CLI, with the custom agent in `.kiro/agents/`). Kiro built the Google Cloud deployment and the per-arm run counts of the benchmark report from its own specs in `.kiro/specs/`, then four follow-up fixes. The Kiro sessions ran unattended (`kiro-cli chat --no-interactive`) with prompts written by Claude Code; Kiro read the repository, edited the files and ran the commands.
+- The work then moved into Kiro (Kiro CLI, with the custom agent in `.kiro/agents/`). Kiro built the Google Cloud deployment and the per-arm run counts of the benchmark report from its own specs in `.kiro/specs/`, then four follow-up fixes. Later Kiro was given the deployed gateway as its own MCP server: it read Kiro's documentation through Gopherhole to build the Kiro power in `power/`, and read RFC 1436 through it to derive 11 correctness properties for the codec, adding 14 property tests for the ones that were missing or only partly tested. The Kiro sessions ran unattended (`kiro-cli chat --no-interactive`) with prompts written by Claude Code; Kiro read the repository, edited the files and ran the commands.
 - [`docs/kiro-log.md`](docs/kiro-log.md) records each Kiro session: what Kiro did, what went wrong, and the corrections sent back to it.
 - The steering files in `.kiro/steering/` were drafted outside Kiro; Kiro loads them.
 - Third-party material: the npm dependencies listed in the `package.json` files, and the IBM Plex Mono typeface (see below).
