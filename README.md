@@ -8,6 +8,8 @@ One process serves the same menus three ways:
 - **An MCP server** with three tools: `menu`, `read` and `search`.
 - **A web client** styled as a phosphor terminal, with a gauge that shows where a page's bytes went.
 
+Demo video (2:45): https://youtu.be/eWit47cdxHM. Live instance: https://136-87-128-176.sslip.io (see [Deployment](#deployment)).
+
 Here is the Gopher RFC itself, fetched from rfc-editor.org and served back over Gopher:
 
 ```
@@ -160,6 +162,16 @@ These scripts deployed the instance below on 28 November 2026, on an e2-micro VM
 - MCP: `https://136-87-128-176.sslip.io/mcp`
 
 `Dockerfile` and `fly.toml` are also in the repository as an alternative; they have never been run.
+
+## How it was built
+
+Gopherhole was written for the Kiroween 2026 hackathon.
+
+- The first version of the code base (commits `ae8d22c` and `8c7c521`) was written with Claude Code, not with Kiro.
+- The work then moved into Kiro (Kiro CLI, with the custom agent in `.kiro/agents/`). Kiro built the Google Cloud deployment and the per-arm run counts of the benchmark report from its own specs in `.kiro/specs/`, then four follow-up fixes. The Kiro sessions ran unattended (`kiro-cli chat --no-interactive`) with prompts written by Claude Code; Kiro read the repository, edited the files and ran the commands.
+- [`docs/kiro-log.md`](docs/kiro-log.md) records each Kiro session: what Kiro did, what went wrong, and the corrections sent back to it.
+- The steering files in `.kiro/steering/` were drafted outside Kiro; Kiro loads them.
+- Third-party material: the npm dependencies listed in the `package.json` files, and the IBM Plex Mono typeface (see below).
 
 ## License
 

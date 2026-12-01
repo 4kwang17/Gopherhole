@@ -1,6 +1,8 @@
 # Demo video
 
-Limit: under 3 minutes, on YouTube (public or unlisted), no third-party logos and no copyrighted music.
+Limit: under 3 minutes, public on YouTube, no third-party logos and no copyrighted music.
+
+Uploaded on 2 December, public: https://youtu.be/eWit47cdxHM.
 
 The video is recorded by a script, `video/record.cjs`, and written to `video/out/gopherhole-demo.mp4` (not committed). As recorded on 28 November it is 2:45 long, 1920 x 1080 at 30 frames a second, about 39 MB.
 
@@ -55,7 +57,7 @@ It needs `ffmpeg`, and `playwright-core` with its Chromium. `GOPHERHOLE_URL` poi
 - [ ] Watch it once from start to end.
 - [ ] Every figure still matches the current files in `bench/results/`. Recording again makes sure of it.
 - [ ] The Kiro captions still match `docs/kiro-log.md` and the Devpost write-up.
-- [ ] On YouTube: visibility public or unlisted, no password, not marked as made for kids.
+- [ ] On YouTube: visibility public, no password, not marked as made for kids.
 
 ## Lines to avoid in any new caption
 

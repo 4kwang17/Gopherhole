@@ -2,7 +2,7 @@
 
 Working notes for the Kiroween 2026 entry. Times are local (GMT+11). Hard deadline: Saturday 5 December, 9:00 am. Aim to submit Friday night.
 
-Last updated: Saturday 28 November.
+Last updated: Wednesday 2 December.
 
 ## Where it stands
 
@@ -25,11 +25,18 @@ This code was written with Claude Code, not with Kiro. See "Kiro" below: that ma
 
 1. **Kiro use.** Started: a custom agent with hooks, two features built by Kiro from its own specs (the Google Cloud deployment, the run-count reporting), and a batch of follow-up fixes. See `docs/kiro-log.md`. It is still a small share of the code base. The free plan's 50 credits a month are half used (25.14 on 28 November; they reset on 1 December).
 2. **Devpost project.** Registered on 28 November as a team of two. The draft "Gopherhole" is 3 of 5 steps done: team, overview and additional info are complete. Category entered: Frankenstein (the other Gopher gateways in this hackathon are resurrection entries; this one is a 1991 protocol stitched to MCP agents). It can be changed until the deadline. Still missing before it can be submitted:
-   - the demo video URL (required; YouTube, public or unlisted);
+   - the demo video URL: uploaded, public, https://youtu.be/eWit47cdxHM; enter it in the draft;
    - for Best Student Project: LinkedIn profile, student email, year and degree, and school for each member (not entered yet, so no bonus prize is selected);
    - blog and social post URLs, if entering those prizes.
    The Kiro write-up in the draft says plainly that the first version was written with Claude Code. Update it as more is built in Kiro.
-3. **Submission materials.** The demo video is made: `video/out/gopherhole-demo.mp4`, 2:45, 1920 x 1080, captions and no sound (see `docs/video-script.md`). It still has to be uploaded to YouTube (public or unlisted) by a team member, and its URL added to the Devpost draft. Blog post and social post are not started.
+3. **Submission materials.** The demo video is made: `video/out/gopherhole-demo.mp4`, 2:45, 1920 x 1080, captions and no sound (see `docs/video-script.md`). Uploaded to YouTube on 2 December, public: https://youtu.be/eWit47cdxHM (checked: public, plays, 2:45). Its URL still has to be entered in the Devpost draft. Blog post and social post are not started.
+
+## Done on 2 December
+
+- **Demo video** uploaded to YouTube, public: https://youtu.be/eWit47cdxHM.
+- **GitHub** brought up to date: the five commits of 28 November that had not been pushed (Kiro session 5, the video recorder, plan updates).
+- **README** says how the project was built (Claude Code first, then Kiro) and links the video and the live instance.
+- **Prompt caching in the benchmark** (written with Claude Code). `run` now sends top-level `cache_control: { type: 'ephemeral' }` unless `--no-cache`; each trace records which. The token figures do not depend on it, because the measure already sums cached and uncached input. One results folder holds one setup: `run` and `report` refuse to mix the two. The recorded results in `bench/results/` were all run without caching and are unchanged.
 
 ## Done on 28 November
 
@@ -59,9 +66,10 @@ Real work that is still open and suits Kiro:
 
 ## Benchmark run
 
-- The key goes in `.env` at the repository root (`ANTHROPIC_API_KEY=`), which git ignores. The benchmark and the server both read that file.
+- Credentials: `ANTHROPIC_API_KEY` in `.env` at the repository root (git ignores it) if set; otherwise the SDK uses the `ant auth login` profile, which is what the 28 November run used. If the login has expired, run `ant auth login`.
+- Prompt caching is on by default (`--no-cache` turns it off). A new run with caching goes in a new `--results` folder, because `bench/results/` holds runs without it.
 - `npm run bench -- run` prints the plan and stops. It executes only with `--confirm`.
-- The model is `BENCH_MODEL` (default `claude-opus-5-5`). The plan's rough upper estimate for the full set (20 tasks, 3 arms, 3 runs) is about 61 million input tokens, nearly all of it from the raw-HTML arm; at Opus 5.5 list prices that is roughly $390. A first pass with `--runs 1` or `--tasks` costs far less.
+- The model is `BENCH_MODEL` (default `claude-opus-5-5`). The plan's rough upper estimate for the full set (20 tasks, 3 arms, 3 runs) is about 61 million input tokens, nearly all of it from the raw-HTML arm; at Opus 5.5 list prices that is roughly $390 without caching. A first pass with `--runs 1` or `--tasks` costs far less.
 - Fix the task list before the first full run and do not trim it afterwards.
 - After a run, `npm run bench -- report` writes `summary.md` and `replay.json`, and the web client's replay view fills in.
 - Decision gate: if Gopherhole does not clearly beat the markdown arm on tokens per task, lead the pitch with the small first response, deterministic navigation and the hidden-instruction table instead.
@@ -99,12 +107,12 @@ The credit request form closes Wednesday 2 December, 7:00 am, and review can tak
 
 ## Submission checklist
 
-- [ ] Public GitHub repository, license visible in About, `.kiro/` at the root and not ignored
+- [x] Public GitHub repository, license visible in About, `.kiro/` at the root and not ignored (checked 2 December)
 - [ ] Working URL, plus the Gopher host and port
 - [ ] Text description of features
-- [ ] Demo video under 3 minutes, public on YouTube, no third-party logos or copyrighted music (made: 2:45, no logos, no music; not uploaded yet)
+- [ ] Demo video under 3 minutes, public on YouTube, no third-party logos or copyrighted music (2:45, no logos, silent audio track; public at https://youtu.be/eWit47cdxHM; URL not yet in the Devpost draft)
 - [ ] Write-up of how Kiro was used, accurate about what Kiro did
-- [ ] Category: Resurrection
+- [ ] Category: Frankenstein (as entered in the draft; see item 2 above)
 - [ ] Best Student Project: LinkedIn profile, student email, year and degree, school name
 - [ ] Blog post URL (must say it was written for the Kiroween 2026 hackathon)
 - [ ] Social post URL (post must start with `#KiroweenHackathon26`)
